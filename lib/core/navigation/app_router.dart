@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../features/atm_solutions/atm_solutions_screen.dart';
 import '../../features/customer_rights/customer_rights_screen.dart';
+import '../../features/emergency/emergency_screen.dart';
 import '../../features/fraud_awareness/fraud_awareness_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/safety_basics/atm_safety_screen.dart';
@@ -51,11 +52,9 @@ class AppRouter {
           settings: settings,
         );
       case AppRoutes.emergency:
-        return _placeholder(
-          settings,
-          title: 'Emergency Guide',
-          description: 'Rapid card blocking and fraud reporting steps.',
-          icon: Icons.emergency_outlined,
+        return MaterialPageRoute<void>(
+          builder: (_) => const EmergencyScreen(),
+          settings: settings,
         );
       case AppRoutes.quiz:
         return _placeholder(

@@ -7,6 +7,7 @@ import 'package:cashora/core/storage/local_storage_service.dart';
 import 'package:cashora/core/theme/theme_provider.dart';
 import 'package:cashora/features/atm_solutions/atm_solutions_screen.dart';
 import 'package:cashora/features/customer_rights/customer_rights_screen.dart';
+import 'package:cashora/features/emergency/emergency_screen.dart';
 import 'package:cashora/features/fraud_awareness/fraud_awareness_screen.dart';
 import 'package:cashora/features/safety_basics/atm_safety_screen.dart';
 import 'package:cashora/shared/widgets/cashora_badge.dart';
@@ -331,5 +332,26 @@ void main() {
     await tester.scrollUntilVisible(find.text('1 / 6 Read'), -200);
     expect(find.text('1 / 6 Read'), findsOneWidget);
     expect(storage.completedGuides, contains('solution_cash_not_received'));
+  });
+
+  testWidgets('EmergencyScreen renders Indian helplines, privacy guarantee, and scenarios',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: EmergencyScreen()),
+    );
+
+    expect(find.text('Emergency Safety Guide'), findsOneWidget);
+    expect(find.text('1930'), findsOneWidget);
+    expect(find.text('https://cybercrime.gov.in'), findsOneWidget);
+    expect(
+      find.textContaining('never asks for, collects, or stores ATM PINs'),
+      findsOneWidget,
+    );
+
+    await tester.scrollUntilVisible(
+      find.text('5. Reporting & Contacting Your Bank'),
+      200,
+    );
+    expect(find.text('5. Reporting & Contacting Your Bank'), findsOneWidget);
   });
 }
