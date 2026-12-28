@@ -8,6 +8,7 @@ import '../../features/learning_guide/learning_guide_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/quiz/quiz_screen.dart';
 import '../../features/safety_basics/atm_safety_screen.dart';
+import '../../features/search/search_screen.dart';
 import '../../features/splash/splash_screen.dart';
 import '../../shared/widgets/app_shell.dart';
 import '../../shared/widgets/module_placeholder_screen.dart';
@@ -75,11 +76,11 @@ class AppRouter {
           settings: settings,
         );
       case AppRoutes.search:
-        return _placeholder(
-          settings,
-          title: 'Search',
-          description: 'Instant offline search across all Cashora guides.',
-          icon: Icons.search,
+        final initialQuery =
+            settings.arguments is String ? settings.arguments! as String : '';
+        return MaterialPageRoute<void>(
+          builder: (_) => SearchScreen(initialQuery: initialQuery),
+          settings: settings,
         );
       case AppRoutes.tips:
         return _placeholder(

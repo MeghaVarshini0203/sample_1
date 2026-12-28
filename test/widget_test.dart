@@ -14,6 +14,7 @@ import 'package:cashora/features/fraud_awareness/fraud_awareness_screen.dart';
 import 'package:cashora/features/learning_guide/learning_guide_screen.dart';
 import 'package:cashora/features/quiz/quiz_screen.dart';
 import 'package:cashora/features/safety_basics/atm_safety_screen.dart';
+import 'package:cashora/features/search/search_screen.dart';
 import 'package:cashora/shared/widgets/cashora_badge.dart';
 import 'package:cashora/shared/widgets/cashora_button.dart';
 import 'package:cashora/shared/widgets/responsive_layout.dart';
@@ -524,5 +525,23 @@ void main() {
     expect(bookmarkProvider.isBookmarked('tip_slot_check'), isFalse);
     expect(storage.bookmarks, isNot(contains('tip_slot_check')));
     expect(find.text('2 Saved'), findsOneWidget);
+  });
+
+  testWidgets('SearchScreen shows suggestions, matching results, and no-results state',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: SearchScreen()),
+    );
+
+    expect(find.text('Popular Suggestions'), findsOneWidget);
+    expect(find.text('Skimming'), findsOneWidget);
+
+    await tester.tap(find.text('Skimming'));
+    await tester.pumpAndSettle();
+    expect(find.text('2. Card Skimming'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'xyznonexistentterm');
+    await tester.pumpAndSettle();
+    expect(find.text('No matching results for "xyznonexistentterm"'), findsOneWidget);
   });
 }
