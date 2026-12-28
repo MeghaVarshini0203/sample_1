@@ -217,6 +217,7 @@ cashora_trial2/
 │       │   └── share_helper.dart
 │       └── widgets/
 │           ├── app_shell.dart
+│           ├── cashora_animated_reveal.dart
 │           ├── cashora_badge.dart
 │           ├── cashora_button.dart
 │           ├── cashora_card.dart
@@ -293,6 +294,10 @@ cashora_trial2/
 22. **Share, Help, FAQ & About Module (`/help-about`):**
    - **Sharing Flow (`ShareHelper`):** Formats and copies safety tips, learning progress summaries, and quiz achievements (also integrated into `QuizResultsView`) to the device clipboard with `SnackBar` confirmation.
    - **Help, FAQ & About (`HelpAboutScreen`):** Provides Cashora app overview, step-by-step usage help, expandable FAQ `ExpansionTile` cards, and copyable support/helpline contacts (`1930`, `cybercrime.gov.in`).
+23. **Accessibility & Performance:**
+   - **Color Contrast & Tap Targets:** Strengthened secondary text contrast in `AppTypography` (`#334155` light, `#E2E8F0` dark) and enabled `MaterialTapTargetSize.padded` across both `AppTheme` modes.
+   - **Screen Readers & Font Scaling:** Added `Semantics` headers/labels to `CashoraSectionHeader`, `CashoraModuleCard`, and `SplashScreen`; combined OS `textScaler` with `SettingsProvider.textScale` clamped safely between `0.85x` and `1.5x`.
+   - **Reduced Motion & Responsive Rendering:** Added `CashoraAnimatedReveal` respecting `MediaQuery.disableAnimationsOf(context)` alongside adaptive `ResponsiveBreakpoints` (2/3/4 columns).
 
 ### Application Flow Diagram
 
@@ -318,5 +323,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (21/21 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress & Achievements, Local Database JSON persistence, Profile & Settings, Local Notifications, Reference Library, Share/Help/FAQ/About, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (22/22 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress & Achievements, Local Database JSON persistence, Profile & Settings, Local Notifications, Reference Library, Share/Help/FAQ/About, Accessibility & Font Scaling, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
