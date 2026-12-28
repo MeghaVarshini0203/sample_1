@@ -228,6 +228,11 @@ class _CashoraNavigationDrawer extends StatelessWidget {
               title: const Text('Profile & Settings'),
               onTap: () => onNavigateRoute(AppRoutes.profile),
             ),
+            ListTile(
+              leading: const Icon(Icons.help_outline_rounded),
+              title: const Text('Help, FAQ & About'),
+              onTap: () => onNavigateRoute(AppRoutes.helpAbout),
+            ),
             const Divider(),
             SwitchListTile(
               secondary: Icon(

@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../core/theme/app_colors.dart';
+import '../../shared/utils/share_helper.dart';
 import '../../shared/widgets/cashora_badge.dart';
 import '../../shared/widgets/cashora_button.dart';
 import '../../shared/widgets/cashora_card.dart';
@@ -270,6 +271,19 @@ class _QuizResultsViewState extends State<QuizResultsView> {
           variant: CashoraButtonVariant.secondary,
           isFullWidth: true,
           onPressed: _isSaving ? null : _downloadCertificate,
+        ),
+        const SizedBox(height: 10),
+        CashoraButton(
+          label: 'Share Quiz Achievement',
+          icon: Icons.share_outlined,
+          variant: CashoraButtonVariant.outline,
+          isFullWidth: true,
+          onPressed: () => ShareHelper.shareText(
+            context,
+            label: 'Quiz Achievement',
+            text:
+                'I scored ${summary.percentage}% on the Cashora ${summary.difficulty.label} ATM Safety Quiz!',
+          ),
         ),
         if (_savedPath != null) ...[
           const SizedBox(height: 8),

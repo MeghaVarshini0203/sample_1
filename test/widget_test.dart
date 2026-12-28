@@ -13,6 +13,7 @@ import 'package:cashora/features/customer_rights/customer_rights_screen.dart';
 import 'package:cashora/features/daily_tips/daily_tips_screen.dart';
 import 'package:cashora/features/emergency/emergency_screen.dart';
 import 'package:cashora/features/fraud_awareness/fraud_awareness_screen.dart';
+import 'package:cashora/features/help_about/help_about_screen.dart';
 import 'package:cashora/features/learning_guide/learning_guide_screen.dart';
 import 'package:cashora/features/notifications/notifications_screen.dart';
 import 'package:cashora/features/profile/profile_screen.dart';
@@ -778,5 +779,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('National Cyber Crime Helpline — 1930'), findsOneWidget);
     expect(find.text('ATM Pre-Use Inspection Checklist'), findsNothing);
+  });
+
+  testWidgets('HelpAboutScreen renders share actions, help, FAQ, and contact info',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({'cashora_best_quiz_score': 90});
+    final storage = await LocalStorageService.init();
+
+    await tester.pumpWidget(
+      Provider<LocalStorageService>.value(
+        value: storage,
+        child: const MaterialApp(home: HelpAboutScreen()),
+      ),
+    );
+
+    expect(find.text('Share Cashora'), findsOneWidget);
+    expect(find.text('Share Safety Tip'), findsOneWidget);
+    expect(find.text('Share Learning Content'), findsOneWidget);
+    expect(find.text('Share Quiz Achievement'), findsOneWidget);
+
+    await tester.tap(find.text('Share Quiz Achievement'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(SnackBar), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Frequently Asked Questions'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Does Cashora work completely offline?'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Contact Information'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('support@cashora-guide.example'), findsOneWidget);
   });
 }

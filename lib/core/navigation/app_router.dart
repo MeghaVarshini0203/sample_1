@@ -5,6 +5,7 @@ import '../../features/customer_rights/customer_rights_screen.dart';
 import '../../features/daily_tips/daily_tips_screen.dart';
 import '../../features/emergency/emergency_screen.dart';
 import '../../features/fraud_awareness/fraud_awareness_screen.dart';
+import '../../features/help_about/help_about_screen.dart';
 import '../../features/learning_guide/learning_guide_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
@@ -105,6 +106,11 @@ class AppRouter {
       case AppRoutes.notifications:
         return MaterialPageRoute<void>(
           builder: (_) => const NotificationsScreen(),
+          settings: settings,
+        );
+      case AppRoutes.helpAbout:
+        return MaterialPageRoute<void>(
+          builder: (_) => const HelpAboutScreen(),
           settings: settings,
         );
       case AppRoutes.library:
