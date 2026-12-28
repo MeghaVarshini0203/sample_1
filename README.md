@@ -100,7 +100,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 
 | Module | Route | Status |
 | :--- | :--- | :--- |
-| **Splash & App Shell** | `/` , `/home` | Implemented (Foundation) |
+| **Splash & App Shell** | `/` , `/home` | Implemented (Animated Splash + Nav Shell) |
 | **Dashboard** | `/home` | Implemented (Module Grid) |
 | **Onboarding** | `/onboarding` | Planned |
 | **ATM Safety** | `/safety` | Planned |
@@ -143,7 +143,9 @@ cashora_trial2/
 │   │   ├── models/safety_module.dart
 │   │   └── repositories/module_repository.dart
 │   ├── features/
-│   │   ├── splash/splash_screen.dart
+│   │   ├── splash/
+│   │   │   ├── splash_screen.dart
+│   │   │   └── widgets/cashora_logo.dart
 │   │   └── dashboard/dashboard_screen.dart
 │   └── shared/
 │       └── widgets/
@@ -165,17 +167,19 @@ cashora_trial2/
 ## 9. Proposed Technical Flow
 
 1. **Startup:** `main.dart` initializes `WidgetsFlutterBinding` and `LocalStorageService` (`SharedPreferences`), then mounts `CashoraApp` with `ThemeProvider`.
-2. **Splash Transition:** `SplashScreen` displays Cashora branding and navigates to `AppRoutes.home` (`AppShell`).
-3. **Navigation Shell:** `AppShell` hosts the Material 3 `NavigationBar` (Home, Guides, Quiz, Library, Progress) and top-bar actions for Search, Bookmarks, and Light/Dark theme toggling.
-4. **Module Routing:** Selecting a module card on `DashboardScreen` pushes its named route via `AppRouter.onGenerateRoute`.
+2. **Android Native Launch & Splash Transition:** Android displays `@drawable/launch_background` (navy `#0A2540` with centered `ic_launcher_foreground`), then `SplashScreen` animates `CashoraLogo`, `AtmSafetyShieldIllustration`, `Cashora`, and `"Your Safety, Our Priority."` (`1100ms` fade/scale/slide) before navigating to `AppRoutes.home` (`AppShell`) after `1800ms`.
+3. **Launcher Icon & Branding:** Adaptive icon (`mipmap-anydpi-v26/ic_launcher.xml`) and density PNGs (`mipmap-mdpi` through `mipmap-xxxhdpi`) pair with `android:label="Cashora"`.
+4. **Navigation Shell:** `AppShell` hosts the Material 3 `NavigationBar` (Home, Guides, Quiz, Library, Progress) and top-bar actions for Search, Bookmarks, and Light/Dark theme toggling.
+5. **Module Routing:** Selecting a module card on `DashboardScreen` pushes its named route via `AppRouter.onGenerateRoute`.
 
 ### Application Flow Diagram
 
 ```mermaid
 flowchart LR
-    Start(["App Launch"]) --> Init["Init LocalStorageService & ThemeProvider"]
-    Init --> Splash["SplashScreen"]
-    Splash --> Shell["AppShell (Material 3 NavigationBar)"]
+    Start(["App Launch"]) --> Native["Android LaunchTheme (#0A2540 + Logo)"]
+    Native --> Init["Init LocalStorageService & ThemeProvider"]
+    Init --> Splash["SplashScreen (Logo + Shield + Tagline Animation)"]
+    Splash -->|"1800ms Auto-Nav"| Shell["AppShell (Material 3 NavigationBar)"]
     Shell --> Home["DashboardScreen"]
     Shell --> Guides["Guides Tab"]
     Shell --> Quiz["Quiz Tab"]
