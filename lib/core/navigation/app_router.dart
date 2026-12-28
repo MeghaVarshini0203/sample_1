@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../features/customer_rights/customer_rights_screen.dart';
 import '../../features/fraud_awareness/fraud_awareness_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/safety_basics/atm_safety_screen.dart';
@@ -39,11 +40,9 @@ class AppRouter {
           settings: settings,
         );
       case AppRoutes.rights:
-        return _placeholder(
-          settings,
-          title: 'Customer Rights',
-          description: 'Regulatory protections and chargeback timelines.',
-          icon: Icons.gavel_outlined,
+        return MaterialPageRoute<void>(
+          builder: (_) => const CustomerRightsScreen(),
+          settings: settings,
         );
       case AppRoutes.solutions:
         return _placeholder(

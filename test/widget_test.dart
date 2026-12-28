@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cashora/app.dart';
 import 'package:cashora/core/storage/local_storage_service.dart';
 import 'package:cashora/core/theme/theme_provider.dart';
+import 'package:cashora/features/customer_rights/customer_rights_screen.dart';
 import 'package:cashora/features/fraud_awareness/fraud_awareness_screen.dart';
 import 'package:cashora/features/safety_basics/atm_safety_screen.dart';
 import 'package:cashora/shared/widgets/cashora_badge.dart';
@@ -247,5 +248,47 @@ void main() {
     expect(find.text('1 / 7 Read'), findsOneWidget);
     expect(storage.bookmarks, contains('fraud_card_trapping'));
     expect(storage.completedGuides, contains('fraud_card_trapping'));
+  });
+
+  testWidgets('CustomerRightsScreen renders 6 RBI topics with source dates',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await LocalStorageService.init();
+
+    await tester.pumpWidget(
+      Provider<LocalStorageService>.value(
+        value: storage,
+        child: const MaterialApp(home: CustomerRightsScreen()),
+      ),
+    );
+
+    expect(find.text('Customer Rights (India)'), findsOneWidget);
+    expect(find.text('0 / 6 Read'), findsOneWidget);
+    expect(find.text('1. Failed ATM Transactions (T+5 Rule)'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('6. Grievance Redressal (RBI Ombudsman)'),
+      200,
+    );
+    expect(find.text('6. Grievance Redressal (RBI Ombudsman)'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('1. Failed ATM Transactions (T+5 Rule)'),
+      -200,
+    );
+    await tester.tap(find.text('1. Failed ATM Transactions (T+5 Rule)'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Source Date: 20 September 2019'), findsOneWidget);
+    expect(find.text('Copy Official Reference Link'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Mark as Read'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mark as Read'));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('1 / 6 Read'), -200);
+    expect(find.text('1 / 6 Read'), findsOneWidget);
+    expect(storage.completedGuides, contains('rights_failed_atm'));
   });
 }
