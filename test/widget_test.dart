@@ -79,7 +79,12 @@ void main() {
 
   testWidgets('Returning user skips Onboarding and toggles light/dark theme',
       (WidgetTester tester) async {
-    SharedPreferences.setMockInitialValues({'cashora_onboarding_done': true});
+    SharedPreferences.setMockInitialValues({
+      'cashora_onboarding_done': true,
+      'cashora_completed_guides': ['safety', 'fraud'],
+      'cashora_bookmarks': ['safety'],
+      'cashora_quizzes_completed': 1,
+    });
     final storage = await LocalStorageService.init();
     final themeProvider = ThemeProvider(storage);
 
@@ -88,13 +93,41 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Cashora – ATM Safety Guide'), findsOneWidget);
+    expect(find.text('Quick Actions'), findsOneWidget);
+    expect(find.text('Safety Tip of the Day'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Next Tip'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next Tip'));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('Shield the ATM keypad with your free hand'),
+      findsOneWidget,
+    );
+
+    await tester.scrollUntilVisible(find.text('Progress Summary'), 200);
+    expect(find.text('Progress Summary'), findsOneWidget);
+    expect(find.text('2 / 8 Guides'), findsOneWidget);
+    expect(find.text('1 Saved  •  1 Quizzes'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('ATM Safety'), 200);
+    expect(find.text('Learning Categories'), findsOneWidget);
     expect(find.text('ATM Safety'), findsOneWidget);
-    expect(find.text('Offline Ready'), findsOneWidget);
 
     expect(themeProvider.isDarkMode, isFalse);
     await tester.tap(find.byTooltip('Toggle theme'));
     await tester.pumpAndSettle();
     expect(themeProvider.isDarkMode, isTrue);
+
+    await tester.tap(find.byTooltip('Open navigation menu'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byType(Drawer),
+        matching: find.text('Daily Tips'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Reusable CashoraButton and CashoraBadge render properly',

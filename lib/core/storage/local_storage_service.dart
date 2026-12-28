@@ -9,6 +9,8 @@ class LocalStorageService {
   static const String _keyThemeMode = 'cashora_theme_mode';
   static const String _keyOnboardingDone = 'cashora_onboarding_done';
   static const String _keyBookmarks = 'cashora_bookmarks';
+  static const String _keyCompletedGuides = 'cashora_completed_guides';
+  static const String _keyQuizzesCompleted = 'cashora_quizzes_completed';
 
   /// Initializes [LocalStorageService] with a [SharedPreferences] instance.
   static Future<LocalStorageService> init() async {
@@ -30,4 +32,15 @@ class LocalStorageService {
 
   Future<bool> setBookmarks(List<String> ids) =>
       _prefs.setStringList(_keyBookmarks, ids);
+
+  List<String> get completedGuides =>
+      _prefs.getStringList(_keyCompletedGuides) ?? const [];
+
+  Future<bool> setCompletedGuides(List<String> ids) =>
+      _prefs.setStringList(_keyCompletedGuides, ids);
+
+  int get quizzesCompleted => _prefs.getInt(_keyQuizzesCompleted) ?? 0;
+
+  Future<bool> setQuizzesCompleted(int count) =>
+      _prefs.setInt(_keyQuizzesCompleted, count);
 }

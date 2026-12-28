@@ -3,11 +3,12 @@ import 'package:provider/provider.dart';
 import '../../core/constants/app_icons.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/navigation/app_routes.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/theme_provider.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import 'module_placeholder_screen.dart';
 
-/// Primary Material 3 navigation shell hosting Cashora's bottom destinations.
+/// Primary Material 3 navigation shell hosting Cashora's bottom destinations and drawer menu.
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
 
@@ -18,37 +19,41 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _selectedIndex = 0;
 
-  static const List<Widget> _pages = [
-    DashboardScreen(),
-    ModulePlaceholderScreen(
-      title: 'Safety Guides',
-      description: 'ATM safety, fraud awareness, rights, and solutions.',
-      icon: Icons.shield_outlined,
-      showAppBar: false,
-    ),
-    ModulePlaceholderScreen(
-      title: 'Safety Quizzes',
-      description: 'Interactive quizzes to test your ATM safety knowledge.',
-      icon: Icons.quiz_outlined,
-      showAppBar: false,
-    ),
-    ModulePlaceholderScreen(
-      title: 'Reference Library',
-      description: 'Offline glossary, checklists, and emergency helplines.',
-      icon: Icons.menu_book_outlined,
-      showAppBar: false,
-    ),
-    ModulePlaceholderScreen(
-      title: 'Your Progress',
-      description: 'Track completed guides, bookmarks, and quiz scores.',
-      icon: Icons.insights_outlined,
-      showAppBar: false,
-    ),
-  ];
+  void _selectTab(int index) {
+    setState(() => _selectedIndex = index);
+  }
 
   @override
   Widget build(BuildContext context) {
     final themeProvider = context.watch<ThemeProvider>();
+
+    final pages = [
+      DashboardScreen(onSelectTab: _selectTab),
+      const ModulePlaceholderScreen(
+        title: 'Safety Guides',
+        description: 'ATM safety, fraud awareness, rights, and solutions.',
+        icon: AppIcons.safety,
+        showAppBar: false,
+      ),
+      const ModulePlaceholderScreen(
+        title: 'Safety Quizzes',
+        description: 'Interactive quizzes to test your ATM safety knowledge.',
+        icon: AppIcons.quiz,
+        showAppBar: false,
+      ),
+      const ModulePlaceholderScreen(
+        title: 'Reference Library',
+        description: 'Offline glossary, checklists, and emergency helplines.',
+        icon: AppIcons.library,
+        showAppBar: false,
+      ),
+      const ModulePlaceholderScreen(
+        title: 'Your Progress',
+        description: 'Track completed guides, bookmarks, and quiz scores.',
+        icon: AppIcons.progress,
+        showAppBar: false,
+      ),
+    ];
 
     return Scaffold(
       appBar: AppBar(
@@ -75,12 +80,21 @@ class _AppShellState extends State<AppShell> {
           ),
         ],
       ),
-      body: _pages[_selectedIndex],
+      drawer: _CashoraNavigationDrawer(
+        selectedIndex: _selectedIndex,
+        onSelectTab: (index) {
+          Navigator.pop(context);
+          _selectTab(index);
+        },
+        onNavigateRoute: (route) {
+          Navigator.pop(context);
+          Navigator.pushNamed(context, route);
+        },
+      ),
+      body: pages[_selectedIndex],
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) {
-          setState(() => _selectedIndex = index);
-        },
+        onDestinationSelected: _selectTab,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
@@ -108,6 +122,130 @@ class _AppShellState extends State<AppShell> {
             label: AppStrings.navProgress,
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _CashoraNavigationDrawer extends StatelessWidget {
+  const _CashoraNavigationDrawer({
+    required this.selectedIndex,
+    required this.onSelectTab,
+    required this.onNavigateRoute,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onSelectTab;
+  final ValueChanged<String> onNavigateRoute;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final themeProvider = context.watch<ThemeProvider>();
+
+    return Drawer(
+      child: SafeArea(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [AppColors.navyPrimary, AppColors.tealSecondary],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(AppIcons.brand, color: AppColors.pureWhite, size: 36),
+                  SizedBox(height: 10),
+                  Text(
+                    AppStrings.appTitle,
+                    style: TextStyle(
+                      color: AppColors.pureWhite,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    AppStrings.splashTagline,
+                    style: TextStyle(color: Colors.white70, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.home_outlined),
+              title: const Text('Dashboard'),
+              selected: selectedIndex == 0,
+              onTap: () => onSelectTab(0),
+            ),
+            ListTile(
+              leading: const Icon(AppIcons.safety),
+              title: const Text('ATM Safety'),
+              onTap: () => onNavigateRoute(AppRoutes.safety),
+            ),
+            ListTile(
+              leading: const Icon(AppIcons.fraud),
+              title: const Text('Fraud Awareness'),
+              onTap: () => onNavigateRoute(AppRoutes.fraud),
+            ),
+            ListTile(
+              leading: const Icon(AppIcons.rights),
+              title: const Text('Customer Rights'),
+              onTap: () => onNavigateRoute(AppRoutes.rights),
+            ),
+            ListTile(
+              leading: const Icon(AppIcons.solutions),
+              title: const Text('ATM Solutions'),
+              onTap: () => onNavigateRoute(AppRoutes.solutions),
+            ),
+            ListTile(
+              leading: const Icon(AppIcons.emergency, color: AppColors.danger),
+              title: const Text('Emergency Guide'),
+              onTap: () => onNavigateRoute(AppRoutes.emergency),
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(AppIcons.tips),
+              title: const Text('Daily Tips'),
+              onTap: () => onNavigateRoute(AppRoutes.tips),
+            ),
+            ListTile(
+              leading: const Icon(AppIcons.bookmarks),
+              title: const Text('Bookmarks'),
+              onTap: () => onNavigateRoute(AppRoutes.bookmarks),
+            ),
+            ListTile(
+              leading: const Icon(AppIcons.search),
+              title: const Text('Search Guides'),
+              onTap: () => onNavigateRoute(AppRoutes.search),
+            ),
+            ListTile(
+              leading: const Icon(AppIcons.progress),
+              title: const Text('Progress Summary'),
+              onTap: () => onNavigateRoute(AppRoutes.progress),
+            ),
+            const Divider(),
+            SwitchListTile(
+              secondary: Icon(
+                themeProvider.isDarkMode
+                    ? AppIcons.lightMode
+                    : AppIcons.darkMode,
+              ),
+              title: Text(
+                'Dark Mode',
+                style: theme.textTheme.bodyLarge,
+              ),
+              value: themeProvider.isDarkMode,
+              onChanged: (_) => themeProvider.toggleTheme(),
+            ),
+          ],
+        ),
       ),
     );
   }
