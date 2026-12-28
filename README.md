@@ -104,7 +104,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **Dashboard** | `/home` | Implemented (Welcome, Search, Quick Actions, Daily Tip, Progress Summary, Categories, Drawer) |
 | **Onboarding** | `/onboarding` | Implemented (3-slide PageView + local persistence) |
 | **ATM Safety** | `/safety` | Implemented (6 Topics, Examples, Checklists, Bookmarks & Read Tracking) |
-| **Fraud Awareness** | `/fraud` | Planned |
+| **Fraud Awareness** | `/fraud` | Implemented (7 Defensive Threats: Warning Signs, Prevention, Safe Response) |
 | **Customer Rights** | `/rights` | Planned |
 | **ATM Problem Solutions** | `/solutions` | Planned |
 | **Emergency Guide** | `/emergency` | Planned |
@@ -143,6 +143,10 @@ cashora_trial2/
 │   │   ├── models/safety_module.dart
 │   │   └── repositories/module_repository.dart
 │   ├── features/
+│   │   ├── fraud_awareness/
+│   │   │   ├── fraud_awareness_screen.dart
+│   │   │   ├── fraud_repository.dart
+│   │   │   └── fraud_topic_model.dart
 │   │   ├── onboarding/
 │   │   │   ├── onboarding_data.dart
 │   │   │   └── onboarding_screen.dart
@@ -188,6 +192,9 @@ cashora_trial2/
 7. **ATM Safety Basics Module (`/safety` & Guides Tab):**
    - **Data Layer:** `SafetyTopic` model and `SafetyGuideRepository` providing 6 topics (*Meaning of ATM Safety*, *Before Visiting an ATM*, *Checking Surroundings*, *Protecting PIN Privacy*, *Safe Card Handling*, and *Completing Transactions Safely*), each with a simple explanation, real-world example, and actionable checklist.
    - **UI & Persistence:** `AtmSafetyScreen` renders expandable topic cards, tracks read completion (`completedGuides`) and bookmarks (`bookmarks`) via `LocalStorageService`, and updates module read progress (`X / 6 Read`).
+8. **Fraud Awareness Module (`/fraud`):**
+   - **Data Layer:** `FraudTopic` model and `FraudRepository` covering 7 defensive threats (*Card Trapping*, *Card Skimming*, *Shoulder Surfing*, *Fake Assistance*, *Suspicious Devices*, *Phishing*, and *Social Engineering*) with risk levels, warning signs, prevention steps, and safe responses.
+   - **UI & Persistence:** `FraudAwarenessScreen` renders expandable threat cards with risk badges, emergency escalation button (`/emergency`), bookmarking, and read-completion tracking (`X / 7 Read`).
 
 ### Application Flow Diagram
 
@@ -213,5 +220,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (6/6 tests covering onboarding, skip persistence, dashboard sections & tip cycling, drawer menu, ATM Safety Basics 6 topics + bookmark/read persistence, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (7/7 tests covering onboarding, skip persistence, dashboard sections & tip cycling, drawer menu, ATM Safety Basics 6 topics, Fraud Awareness 7 defensive threats + bookmark/read persistence, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
