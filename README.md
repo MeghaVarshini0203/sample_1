@@ -241,7 +241,11 @@ cashora_trial2/
 │           ├── module_placeholder_screen.dart
 │           └── responsive_layout.dart
 ├── test/
-│   └── widget_test.dart                   # Foundation boot & dashboard widget test
+│   ├── widget_test.dart                   # Core screens, onboarding, themes & accessibility tests
+│   ├── app_navigation_test.dart           # All 19 routes, 5 bottom tabs, dark/tablet layout & quiz bank
+│   ├── advanced_learning_test.dart        # 108-question bank, interactive lab, streaks & search
+│   ├── gamification_test.dart             # Duplicate-safe lesson/quiz rewards, levels & challenges
+│   └── education_hub_test.dart            # RBI-verified case studies, search, revision & bookmarks
 ├── pubspec.yaml
 └── README.md
 ```
@@ -361,7 +365,7 @@ flutter pub get
 
 ### Static Analysis & Automated Tests
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget & Integration Tests:** `flutter test` — `All tests passed!` (35/35 tests across `test/widget_test.dart`, `test/app_navigation_test.dart`, `test/advanced_learning_test.dart`, `test/gamification_test.dart`, and `test/education_hub_test.dart` covering all routes, 108-question bank, interactive activities, RBI-verified case studies, duplicate-safe gamification rewards, streaks, levels, goals, and all core modules)
+- **Widget & Integration Tests:** `flutter test` — `All tests passed!` (36/36 tests across `test/widget_test.dart`, `test/app_navigation_test.dart`, `test/advanced_learning_test.dart`, `test/gamification_test.dart`, and `test/education_hub_test.dart` covering all 19 routes, 108-question bank, interactive activities, RBI-verified case studies, duplicate-safe gamification rewards, streaks, levels, goals, dark mode tablet layout, and all core modules)
 
 ### Android Release Configuration & APK Build
 - **Application ID:** `com.cashora.cashora`
@@ -376,7 +380,7 @@ flutter pub get
   flutter test
   flutter build apk --release
   ```
-- **Verified Release APK:** `build/app/outputs/flutter-apk/app-release.apk` (~`49.7 MB`)
+- **Verified Release APK:** `build/app/outputs/flutter-apk/app-release.apk` (~`50.4 MB`)
 - **Install on Android Device:**
   ```bash
   adb install -r build/app/outputs/flutter-apk/app-release.apk
