@@ -8,8 +8,8 @@ import '../../core/theme/theme_provider.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/progress/progress_screen.dart';
 import '../../features/quiz/quiz_screen.dart';
+import '../../features/reference_library/reference_library_screen.dart';
 import '../../features/safety_basics/atm_safety_screen.dart';
-import 'module_placeholder_screen.dart';
 
 /// Primary Material 3 navigation shell hosting Cashora's bottom destinations and drawer menu.
 class AppShell extends StatefulWidget {
@@ -34,12 +34,7 @@ class _AppShellState extends State<AppShell> {
       DashboardScreen(onSelectTab: _selectTab),
       const AtmSafetyScreen(showAppBar: false),
       const QuizScreen(showAppBar: false),
-      const ModulePlaceholderScreen(
-        title: 'Reference Library',
-        description: 'Offline glossary, checklists, and emergency helplines.',
-        icon: AppIcons.library,
-        showAppBar: false,
-      ),
+      const ReferenceLibraryScreen(showAppBar: false),
       const ProgressScreen(showAppBar: false),
     ];
 

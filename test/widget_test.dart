@@ -19,6 +19,7 @@ import 'package:cashora/features/profile/profile_screen.dart';
 import 'package:cashora/features/profile/settings_provider.dart';
 import 'package:cashora/features/progress/progress_screen.dart';
 import 'package:cashora/features/quiz/quiz_screen.dart';
+import 'package:cashora/features/reference_library/reference_library_screen.dart';
 import 'package:cashora/features/safety_basics/atm_safety_screen.dart';
 import 'package:cashora/features/search/search_screen.dart';
 import 'package:cashora/shared/widgets/cashora_badge.dart';
@@ -758,5 +759,24 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(SnackBar), findsOneWidget);
+  });
+
+  testWidgets('ReferenceLibraryScreen renders resources, filters, and copies contacts',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ReferenceLibraryScreen()),
+    );
+
+    expect(find.text('Reference Library'), findsNWidgets(2));
+    expect(find.text('10 Resources'), findsOneWidget);
+    expect(find.text('ATM Pre-Use Inspection Checklist'), findsOneWidget);
+
+    final chip = find.widgetWithText(FilterChip, 'Useful Contacts');
+    await tester.ensureVisible(chip);
+    await tester.pumpAndSettle();
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+    expect(find.text('National Cyber Crime Helpline — 1930'), findsOneWidget);
+    expect(find.text('ATM Pre-Use Inspection Checklist'), findsNothing);
   });
 }

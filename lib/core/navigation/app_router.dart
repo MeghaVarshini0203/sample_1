@@ -11,6 +11,7 @@ import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/profile/profile_screen.dart';
 import '../../features/progress/progress_screen.dart';
 import '../../features/quiz/quiz_screen.dart';
+import '../../features/reference_library/reference_library_screen.dart';
 import '../../features/safety_basics/atm_safety_screen.dart';
 import '../../features/search/search_screen.dart';
 import '../../features/splash/splash_screen.dart';
@@ -107,11 +108,9 @@ class AppRouter {
           settings: settings,
         );
       case AppRoutes.library:
-        return _placeholder(
-          settings,
-          title: 'Reference Library',
-          description: 'Offline ATM terminology, codes, and checklists.',
-          icon: Icons.menu_book_outlined,
+        return MaterialPageRoute<void>(
+          builder: (_) => const ReferenceLibraryScreen(),
+          settings: settings,
         );
       default:
         return _placeholder(
