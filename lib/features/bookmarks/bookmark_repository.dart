@@ -2,6 +2,7 @@ import '../../core/constants/app_icons.dart';
 import '../../core/navigation/app_routes.dart';
 import '../atm_solutions/atm_solutions_repository.dart';
 import '../customer_rights/customer_rights_repository.dart';
+import '../education_hub/education_repository.dart';
 import '../fraud_awareness/fraud_repository.dart';
 import '../safety_basics/safety_guide_repository.dart';
 import 'bookmark_model.dart';
@@ -101,6 +102,19 @@ class BookmarkRepository {
           category: BookmarkCategory.safetyTip,
           route: AppRoutes.tips,
           icon: AppIcons.tips,
+        ),
+      );
+    }
+
+    for (final study in const EducationRepository().getCaseStudies()) {
+      items.add(
+        BookmarkItem(
+          id: study.id,
+          title: study.title,
+          summary: study.summary,
+          category: BookmarkCategory.lesson,
+          route: AppRoutes.caseStudies,
+          icon: study.icon,
         ),
       );
     }

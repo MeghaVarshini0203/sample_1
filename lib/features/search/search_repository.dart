@@ -3,6 +3,7 @@ import '../../core/navigation/app_routes.dart';
 import '../atm_solutions/atm_solutions_repository.dart';
 import '../bookmarks/bookmark_repository.dart';
 import '../customer_rights/customer_rights_repository.dart';
+import '../education_hub/education_repository.dart';
 import '../fraud_awareness/fraud_repository.dart';
 import '../safety_basics/safety_guide_repository.dart';
 import 'search_model.dart';
@@ -93,6 +94,21 @@ class SearchRepository {
           category: SearchCategory.safetyTip,
           route: AppRoutes.tips,
           icon: AppIcons.tips,
+        ),
+      );
+    }
+
+    for (final study in const EducationRepository().getCaseStudies()) {
+      entries.add(
+        SearchEntry(
+          id: study.id,
+          title: study.title,
+          snippet: study.summary,
+          keywords:
+              '${study.caseStudy} ${study.safeTakeaway} ${study.topic.label}',
+          category: SearchCategory.safetyLesson,
+          route: AppRoutes.caseStudies,
+          icon: study.icon,
         ),
       );
     }

@@ -3,6 +3,7 @@ import '../../features/atm_solutions/atm_solutions_screen.dart';
 import '../../features/bookmarks/bookmarks_screen.dart';
 import '../../features/customer_rights/customer_rights_screen.dart';
 import '../../features/daily_tips/daily_tips_screen.dart';
+import '../../features/education_hub/case_studies_screen.dart';
 import '../../features/emergency/emergency_screen.dart';
 import '../../features/fraud_awareness/fraud_awareness_screen.dart';
 import '../../features/gamification/rewards_dashboard_screen.dart';
@@ -123,6 +124,11 @@ class AppRouter {
       case AppRoutes.rewards:
         return MaterialPageRoute<void>(
           builder: (_) => const RewardsDashboardScreen(),
+          settings: settings,
+        );
+      case AppRoutes.caseStudies:
+        return MaterialPageRoute<void>(
+          builder: (_) => const CaseStudiesScreen(),
           settings: settings,
         );
       case AppRoutes.library:
