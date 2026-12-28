@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cashora/app.dart';
 import 'package:cashora/core/storage/local_storage_service.dart';
 import 'package:cashora/core/theme/theme_provider.dart';
+import 'package:cashora/features/atm_solutions/atm_solutions_screen.dart';
 import 'package:cashora/features/customer_rights/customer_rights_screen.dart';
 import 'package:cashora/features/fraud_awareness/fraud_awareness_screen.dart';
 import 'package:cashora/features/safety_basics/atm_safety_screen.dart';
@@ -290,5 +291,45 @@ void main() {
     await tester.scrollUntilVisible(find.text('1 / 6 Read'), -200);
     expect(find.text('1 / 6 Read'), findsOneWidget);
     expect(storage.completedGuides, contains('rights_failed_atm'));
+  });
+
+  testWidgets('AtmSolutionsScreen renders 6 problem scenarios and step-by-step guidance',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await LocalStorageService.init();
+
+    await tester.pumpWidget(
+      Provider<LocalStorageService>.value(
+        value: storage,
+        child: const MaterialApp(home: AtmSolutionsScreen()),
+      ),
+    );
+
+    expect(find.text('ATM Problem Solutions'), findsNWidgets(2));
+    expect(find.text('0 / 6 Read'), findsOneWidget);
+    expect(find.text('1. Cash Not Received (Account Debited)'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('6. Unauthorized Transactions'), 200);
+    expect(find.text('6. Unauthorized Transactions'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('1. Cash Not Received (Account Debited)'),
+      -200,
+    );
+    await tester.tap(find.text('1. Cash Not Received (Account Debited)'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1. Immediate Steps (At the ATM)'), findsOneWidget);
+    expect(find.text('2. Next Steps (Bank & Recovery)'), findsOneWidget);
+    expect(find.text('3. Evidence to Keep'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Mark as Read'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mark as Read'));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('1 / 6 Read'), -200);
+    expect(find.text('1 / 6 Read'), findsOneWidget);
+    expect(storage.completedGuides, contains('solution_cash_not_received'));
   });
 }

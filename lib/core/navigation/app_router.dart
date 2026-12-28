@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../features/atm_solutions/atm_solutions_screen.dart';
 import '../../features/customer_rights/customer_rights_screen.dart';
 import '../../features/fraud_awareness/fraud_awareness_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
@@ -45,11 +46,9 @@ class AppRouter {
           settings: settings,
         );
       case AppRoutes.solutions:
-        return _placeholder(
-          settings,
-          title: 'ATM Problem Solutions',
-          description: 'Step-by-step recovery for stuck cards and failed debits.',
-          icon: Icons.build_circle_outlined,
+        return MaterialPageRoute<void>(
+          builder: (_) => const AtmSolutionsScreen(),
+          settings: settings,
         );
       case AppRoutes.emergency:
         return _placeholder(
