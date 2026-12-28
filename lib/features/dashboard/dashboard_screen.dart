@@ -8,6 +8,7 @@ import '../../core/theme/app_colors.dart';
 import '../../data/repositories/module_repository.dart';
 import '../../features/bookmarks/bookmark_provider.dart';
 import '../../features/bookmarks/bookmark_repository.dart';
+import '../../shared/widgets/cashora_animated_reveal.dart';
 import '../../shared/widgets/cashora_badge.dart';
 import '../../shared/widgets/cashora_button.dart';
 import '../../shared/widgets/cashora_card.dart';
@@ -69,7 +70,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           child: ListView(
             padding: EdgeInsets.symmetric(horizontal: padding, vertical: 16),
             children: [
-              _buildWelcomeSection(context),
+              CashoraAnimatedReveal(child: _buildWelcomeSection(context)),
               const SizedBox(height: 16),
               _buildSearchBar(context),
               const SizedBox(height: 20),

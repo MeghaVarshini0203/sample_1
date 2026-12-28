@@ -24,6 +24,7 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
       colorScheme: colorScheme,
       textTheme: AppTypography.lightTextTheme(),
       scaffoldBackgroundColor: AppColors.lightBackground,
@@ -114,6 +115,7 @@ class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
       colorScheme: colorScheme,
       textTheme: AppTypography.darkTextTheme(),
       scaffoldBackgroundColor: AppColors.darkBackground,

@@ -151,15 +151,18 @@ class _SplashScreenState extends State<SplashScreen>
               const Spacer(),
               FadeTransition(
                 opacity: _textFade,
-                child: const Padding(
-                  padding: EdgeInsets.only(bottom: 32),
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 32),
                   child: SizedBox(
                     width: 28,
                     height: 28,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.5,
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        AppColors.tealAccent,
+                    child: Semantics(
+                      label: 'Loading Cashora ATM Safety Guide',
+                      child: const CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          AppColors.tealAccent,
+                        ),
                       ),
                     ),
                   ),

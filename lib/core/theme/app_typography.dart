@@ -7,12 +7,12 @@ class AppTypography {
 
   static TextTheme lightTextTheme() => _buildTextTheme(
         primaryText: AppColors.navyPrimary,
-        secondaryText: const Color(0xFF475569),
+        secondaryText: const Color(0xFF334155),
       );
 
   static TextTheme darkTextTheme() => _buildTextTheme(
         primaryText: AppColors.pureWhite,
-        secondaryText: const Color(0xFFCBD5E1),
+        secondaryText: const Color(0xFFE2E8F0),
       );
 
   static TextTheme _buildTextTheme({

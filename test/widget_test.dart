@@ -23,6 +23,7 @@ import 'package:cashora/features/quiz/quiz_screen.dart';
 import 'package:cashora/features/reference_library/reference_library_screen.dart';
 import 'package:cashora/features/safety_basics/atm_safety_screen.dart';
 import 'package:cashora/features/search/search_screen.dart';
+import 'package:cashora/shared/widgets/cashora_animated_reveal.dart';
 import 'package:cashora/shared/widgets/cashora_badge.dart';
 import 'package:cashora/shared/widgets/cashora_button.dart';
 import 'package:cashora/shared/widgets/responsive_layout.dart';
@@ -815,5 +816,45 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('support@cashora-guide.example'), findsOneWidget);
+  });
+
+  testWidgets('CashoraAnimatedReveal and global text scaling respect accessibility settings',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({'cashora_onboarding_done': true});
+    final storage = await LocalStorageService.init();
+    final themeProvider = ThemeProvider(storage);
+    final settingsProvider = SettingsProvider(storage);
+    await settingsProvider.setTextScale(1.3);
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          Provider<LocalStorageService>.value(value: storage),
+          ChangeNotifierProvider<ThemeProvider>.value(value: themeProvider),
+          ChangeNotifierProvider<SettingsProvider>.value(
+            value: settingsProvider,
+          ),
+        ],
+        child: const CashoraApp(),
+      ),
+    );
+
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+
+    final media = MediaQuery.of(tester.element(find.text('Cashora – ATM Safety Guide')));
+    expect(media.textScaler.scale(1.0), 1.3);
+
+    await tester.pumpWidget(
+      const MediaQuery(
+        data: MediaQueryData(disableAnimations: true),
+        child: MaterialApp(
+          home: Scaffold(
+            body: CashoraAnimatedReveal(child: Text('Reduced Motion Ready')),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Reduced Motion Ready'), findsOneWidget);
   });
 }

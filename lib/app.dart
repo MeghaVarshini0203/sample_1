@@ -24,8 +24,10 @@ class CashoraApp extends StatelessWidget {
       themeMode: themeMode,
       builder: (context, child) {
         final media = MediaQuery.of(context);
+        final systemFactor = media.textScaler.scale(1.0);
+        final combinedScale = (systemFactor * textScale).clamp(0.85, 1.5);
         return MediaQuery(
-          data: media.copyWith(textScaler: TextScaler.linear(textScale)),
+          data: media.copyWith(textScaler: TextScaler.linear(combinedScale)),
           child: child ?? const SizedBox.shrink(),
         );
       },
