@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../features/atm_solutions/atm_solutions_screen.dart';
+import '../../features/bookmarks/bookmarks_screen.dart';
 import '../../features/customer_rights/customer_rights_screen.dart';
 import '../../features/emergency/emergency_screen.dart';
 import '../../features/fraud_awareness/fraud_awareness_screen.dart';
@@ -69,11 +70,9 @@ class AppRouter {
           settings: settings,
         );
       case AppRoutes.bookmarks:
-        return _placeholder(
-          settings,
-          title: 'Bookmarks',
-          description: 'Saved guides and quick-access safety cards.',
-          icon: Icons.bookmark_outline,
+        return MaterialPageRoute<void>(
+          builder: (_) => const BookmarksScreen(),
+          settings: settings,
         );
       case AppRoutes.search:
         return _placeholder(

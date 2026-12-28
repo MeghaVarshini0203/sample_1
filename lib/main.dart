@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'app.dart';
 import 'core/storage/local_storage_service.dart';
 import 'core/theme/theme_provider.dart';
+import 'features/bookmarks/bookmark_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,6 +15,9 @@ Future<void> main() async {
         Provider<LocalStorageService>.value(value: storage),
         ChangeNotifierProvider<ThemeProvider>(
           create: (_) => ThemeProvider(storage),
+        ),
+        ChangeNotifierProvider<BookmarkProvider>(
+          create: (_) => BookmarkProvider(storage),
         ),
       ],
       child: const CashoraApp(),

@@ -6,6 +6,8 @@ import '../../core/navigation/app_routes.dart';
 import '../../core/storage/local_storage_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/repositories/module_repository.dart';
+import '../../features/bookmarks/bookmark_provider.dart';
+import '../../features/bookmarks/bookmark_repository.dart';
 import '../../shared/widgets/cashora_badge.dart';
 import '../../shared/widgets/cashora_button.dart';
 import '../../shared/widgets/cashora_card.dart';
@@ -27,13 +29,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   final TextEditingController _searchController = TextEditingController();
   int _tipIndex = 0;
 
-  static const List<String> _dailyTips = [
-    'Always tug gently on the card reader slot before inserting your card to detect loose skimmers.',
-    'Shield the ATM keypad with your free hand every time you enter your PIN, even when alone.',
-    'Never accept assistance from strangers inside an ATM booth or share your PIN or OTP.',
-    'Enable instant SMS and banking app alerts so unauthorized withdrawals are caught immediately.',
-  ];
-
   @override
   void dispose() {
     _searchController.dispose();
@@ -47,7 +42,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   void _cycleTip() {
     setState(() {
-      _tipIndex = (_tipIndex + 1) % _dailyTips.length;
+      _tipIndex = (_tipIndex + 1) % BookmarkRepository.dailySafetyTips.length;
     });
   }
 
@@ -55,9 +50,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final storage = context.watch<LocalStorageService?>();
+    final bookmarkProvider = context.watch<BookmarkProvider?>();
     final modules = const ModuleRepository().getModules();
     final completedCount = storage?.completedGuides.length ?? 0;
-    final bookmarksCount = storage?.bookmarks.length ?? 0;
+    final bookmarksCount =
+        bookmarkProvider?.count ?? storage?.bookmarks.length ?? 0;
     final quizzesCount = storage?.quizzesCompleted ?? 0;
     final progressRatio =
         modules.isEmpty ? 0.0 : (completedCount / modules.length).clamp(0.0, 1.0);
@@ -273,6 +270,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Widget _buildSafetyTipCard(ThemeData theme) {
+    final tip = BookmarkRepository.dailySafetyTips[_tipIndex];
+    final bookmarkProvider = context.watch<BookmarkProvider?>();
+    final storage = context.watch<LocalStorageService?>();
+    final isBookmarked = bookmarkProvider?.isBookmarked(tip.id) ??
+        (storage?.bookmarks.contains(tip.id) ?? false);
+
     return CashoraCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -281,11 +284,34 @@ class _DashboardScreenState extends State<DashboardScreen> {
             children: [
               const Icon(AppIcons.tips, color: AppColors.tealSecondary),
               const SizedBox(width: 8),
-              Text(
-                'Safety Tip of the Day',
-                style: theme.textTheme.titleMedium,
+              Expanded(
+                child: Text(
+                  'Safety Tip of the Day',
+                  style: theme.textTheme.titleMedium,
+                ),
               ),
-              const Spacer(),
+              IconButton(
+                tooltip:
+                    isBookmarked ? 'Remove tip bookmark' : 'Bookmark safety tip',
+                icon: Icon(
+                  isBookmarked ? AppIcons.bookmarksFilled : AppIcons.bookmarks,
+                  color: isBookmarked ? AppColors.tealSecondary : null,
+                ),
+                onPressed: () async {
+                  if (bookmarkProvider != null) {
+                    await bookmarkProvider.toggle(tip.id);
+                  } else if (storage != null) {
+                    final next = Set<String>.from(storage.bookmarks);
+                    if (next.contains(tip.id)) {
+                      next.remove(tip.id);
+                    } else {
+                      next.add(tip.id);
+                    }
+                    await storage.setBookmarks(next.toList());
+                    if (mounted) setState(() {});
+                  }
+                },
+              ),
               TextButton(
                 onPressed: _cycleTip,
                 child: const Text('Next Tip'),
@@ -294,7 +320,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            _dailyTips[_tipIndex],
+            tip.text,
             style: theme.textTheme.bodyLarge,
           ),
           const SizedBox(height: 12),

@@ -6,6 +6,8 @@ import 'package:cashora/app.dart';
 import 'package:cashora/core/storage/local_storage_service.dart';
 import 'package:cashora/core/theme/theme_provider.dart';
 import 'package:cashora/features/atm_solutions/atm_solutions_screen.dart';
+import 'package:cashora/features/bookmarks/bookmark_provider.dart';
+import 'package:cashora/features/bookmarks/bookmarks_screen.dart';
 import 'package:cashora/features/customer_rights/customer_rights_screen.dart';
 import 'package:cashora/features/emergency/emergency_screen.dart';
 import 'package:cashora/features/fraud_awareness/fraud_awareness_screen.dart';
@@ -480,5 +482,47 @@ void main() {
     await tester.tap(find.text('Retry Quiz'));
     await tester.pumpAndSettle();
     expect(find.text('Question 1 of 4'), findsOneWidget);
+  });
+
+  testWidgets('BookmarksScreen displays saved lessons, tips, rights and removes bookmarks',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({
+      'cashora_bookmarks': [
+        'safety_meaning',
+        'tip_slot_check',
+        'rights_failed_atm',
+      ],
+    });
+    final storage = await LocalStorageService.init();
+    final bookmarkProvider = BookmarkProvider(storage);
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          Provider<LocalStorageService>.value(value: storage),
+          ChangeNotifierProvider<BookmarkProvider>.value(
+            value: bookmarkProvider,
+          ),
+        ],
+        child: const MaterialApp(home: BookmarksScreen()),
+      ),
+    );
+
+    expect(find.text('3 Saved'), findsOneWidget);
+    expect(find.text('1. Meaning of ATM Safety'), findsOneWidget);
+    expect(find.text('Inspect the Card Slot'), findsOneWidget);
+    expect(find.text('1. Failed ATM Transactions (T+5 Rule)'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Safety Tips'));
+    await tester.pumpAndSettle();
+    expect(find.text('Inspect the Card Slot'), findsOneWidget);
+    expect(find.text('1. Meaning of ATM Safety'), findsNothing);
+
+    await tester.tap(find.byTooltip('Remove bookmark'));
+    await tester.pumpAndSettle();
+
+    expect(bookmarkProvider.isBookmarked('tip_slot_check'), isFalse);
+    expect(storage.bookmarks, isNot(contains('tip_slot_check')));
+    expect(find.text('2 Saved'), findsOneWidget);
   });
 }
