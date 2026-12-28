@@ -102,7 +102,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | :--- | :--- | :--- |
 | **Splash & App Shell** | `/` , `/home` | Implemented (Animated Splash + Nav Shell) |
 | **Dashboard** | `/home` | Implemented (Module Grid) |
-| **Onboarding** | `/onboarding` | Planned |
+| **Onboarding** | `/onboarding` | Implemented (3-slide PageView + local persistence) |
 | **ATM Safety** | `/safety` | Planned |
 | **Fraud Awareness** | `/fraud` | Planned |
 | **Customer Rights** | `/rights` | Planned |
@@ -143,6 +143,9 @@ cashora_trial2/
 │   │   ├── models/safety_module.dart
 │   │   └── repositories/module_repository.dart
 │   ├── features/
+│   │   ├── onboarding/
+│   │   │   ├── onboarding_data.dart
+│   │   │   └── onboarding_screen.dart
 │   │   ├── splash/
 │   │   │   ├── splash_screen.dart
 │   │   │   └── widgets/cashora_logo.dart
@@ -167,10 +170,11 @@ cashora_trial2/
 ## 9. Proposed Technical Flow
 
 1. **Startup:** `main.dart` initializes `WidgetsFlutterBinding` and `LocalStorageService` (`SharedPreferences`), then mounts `CashoraApp` with `ThemeProvider`.
-2. **Android Native Launch & Splash Transition:** Android displays `@drawable/launch_background` (navy `#0A2540` with centered `ic_launcher_foreground`), then `SplashScreen` animates `CashoraLogo`, `AtmSafetyShieldIllustration`, `Cashora`, and `"Your Safety, Our Priority."` (`1100ms` fade/scale/slide) before navigating to `AppRoutes.home` (`AppShell`) after `1800ms`.
-3. **Launcher Icon & Branding:** Adaptive icon (`mipmap-anydpi-v26/ic_launcher.xml`) and density PNGs (`mipmap-mdpi` through `mipmap-xxxhdpi`) pair with `android:label="Cashora"`.
-4. **Navigation Shell:** `AppShell` hosts the Material 3 `NavigationBar` (Home, Guides, Quiz, Library, Progress) and top-bar actions for Search, Bookmarks, and Light/Dark theme toggling.
-5. **Module Routing:** Selecting a module card on `DashboardScreen` pushes its named route via `AppRouter.onGenerateRoute`.
+2. **Android Native Launch & Splash Transition:** Android displays `@drawable/launch_background` (navy `#0A2540` with centered `ic_launcher_foreground`), then `SplashScreen` animates `CashoraLogo`, `AtmSafetyShieldIllustration`, `Cashora`, and `"Your Safety, Our Priority."` (`1100ms` fade/scale/slide) before checking `LocalStorageService.isOnboardingDone` after `1800ms`.
+3. **Onboarding Flow (`/onboarding`):** First-time users are routed to `OnboardingScreen`, which presents 3 scrollable `PageView` slides (*ATM Safety First*, *Stop ATM Fraud*, *Know Your Customer Rights*), animated page indicators, `Skip`, `Next`, and `Get Started` controls. Completing or skipping saves `cashora_onboarding_done = true` in `SharedPreferences` and replaces the route with `AppRoutes.home`.
+4. **Launcher Icon & Branding:** Adaptive icon (`mipmap-anydpi-v26/ic_launcher.xml`) and density PNGs (`mipmap-mdpi` through `mipmap-xxxhdpi`) pair with `android:label="Cashora"`.
+5. **Navigation Shell:** `AppShell` hosts the Material 3 `NavigationBar` (Home, Guides, Quiz, Library, Progress) and top-bar actions for Search, Bookmarks, and Light/Dark theme toggling.
+6. **Module Routing:** Selecting a module card on `DashboardScreen` pushes its named route via `AppRouter.onGenerateRoute`.
 
 ### Application Flow Diagram
 
@@ -178,8 +182,10 @@ cashora_trial2/
 flowchart LR
     Start(["App Launch"]) --> Native["Android LaunchTheme (#0A2540 + Logo)"]
     Native --> Init["Init LocalStorageService & ThemeProvider"]
-    Init --> Splash["SplashScreen (Logo + Shield + Tagline Animation)"]
-    Splash -->|"1800ms Auto-Nav"| Shell["AppShell (Material 3 NavigationBar)"]
+    Init --> Splash["SplashScreen (1800ms Animation)"]
+    Splash -->|"isOnboardingDone == false"| Onboarding["OnboardingScreen (3 Slides: Safety, Fraud, Rights)"]
+    Onboarding -->|"Skip / Get Started -> Save Flag"| Shell["AppShell (Material 3 NavigationBar)"]
+    Splash -->|"isOnboardingDone == true"| Shell
     Shell --> Home["DashboardScreen"]
     Shell --> Guides["Guides Tab"]
     Shell --> Quiz["Quiz Tab"]
@@ -194,5 +200,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (3/3 tests covering app boot, light/dark theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (5/5 tests covering first-launch onboarding, skip persistence, returning-user routing, light/dark theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
