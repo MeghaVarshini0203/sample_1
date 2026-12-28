@@ -134,7 +134,9 @@ cashora_trial2/
 │   │   ├── navigation/
 │   │   │   ├── app_router.dart
 │   │   │   └── app_routes.dart
-│   │   ├── storage/local_storage_service.dart
+│   │   ├── storage/
+│   │   │   ├── local_storage_service.dart
+│   │   │   └── storage_models.dart
 │   │   └── theme/
 │   │       ├── app_colors.dart
 │   │       ├── app_theme.dart
@@ -261,6 +263,9 @@ cashora_trial2/
 17. **Learning Progress Module (`/progress` & Progress Tab):**
    - **Calculation & Tracking (`ProgressCalculator`):** Computes `completedLessons` vs. `totalLessons` across ATM Safety (6), 3-Step Learning Guide (3), Fraud Awareness (7), Customer Rights (6), and ATM Problem Solutions (6), deriving `overallPercentage`, `bestQuizScore`, `quizzesCompleted`, `bookmarksCount`, and 6 unlockable `AchievementBadge` milestones.
    - **Dashboard (`ProgressScreen`):** Displays an overview progress banner, 4-card statistics grid, interactive per-module progress bars, and achievement cards.
+18. **Local Database & Persistence Flow (`lib/core/storage/`):**
+   - **Data Models (`storage_models.dart`):** Typed JSON-serializable models `StoredQuizResult`, `UserSettings`, and `LearningProgressSnapshot`.
+   - **Storage Service (`LocalStorageService`):** Persists onboarding (`cashora_onboarding_done`), bookmarks (`cashora_bookmarks`), completed lessons (`cashora_completed_guides`), quiz history & best score (`cashora_quiz_history`, `cashora_quizzes_completed`, `cashora_best_quiz_score`), user settings (`cashora_user_settings`, `cashora_theme_mode`), and a synchronized `LearningProgressSnapshot` (`cashora_progress_snapshot`) using `SharedPreferences`.
 
 ### Application Flow Diagram
 
@@ -286,5 +291,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (16/16 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress & Achievements, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (17/17 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress & Achievements, Local Database JSON persistence, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
