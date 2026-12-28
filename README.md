@@ -104,6 +104,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **Dashboard** | `/home` | Implemented (Welcome, Search, Quick Actions, Daily Tip, Progress Summary, Categories, Drawer) |
 | **Onboarding** | `/onboarding` | Implemented (3-slide PageView + local persistence) |
 | **ATM Safety** | `/safety` | Implemented (6 Topics, Examples, Checklists, Bookmarks & Read Tracking) |
+| **3-Step Learning Guide** | `/learning-guide` | Implemented (Before / During / After Stages, Illustrations, Previous/Next, Progress) |
 | **Fraud Awareness** | `/fraud` | Implemented (7 Defensive Threats: Warning Signs, Prevention, Safe Response) |
 | **Customer Rights** | `/rights` | Implemented (6 RBI-Referenced Topics, Source Dates & Copyable Links) |
 | **ATM Problem Solutions** | `/solutions` | Implemented (6 Scenarios: Immediate Steps, Next Steps, Evidence, Escalation) |
@@ -159,6 +160,10 @@ cashora_trial2/
 │   │   │   ├── fraud_awareness_screen.dart
 │   │   │   ├── fraud_repository.dart
 │   │   │   └── fraud_topic_model.dart
+│   │   ├── learning_guide/
+│   │   │   ├── learning_guide_repository.dart
+│   │   │   ├── learning_guide_screen.dart
+│   │   │   └── learning_stage_model.dart
 │   │   ├── onboarding/
 │   │   │   ├── onboarding_data.dart
 │   │   │   └── onboarding_screen.dart
@@ -216,6 +221,8 @@ cashora_trial2/
 11. **Emergency Safety Guide (`/emergency`):**
    - **Data Layer:** `EmergencyScenario` and `OfficialHelpline` models in `EmergencyRepository` covering suspected fraud, lost/stolen cards, suspicious kiosk activity, unauthorized transactions, and contacting banks.
    - **Official Indian Reporting & Privacy:** Displays copyable official contacts (`1930`, `https://cybercrime.gov.in`, `112`, `14448 / https://cms.rbi.org.in`) alongside an explicit privacy guarantee that Cashora never collects ATM PINs, OTPs, CVVs, or card numbers.
+12. **Illustrated 3-Step ATM Learning Guide (`/learning-guide`):**
+   - **Workflow:** Guides users sequentially through *Before Using ATM*, *During ATM Use*, and *After Completing Transaction* with custom stage illustrations, numbered action steps, `Previous` / `Next` / `Finish Guide` navigation, step dots, `LinearProgressIndicator`, and completion status persisted to `LocalStorageService.completedGuides`.
 
 ### Application Flow Diagram
 
@@ -241,5 +248,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (10/10 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (11/11 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
