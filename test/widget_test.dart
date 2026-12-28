@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cashora/app.dart';
 import 'package:cashora/core/storage/local_storage_service.dart';
 import 'package:cashora/core/theme/theme_provider.dart';
+import 'package:cashora/features/fraud_awareness/fraud_awareness_screen.dart';
 import 'package:cashora/features/safety_basics/atm_safety_screen.dart';
 import 'package:cashora/shared/widgets/cashora_badge.dart';
 import 'package:cashora/shared/widgets/cashora_button.dart';
@@ -203,5 +204,48 @@ void main() {
     expect(find.text('1 / 6 Read'), findsOneWidget);
     expect(storage.bookmarks, contains('safety_meaning'));
     expect(storage.completedGuides, contains('safety_meaning'));
+  });
+
+  testWidgets('FraudAwarenessScreen renders 7 topics and defensive guidance',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await LocalStorageService.init();
+
+    await tester.pumpWidget(
+      Provider<LocalStorageService>.value(
+        value: storage,
+        child: const MaterialApp(home: FraudAwarenessScreen()),
+      ),
+    );
+
+    expect(find.text('ATM Fraud Awareness'), findsOneWidget);
+    expect(find.text('0 / 7 Read'), findsOneWidget);
+    expect(find.text('1. Card Trapping'), findsOneWidget);
+    expect(find.text('2. Card Skimming'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('7. Social Engineering'), 200);
+    expect(find.text('6. Phishing'), findsOneWidget);
+    expect(find.text('7. Social Engineering'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('1. Card Trapping'), -200);
+    await tester.tap(find.text('1. Card Trapping'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Warning Signs'), findsOneWidget);
+    expect(find.text('Prevention'), findsOneWidget);
+    expect(find.text('Safe Response'), findsOneWidget);
+
+    await tester.ensureVisible(find.byTooltip('Bookmark topic'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Bookmark topic'));
+    await tester.ensureVisible(find.text('Mark as Read'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mark as Read'));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('1 / 7 Read'), -200);
+    expect(find.text('1 / 7 Read'), findsOneWidget);
+    expect(storage.bookmarks, contains('fraud_card_trapping'));
+    expect(storage.completedGuides, contains('fraud_card_trapping'));
   });
 }

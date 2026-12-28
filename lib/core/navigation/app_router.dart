@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../features/fraud_awareness/fraud_awareness_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/safety_basics/atm_safety_screen.dart';
 import '../../features/splash/splash_screen.dart';
@@ -33,11 +34,9 @@ class AppRouter {
           settings: settings,
         );
       case AppRoutes.fraud:
-        return _placeholder(
-          settings,
-          title: 'Fraud Awareness',
-          description: 'Spot skimmers, card traps, and social engineering.',
-          icon: Icons.warning_amber_rounded,
+        return MaterialPageRoute<void>(
+          builder: (_) => const FraudAwarenessScreen(),
+          settings: settings,
         );
       case AppRoutes.rights:
         return _placeholder(
