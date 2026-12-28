@@ -14,6 +14,8 @@ import 'package:cashora/features/daily_tips/daily_tips_screen.dart';
 import 'package:cashora/features/emergency/emergency_screen.dart';
 import 'package:cashora/features/fraud_awareness/fraud_awareness_screen.dart';
 import 'package:cashora/features/learning_guide/learning_guide_screen.dart';
+import 'package:cashora/features/profile/profile_screen.dart';
+import 'package:cashora/features/profile/settings_provider.dart';
 import 'package:cashora/features/progress/progress_screen.dart';
 import 'package:cashora/features/quiz/quiz_screen.dart';
 import 'package:cashora/features/safety_basics/atm_safety_screen.dart';
@@ -631,8 +633,9 @@ void main() {
     await storage.setUserSettings(
       const UserSettings(
         themeMode: 'dark',
-        showDailyTipBanner: false,
-        compactCards: true,
+        textScale: 1.15,
+        remindersEnabled: true,
+        dailyTipsEnabled: false,
       ),
     );
     await storage.addQuizResult(
@@ -649,13 +652,76 @@ void main() {
     expect(storage.bookmarks, ['safety_meaning', 'tip_slot_check']);
     expect(storage.completedGuides, ['safety_meaning']);
     expect(storage.userSettings.themeMode, 'dark');
-    expect(storage.userSettings.showDailyTipBanner, isFalse);
-    expect(storage.userSettings.compactCards, isTrue);
+    expect(storage.userSettings.textScale, 1.15);
+    expect(storage.userSettings.remindersEnabled, isTrue);
+    expect(storage.userSettings.dailyTipsEnabled, isFalse);
     expect(storage.quizHistory.length, 1);
     expect(storage.quizHistory.first.difficulty, 'Intermediate');
     expect(storage.bestQuizScore, 75);
     expect(storage.progressSnapshot.completedLessonsCount, 1);
     expect(storage.progressSnapshot.bookmarksCount, 2);
     expect(storage.progressSnapshot.quizzesCompleted, 1);
+  });
+
+  testWidgets('ProfileScreen updates text size, reminders, and resets progress with confirmation',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({
+      'cashora_completed_guides': ['safety_meaning'],
+      'cashora_bookmarks': ['safety_meaning'],
+      'cashora_quizzes_completed': 1,
+      'cashora_best_quiz_score': 100,
+    });
+    final storage = await LocalStorageService.init();
+    final themeProvider = ThemeProvider(storage);
+    final bookmarkProvider = BookmarkProvider(storage);
+    final settingsProvider = SettingsProvider(storage);
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          Provider<LocalStorageService>.value(value: storage),
+          ChangeNotifierProvider<ThemeProvider>.value(value: themeProvider),
+          ChangeNotifierProvider<BookmarkProvider>.value(
+            value: bookmarkProvider,
+          ),
+          ChangeNotifierProvider<SettingsProvider>.value(
+            value: settingsProvider,
+          ),
+        ],
+        child: const MaterialApp(home: ProfileScreen()),
+      ),
+    );
+
+    expect(find.text('Cashora Learner'), findsOneWidget);
+    expect(find.text('1/28'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Large'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.text('Large'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Large'));
+    await tester.pumpAndSettle();
+    expect(settingsProvider.textScale, 1.15);
+
+    await tester.scrollUntilVisible(
+      find.text('Reset Learning Progress'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.text('Reset Learning Progress'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reset Learning Progress'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Reset Learning Progress?'), findsOneWidget);
+    await tester.tap(find.text('Reset'));
+    await tester.pumpAndSettle();
+
+    expect(storage.completedGuides, isEmpty);
+    expect(storage.quizzesCompleted, 0);
+    expect(storage.bookmarks, isEmpty);
   });
 }

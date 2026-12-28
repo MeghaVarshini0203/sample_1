@@ -145,6 +145,16 @@ class LocalStorageService {
     );
   }
 
+  /// Resets learning progress, quiz history, and bookmarks while keeping onboarding/settings.
+  Future<void> resetLearningProgress() async {
+    await _prefs.remove(_keyCompletedGuides);
+    await _prefs.remove(_keyQuizzesCompleted);
+    await _prefs.remove(_keyBestQuizScore);
+    await _prefs.remove(_keyQuizHistory);
+    await _prefs.remove(_keyBookmarks);
+    await _prefs.remove(_keyProgressSnapshot);
+  }
+
   /// Clears all persisted Cashora local data.
   Future<void> clearAllData() async {
     await _prefs.clear();

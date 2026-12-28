@@ -17,4 +17,6 @@ class AppRoutes {
   static const String progress = '/progress';
   static const String library = '/library';
   static const String learningGuide = '/learning-guide';
+  static const String profile = '/profile';
+  static const String notifications = '/notifications';
 }

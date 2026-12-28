@@ -7,6 +7,7 @@ import '../../features/emergency/emergency_screen.dart';
 import '../../features/fraud_awareness/fraud_awareness_screen.dart';
 import '../../features/learning_guide/learning_guide_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
+import '../../features/profile/profile_screen.dart';
 import '../../features/progress/progress_screen.dart';
 import '../../features/quiz/quiz_screen.dart';
 import '../../features/safety_basics/atm_safety_screen.dart';
@@ -93,6 +94,18 @@ class AppRouter {
         return MaterialPageRoute<void>(
           builder: (_) => const ProgressScreen(),
           settings: settings,
+        );
+      case AppRoutes.profile:
+        return MaterialPageRoute<void>(
+          builder: (_) => const ProfileScreen(),
+          settings: settings,
+        );
+      case AppRoutes.notifications:
+        return _placeholder(
+          settings,
+          title: 'Notification Reminders',
+          description: 'Manage local learning reminders and safety tip alerts.',
+          icon: Icons.notifications_active_outlined,
         );
       case AppRoutes.library:
         return _placeholder(

@@ -37,37 +37,55 @@ class StoredQuizResult {
 class UserSettings {
   const UserSettings({
     this.themeMode = 'system',
-    this.showDailyTipBanner = true,
-    this.compactCards = false,
+    this.textScale = 1.0,
+    this.remindersEnabled = false,
+    this.reminderHour = 9,
+    this.reminderMinute = 0,
+    this.dailyTipsEnabled = true,
   });
 
   final String themeMode;
-  final bool showDailyTipBanner;
-  final bool compactCards;
+  final double textScale;
+  final bool remindersEnabled;
+  final int reminderHour;
+  final int reminderMinute;
+  final bool dailyTipsEnabled;
 
   UserSettings copyWith({
     String? themeMode,
-    bool? showDailyTipBanner,
-    bool? compactCards,
+    double? textScale,
+    bool? remindersEnabled,
+    int? reminderHour,
+    int? reminderMinute,
+    bool? dailyTipsEnabled,
   }) {
     return UserSettings(
       themeMode: themeMode ?? this.themeMode,
-      showDailyTipBanner: showDailyTipBanner ?? this.showDailyTipBanner,
-      compactCards: compactCards ?? this.compactCards,
+      textScale: textScale ?? this.textScale,
+      remindersEnabled: remindersEnabled ?? this.remindersEnabled,
+      reminderHour: reminderHour ?? this.reminderHour,
+      reminderMinute: reminderMinute ?? this.reminderMinute,
+      dailyTipsEnabled: dailyTipsEnabled ?? this.dailyTipsEnabled,
     );
   }
 
   Map<String, dynamic> toJson() => {
         'themeMode': themeMode,
-        'showDailyTipBanner': showDailyTipBanner,
-        'compactCards': compactCards,
+        'textScale': textScale,
+        'remindersEnabled': remindersEnabled,
+        'reminderHour': reminderHour,
+        'reminderMinute': reminderMinute,
+        'dailyTipsEnabled': dailyTipsEnabled,
       };
 
   factory UserSettings.fromJson(Map<String, dynamic> json) {
     return UserSettings(
       themeMode: json['themeMode'] as String? ?? 'system',
-      showDailyTipBanner: json['showDailyTipBanner'] as bool? ?? true,
-      compactCards: json['compactCards'] as bool? ?? false,
+      textScale: (json['textScale'] as num?)?.toDouble() ?? 1.0,
+      remindersEnabled: json['remindersEnabled'] as bool? ?? false,
+      reminderHour: (json['reminderHour'] as num?)?.toInt() ?? 9,
+      reminderMinute: (json['reminderMinute'] as num?)?.toInt() ?? 0,
+      dailyTipsEnabled: json['dailyTipsEnabled'] as bool? ?? true,
     );
   }
 }

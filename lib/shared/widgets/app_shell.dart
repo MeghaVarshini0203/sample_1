@@ -66,6 +66,11 @@ class _AppShellState extends State<AppShell> {
             ),
             onPressed: themeProvider.toggleTheme,
           ),
+          IconButton(
+            tooltip: 'Profile & Settings',
+            icon: const Icon(Icons.person_outline_rounded),
+            onPressed: () => Navigator.pushNamed(context, AppRoutes.profile),
+          ),
         ],
       ),
       drawer: _CashoraNavigationDrawer(
@@ -222,6 +227,11 @@ class _CashoraNavigationDrawer extends StatelessWidget {
               leading: const Icon(AppIcons.progress),
               title: const Text('Progress Summary'),
               onTap: () => onNavigateRoute(AppRoutes.progress),
+            ),
+            ListTile(
+              leading: const Icon(Icons.person_outline_rounded),
+              title: const Text('Profile & Settings'),
+              onTap: () => onNavigateRoute(AppRoutes.profile),
             ),
             const Divider(),
             SwitchListTile(
