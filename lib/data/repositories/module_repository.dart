@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import '../../core/constants/app_icons.dart';
 import '../../core/navigation/app_routes.dart';
 import '../models/safety_module.dart';
 
@@ -13,56 +13,56 @@ class ModuleRepository {
         title: 'ATM Safety',
         subtitle: 'Pre-use, PIN & surroundings checks',
         route: AppRoutes.safety,
-        icon: Icons.shield_outlined,
+        icon: AppIcons.safety,
       ),
       SafetyModule(
         id: 'fraud',
         title: 'Fraud Awareness',
         subtitle: 'Skimmers, shimmers & shoulder surfing',
         route: AppRoutes.fraud,
-        icon: Icons.warning_amber_rounded,
+        icon: AppIcons.fraud,
       ),
       SafetyModule(
         id: 'rights',
         title: 'Customer Rights',
         subtitle: 'Failed txn rules & dispute timelines',
         route: AppRoutes.rights,
-        icon: Icons.gavel_outlined,
+        icon: AppIcons.rights,
       ),
       SafetyModule(
         id: 'solutions',
         title: 'ATM Solutions',
         subtitle: 'Card stuck, no cash & error codes',
         route: AppRoutes.solutions,
-        icon: Icons.build_circle_outlined,
+        icon: AppIcons.solutions,
       ),
       SafetyModule(
         id: 'emergency',
         title: 'Emergency Guide',
         subtitle: 'Immediate card block & helplines',
         route: AppRoutes.emergency,
-        icon: Icons.emergency_outlined,
+        icon: AppIcons.emergency,
       ),
       SafetyModule(
         id: 'quiz',
         title: 'Safety Quizzes',
         subtitle: 'Test your ATM safety readiness',
         route: AppRoutes.quiz,
-        icon: Icons.quiz_outlined,
+        icon: AppIcons.quiz,
       ),
       SafetyModule(
         id: 'tips',
         title: 'Daily Tips',
         subtitle: 'Bite-sized daily security habits',
         route: AppRoutes.tips,
-        icon: Icons.lightbulb_outline,
+        icon: AppIcons.tips,
       ),
       SafetyModule(
         id: 'library',
         title: 'Reference Library',
         subtitle: 'Offline glossary & bank checklists',
         route: AppRoutes.library,
-        icon: Icons.menu_book_outlined,
+        icon: AppIcons.library,
       ),
     ];
   }

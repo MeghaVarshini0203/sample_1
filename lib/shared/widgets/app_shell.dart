@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import '../../core/constants/app_icons.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/theme/theme_provider.dart';
@@ -55,20 +56,20 @@ class _AppShellState extends State<AppShell> {
         actions: [
           IconButton(
             tooltip: 'Search',
-            icon: const Icon(Icons.search),
+            icon: const Icon(AppIcons.search),
             onPressed: () => Navigator.pushNamed(context, AppRoutes.search),
           ),
           IconButton(
             tooltip: 'Bookmarks',
-            icon: const Icon(Icons.bookmark_outline),
+            icon: const Icon(AppIcons.bookmarks),
             onPressed: () => Navigator.pushNamed(context, AppRoutes.bookmarks),
           ),
           IconButton(
             tooltip: 'Toggle theme',
             icon: Icon(
               themeProvider.isDarkMode
-                  ? Icons.light_mode_outlined
-                  : Icons.dark_mode_outlined,
+                  ? AppIcons.lightMode
+                  : AppIcons.darkMode,
             ),
             onPressed: themeProvider.toggleTheme,
           ),
