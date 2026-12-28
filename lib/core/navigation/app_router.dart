@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/atm_solutions/atm_solutions_screen.dart';
 import '../../features/bookmarks/bookmarks_screen.dart';
 import '../../features/customer_rights/customer_rights_screen.dart';
+import '../../features/daily_tips/daily_tips_screen.dart';
 import '../../features/emergency/emergency_screen.dart';
 import '../../features/fraud_awareness/fraud_awareness_screen.dart';
 import '../../features/learning_guide/learning_guide_screen.dart';
@@ -83,11 +84,9 @@ class AppRouter {
           settings: settings,
         );
       case AppRoutes.tips:
-        return _placeholder(
-          settings,
-          title: 'Daily Tips',
-          description: 'Daily bite-sized ATM security reminders.',
-          icon: Icons.lightbulb_outline,
+        return MaterialPageRoute<void>(
+          builder: (_) => const DailyTipsScreen(),
+          settings: settings,
         );
       case AppRoutes.progress:
         return _placeholder(

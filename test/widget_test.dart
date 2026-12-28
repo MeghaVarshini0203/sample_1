@@ -9,6 +9,7 @@ import 'package:cashora/features/atm_solutions/atm_solutions_screen.dart';
 import 'package:cashora/features/bookmarks/bookmark_provider.dart';
 import 'package:cashora/features/bookmarks/bookmarks_screen.dart';
 import 'package:cashora/features/customer_rights/customer_rights_screen.dart';
+import 'package:cashora/features/daily_tips/daily_tips_screen.dart';
 import 'package:cashora/features/emergency/emergency_screen.dart';
 import 'package:cashora/features/fraud_awareness/fraud_awareness_screen.dart';
 import 'package:cashora/features/learning_guide/learning_guide_screen.dart';
@@ -543,5 +544,40 @@ void main() {
     await tester.enterText(find.byType(TextField), 'xyznonexistentterm');
     await tester.pumpAndSettle();
     expect(find.text('No matching results for "xyznonexistentterm"'), findsOneWidget);
+  });
+
+  testWidgets('DailyTipsScreen renders featured tip, categories, previous tips, and share',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await LocalStorageService.init();
+    final bookmarkProvider = BookmarkProvider(storage);
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          Provider<LocalStorageService>.value(value: storage),
+          ChangeNotifierProvider<BookmarkProvider>.value(
+            value: bookmarkProvider,
+          ),
+        ],
+        child: const MaterialApp(home: DailyTipsScreen()),
+      ),
+    );
+
+    expect(find.text('Tip of the Day'), findsOneWidget);
+    expect(find.text('Inspect the Card Slot'), findsOneWidget);
+    expect(find.text('Previous & Categorized Tips'), findsOneWidget);
+    expect(find.text('Shield Your PIN'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilterChip, 'PIN Privacy'));
+    await tester.pumpAndSettle();
+    expect(find.text('Shield Your PIN'), findsOneWidget);
+    expect(find.text('Decline Stranger Help'), findsNothing);
+
+    await tester.ensureVisible(find.text('Share Tip'));
+    await tester.tap(find.text('Share Tip'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(SnackBar), findsOneWidget);
   });
 }
