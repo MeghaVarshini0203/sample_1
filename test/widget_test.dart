@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cashora/app.dart';
 import 'package:cashora/core/storage/local_storage_service.dart';
 import 'package:cashora/core/theme/theme_provider.dart';
+import 'package:cashora/features/safety_basics/atm_safety_screen.dart';
 import 'package:cashora/shared/widgets/cashora_badge.dart';
 import 'package:cashora/shared/widgets/cashora_button.dart';
 import 'package:cashora/shared/widgets/responsive_layout.dart';
@@ -159,5 +160,48 @@ void main() {
     expect(ResponsiveBreakpoints.gridColumns(360), 2);
     expect(ResponsiveBreakpoints.gridColumns(720), 3);
     expect(ResponsiveBreakpoints.gridColumns(1024), 4);
+  });
+
+  testWidgets('AtmSafetyScreen renders 6 topics and persists bookmark & read state',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await LocalStorageService.init();
+
+    await tester.pumpWidget(
+      Provider<LocalStorageService>.value(
+        value: storage,
+        child: const MaterialApp(home: AtmSafetyScreen()),
+      ),
+    );
+
+    expect(find.text('ATM Safety Basics'), findsNWidgets(2));
+    expect(find.text('0 / 6 Read'), findsOneWidget);
+    expect(find.text('1. Meaning of ATM Safety'), findsOneWidget);
+    expect(find.text('2. Before Visiting an ATM'), findsOneWidget);
+    expect(find.text('3. Checking Surroundings'), findsOneWidget);
+    expect(find.text('4. Protecting PIN Privacy'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('6. Completing Transactions Safely'), 200);
+    expect(find.text('5. Safe Card Handling'), findsOneWidget);
+    expect(find.text('6. Completing Transactions Safely'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('1. Meaning of ATM Safety'), -200);
+    await tester.tap(find.text('1. Meaning of ATM Safety'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Example: Just like locking your front door'), findsOneWidget);
+
+    await tester.ensureVisible(find.byTooltip('Bookmark topic'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Bookmark topic'));
+    await tester.ensureVisible(find.text('Mark as Read'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mark as Read'));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(find.text('1 / 6 Read'), -200);
+    expect(find.text('1 / 6 Read'), findsOneWidget);
+    expect(storage.bookmarks, contains('safety_meaning'));
+    expect(storage.completedGuides, contains('safety_meaning'));
   });
 }

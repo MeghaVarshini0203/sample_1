@@ -6,6 +6,7 @@ import '../../core/navigation/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/theme_provider.dart';
 import '../../features/dashboard/dashboard_screen.dart';
+import '../../features/safety_basics/atm_safety_screen.dart';
 import 'module_placeholder_screen.dart';
 
 /// Primary Material 3 navigation shell hosting Cashora's bottom destinations and drawer menu.
@@ -29,12 +30,7 @@ class _AppShellState extends State<AppShell> {
 
     final pages = [
       DashboardScreen(onSelectTab: _selectTab),
-      const ModulePlaceholderScreen(
-        title: 'Safety Guides',
-        description: 'ATM safety, fraud awareness, rights, and solutions.',
-        icon: AppIcons.safety,
-        showAppBar: false,
-      ),
+      const AtmSafetyScreen(showAppBar: false),
       const ModulePlaceholderScreen(
         title: 'Safety Quizzes',
         description: 'Interactive quizzes to test your ATM safety knowledge.',
