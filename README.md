@@ -323,5 +323,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (22/22 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress & Achievements, Local Database JSON persistence, Profile & Settings, Local Notifications, Reference Library, Share/Help/FAQ/About, Accessibility & Font Scaling, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget & Integration Tests:** `flutter test` — `All tests passed!` (26/26 tests across `test/widget_test.dart` and `test/app_navigation_test.dart` covering all 17 routes, bottom navigation tabs, onboarding, dashboard, ATM Safety Basics, 3-Step Learning Guide, Fraud Awareness, Customer Rights + link copying, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress, Local Database, Profile & Settings, Notifications, Reference Library, Share/Help/FAQ/About, and Accessibility)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)

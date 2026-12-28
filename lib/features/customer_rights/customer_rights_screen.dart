@@ -57,14 +57,17 @@ class _CustomerRightsScreenState extends State<CustomerRightsScreen> {
   }
 
   Future<void> _copyReferenceUrl(String url) async {
-    await Clipboard.setData(ClipboardData(text: url));
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Official reference link copied: $url'),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Official reference link copied: $url'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+    try {
+      await Clipboard.setData(ClipboardData(text: url));
+    } catch (_) {}
   }
 
   @override
