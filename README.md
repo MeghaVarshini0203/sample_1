@@ -55,10 +55,10 @@ Cashora provides a **100% offline-capable** Android companion designed around a 
 
 Cashora follows a layered, feature-oriented architecture:
 
-- **Core Layer (`lib/core/`):** Application-wide constants (`AppStrings`), Material 3 themes and color tokens (`AppColors`, `AppTheme`, `ThemeProvider`), centralized named routing (`AppRoutes`, `AppRouter`), and local persistence (`LocalStorageService`).
+- **Core Layer (`lib/core/`):** Application-wide constants (`AppStrings`, `AppIcons`), Material 3 themes, typography, and color tokens (`AppColors`, `AppTypography`, `AppTheme`, `ThemeProvider`), centralized named routing (`AppRoutes`, `AppRouter`), and local persistence (`LocalStorageService`).
 - **Data Layer (`lib/data/`):** Typed domain models (`SafetyModule`) and repository classes (`ModuleRepository`) supplying structured content to the UI.
 - **Features Layer (`lib/features/`):** Screen modules (`SplashScreen`, `DashboardScreen`, and upcoming feature modules).
-- **Shared Layer (`lib/shared/`):** Reusable UI shell (`AppShell` with Material 3 `NavigationBar`) and shared components (`ModulePlaceholderScreen`).
+- **Shared Layer (`lib/shared/`):** Reusable UI shell (`AppShell` with Material 3 `NavigationBar`) and design system components (`CashoraButton`, `CashoraCard`, `CashoraModuleCard`, `CashoraSectionHeader`, `CashoraBadge`, `ResponsiveContainer`, `ModulePlaceholderScreen`).
 
 ### Architecture Diagram
 
@@ -70,6 +70,29 @@ flowchart TD
     State --> Storage["Local Storage (LocalStorageService / SharedPreferences)"]
     Repo --> Models["Data Models (SafetyModule)"]
 ```
+
+---
+
+## 6.1 UI Design System & Theme Structure
+
+Cashora's Material Design 3 UI system is organized into three layers:
+
+1. **Design Tokens & Theme (`lib/core/theme/` & `lib/core/constants/`):**
+   - `AppColors`: Navy-blue (`#0A2540` / `#163A5F`), teal (`#008080` / `#00A896`), white/slate light surfaces, and deep-navy dark surfaces.
+   - `AppTypography`: Complete `TextTheme` scale (`displaySmall` through `labelMedium`) tailored for light and dark contrast.
+   - `AppTheme`: Configures `useMaterial3: true`, `ColorScheme.fromSeed`, `AppBarTheme`, `CardThemeData`, `NavigationBarThemeData`, `ElevatedButtonThemeData`, `OutlinedButtonThemeData`, `TextButtonThemeData`, and `InputDecorationTheme`.
+   - `AppIcons`: Centralized domain icon registry (`AppIcons.safety`, `AppIcons.fraud`, `AppIcons.emergency`, etc.).
+   - `ThemeProvider`: Persists `ThemeMode` via `LocalStorageService`.
+
+2. **Reusable Components (`lib/shared/widgets/`):**
+   - `CashoraButton`: Supports `primary`, `secondary`, `outline`, and `danger` variants, optional leading icon, and full-width mode.
+   - `CashoraCard` & `CashoraModuleCard`: Standardized Material 3 card surfaces with tap ripple and module icon badges.
+   - `CashoraSectionHeader`: Consistent section titles, subtitles, and trailing action links.
+   - `CashoraBadge`: Pill-shaped status/category badges.
+
+3. **Responsive Layout (`lib/shared/widgets/responsive_layout.dart`):**
+   - `ResponsiveBreakpoints`: Adapts grid columns (`2` on compact phones `<600dp`, `3` on medium `600–899dp`, `4` on tablets `>=900dp`) and horizontal padding.
+   - `ResponsiveContainer`: Constrains content to `960dp` max width on larger screens.
 
 ---
 
@@ -104,7 +127,9 @@ cashora_trial2/
 │   ├── main.dart                          # App entry point & Provider setup
 │   ├── app.dart                           # CashoraApp Material 3 root widget
 │   ├── core/
-│   │   ├── constants/app_strings.dart
+│   │   ├── constants/
+│   │   │   ├── app_icons.dart
+│   │   │   └── app_strings.dart
 │   │   ├── navigation/
 │   │   │   ├── app_router.dart
 │   │   │   └── app_routes.dart
@@ -112,6 +137,7 @@ cashora_trial2/
 │   │   └── theme/
 │   │       ├── app_colors.dart
 │   │       ├── app_theme.dart
+│   │       ├── app_typography.dart
 │   │       └── theme_provider.dart
 │   ├── data/
 │   │   ├── models/safety_module.dart
@@ -122,7 +148,12 @@ cashora_trial2/
 │   └── shared/
 │       └── widgets/
 │           ├── app_shell.dart
-│           └── module_placeholder_screen.dart
+│           ├── cashora_badge.dart
+│           ├── cashora_button.dart
+│           ├── cashora_card.dart
+│           ├── cashora_section_header.dart
+│           ├── module_placeholder_screen.dart
+│           └── responsive_layout.dart
 ├── test/
 │   └── widget_test.dart                   # Foundation boot & dashboard widget test
 ├── pubspec.yaml
@@ -159,5 +190,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!`
+- **Widget Tests:** `flutter test` — `All tests passed!` (3/3 tests covering app boot, light/dark theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
