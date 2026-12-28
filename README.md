@@ -113,7 +113,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **Bookmarks** | `/bookmarks` | Implemented (Lessons, Safety Tips & Customer Rights, Filtering, Removal & Local Persistence) |
 | **Search** | `/search` | Implemented (Global Offline Index, Suggestions, Results & Empty State) |
 | **Daily Tips** | `/tips` | Implemented (Featured Daily Tip, Categorized & Previous Tips, Share & Bookmark) |
-| **Progress Tracking** | `/progress` | Planned |
+| **Progress Tracking** | `/progress` | Implemented (Module Breakdowns, Quiz Stats, Percentage & 6 Achievements) |
 | **Reference Library** | `/library` | Planned |
 
 ---
@@ -176,6 +176,10 @@ cashora_trial2/
 │   │   ├── onboarding/
 │   │   │   ├── onboarding_data.dart
 │   │   │   └── onboarding_screen.dart
+│   │   ├── progress/
+│   │   │   ├── progress_calculator.dart
+│   │   │   ├── progress_model.dart
+│   │   │   └── progress_screen.dart
 │   │   ├── quiz/
 │   │   │   ├── quiz_models.dart
 │   │   │   ├── quiz_repository.dart
@@ -254,6 +258,9 @@ cashora_trial2/
 16. **Daily Safety Tips Module (`/tips`):**
    - **Content & Categories:** `DailyTip` model and `DailyTipsRepository` organize 7 tips across `PIN Privacy`, `Card Security`, `Fraud Prevention`, and `Post-Transaction` with day labels (`Today`, `Yesterday`, etc.).
    - **Display & Share Flow:** `DailyTipsScreen` highlights Today's Tip in a gradient card, renders previous tips with category `FilterChip` filtering, supports reactive bookmarking via `BookmarkProvider`, and provides `Share Tip` (copies formatted text to clipboard with `SnackBar` confirmation).
+17. **Learning Progress Module (`/progress` & Progress Tab):**
+   - **Calculation & Tracking (`ProgressCalculator`):** Computes `completedLessons` vs. `totalLessons` across ATM Safety (6), 3-Step Learning Guide (3), Fraud Awareness (7), Customer Rights (6), and ATM Problem Solutions (6), deriving `overallPercentage`, `bestQuizScore`, `quizzesCompleted`, `bookmarksCount`, and 6 unlockable `AchievementBadge` milestones.
+   - **Dashboard (`ProgressScreen`):** Displays an overview progress banner, 4-card statistics grid, interactive per-module progress bars, and achievement cards.
 
 ### Application Flow Diagram
 
@@ -279,5 +286,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (15/15 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (16/16 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress & Achievements, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
