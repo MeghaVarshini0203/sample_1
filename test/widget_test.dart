@@ -9,6 +9,7 @@ import 'package:cashora/features/atm_solutions/atm_solutions_screen.dart';
 import 'package:cashora/features/customer_rights/customer_rights_screen.dart';
 import 'package:cashora/features/emergency/emergency_screen.dart';
 import 'package:cashora/features/fraud_awareness/fraud_awareness_screen.dart';
+import 'package:cashora/features/learning_guide/learning_guide_screen.dart';
 import 'package:cashora/features/safety_basics/atm_safety_screen.dart';
 import 'package:cashora/shared/widgets/cashora_badge.dart';
 import 'package:cashora/shared/widgets/cashora_button.dart';
@@ -129,7 +130,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byType(Drawer),
-        matching: find.text('Daily Tips'),
+        matching: find.text('3-Step Learning Guide'),
       ),
       findsOneWidget,
     );
@@ -353,5 +354,45 @@ void main() {
       200,
     );
     expect(find.text('5. Reporting & Contacting Your Bank'), findsOneWidget);
+  });
+
+  testWidgets('LearningGuideScreen navigates 3 stages and persists completion',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await LocalStorageService.init();
+
+    await tester.pumpWidget(
+      Provider<LocalStorageService>.value(
+        value: storage,
+        child: const MaterialApp(home: LearningGuideScreen()),
+      ),
+    );
+
+    expect(find.text('Stage 1 of 3'), findsOneWidget);
+    expect(find.text('Before Using ATM'), findsOneWidget);
+    expect(find.text('0 / 3 Completed'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Stage 2 of 3'), findsOneWidget);
+    expect(find.text('During ATM Use'), findsOneWidget);
+    expect(find.text('1 / 3 Completed'), findsOneWidget);
+
+    await tester.tap(find.text('Previous'));
+    await tester.pumpAndSettle();
+    expect(find.text('Before Using ATM'), findsOneWidget);
+    expect(find.text('Completed'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Stage 3 of 3'), findsOneWidget);
+    expect(find.text('After Completing Transaction'), findsOneWidget);
+
+    await tester.tap(find.text('Finish Guide'));
+    await tester.pumpAndSettle();
+    expect(find.text('3 / 3 Completed'), findsOneWidget);
+    expect(storage.completedGuides, contains('learning_guide_after'));
   });
 }

@@ -3,6 +3,7 @@ import '../../features/atm_solutions/atm_solutions_screen.dart';
 import '../../features/customer_rights/customer_rights_screen.dart';
 import '../../features/emergency/emergency_screen.dart';
 import '../../features/fraud_awareness/fraud_awareness_screen.dart';
+import '../../features/learning_guide/learning_guide_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/safety_basics/atm_safety_screen.dart';
 import '../../features/splash/splash_screen.dart';
@@ -34,6 +35,11 @@ class AppRouter {
       case AppRoutes.safety:
         return MaterialPageRoute<void>(
           builder: (_) => const AtmSafetyScreen(),
+          settings: settings,
+        );
+      case AppRoutes.learningGuide:
+        return MaterialPageRoute<void>(
+          builder: (_) => const LearningGuideScreen(),
           settings: settings,
         );
       case AppRoutes.fraud:

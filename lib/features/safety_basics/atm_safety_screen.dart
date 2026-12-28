@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/app_icons.dart';
+import '../../core/navigation/app_routes.dart';
 import '../../core/storage/local_storage_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets/cashora_badge.dart';
+import '../../shared/widgets/cashora_button.dart';
 import '../../shared/widgets/cashora_card.dart';
 import '../../shared/widgets/responsive_layout.dart';
 import 'safety_guide_model.dart';
@@ -103,6 +105,14 @@ class _AtmSafetyScreenState extends State<AtmSafetyScreen> {
                 const Text(
                   'Simple explanations, real-world examples, and practical checklists for every ATM visit.',
                   style: TextStyle(color: Colors.white70, fontSize: 13),
+                ),
+                const SizedBox(height: 12),
+                CashoraButton(
+                  label: 'Launch 3-Step Illustrated Guide',
+                  icon: Icons.play_circle_outline_rounded,
+                  variant: CashoraButtonVariant.secondary,
+                  onPressed: () =>
+                      Navigator.pushNamed(context, AppRoutes.learningGuide),
                 ),
               ],
             ),

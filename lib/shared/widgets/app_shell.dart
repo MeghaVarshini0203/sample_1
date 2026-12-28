@@ -186,6 +186,11 @@ class _CashoraNavigationDrawer extends StatelessWidget {
               onTap: () => onNavigateRoute(AppRoutes.safety),
             ),
             ListTile(
+              leading: const Icon(Icons.menu_book_rounded),
+              title: const Text('3-Step Learning Guide'),
+              onTap: () => onNavigateRoute(AppRoutes.learningGuide),
+            ),
+            ListTile(
               leading: const Icon(AppIcons.fraud),
               title: const Text('Fraud Awareness'),
               onTap: () => onNavigateRoute(AppRoutes.fraud),
