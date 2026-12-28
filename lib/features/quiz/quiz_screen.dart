@@ -47,6 +47,7 @@ class _QuizScreenState extends State<QuizScreen> {
   bool _isTimedMode = false;
   int _remainingSeconds = 0;
   int _elapsedSeconds = 0;
+  String _attemptKey = '';
   Timer? _timer;
   String _bankQuery = '';
   bool _showSavedOnly = false;
@@ -77,6 +78,8 @@ class _QuizScreenState extends State<QuizScreen> {
       _isTimedMode = timed;
       _elapsedSeconds = 0;
       _remainingSeconds = timed ? questions.length * 25 : 0;
+      _attemptKey =
+          'quiz_${DateTime.now().microsecondsSinceEpoch}_${questions.length}';
     });
 
     if (timed) {
@@ -159,8 +162,7 @@ class _QuizScreenState extends State<QuizScreen> {
           completedAtIso: DateTime.now().toIso8601String(),
         ),
       );
-      await storage.addPoints(score * 10);
-      await storage.recordDailyActivity();
+      await storage.awardQuizPoints(_attemptKey, score * 10);
     }
 
     if (!mounted) return;

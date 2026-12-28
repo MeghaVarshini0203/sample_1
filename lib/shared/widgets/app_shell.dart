@@ -242,6 +242,11 @@ class _CashoraNavigationDrawer extends StatelessWidget {
               onTap: () => onNavigateRoute(AppRoutes.progress),
             ),
             ListTile(
+              leading: const Icon(Icons.workspace_premium_outlined),
+              title: const Text('Rewards & Achievements'),
+              onTap: () => onNavigateRoute(AppRoutes.rewards),
+            ),
+            ListTile(
               leading: const Icon(Icons.person_outline_rounded),
               title: const Text('Profile & Settings'),
               onTap: () => onNavigateRoute(AppRoutes.profile),

@@ -35,8 +35,9 @@ class _LearningGuideScreenState extends State<LearningGuideScreen> {
   bool get _isLast => _currentIndex == _stages.length - 1;
 
   Future<void> _toggleStageCompletion(String id) async {
+    final wasCompleted = _completedIds.contains(id);
     setState(() {
-      if (_completedIds.contains(id)) {
+      if (wasCompleted) {
         _completedIds.remove(id);
       } else {
         _completedIds.add(id);
@@ -44,6 +45,9 @@ class _LearningGuideScreenState extends State<LearningGuideScreen> {
     });
     final storage = context.read<LocalStorageService?>();
     await storage?.setCompletedGuides(_completedIds.toList());
+    if (!wasCompleted && storage != null) {
+      await storage.awardLessonPoints(id);
+    }
   }
 
   Future<void> _markCurrentAndAdvance() async {

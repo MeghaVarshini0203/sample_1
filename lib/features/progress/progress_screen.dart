@@ -264,6 +264,15 @@ class ProgressScreen extends StatelessWidget {
                   AppRoutes.interactiveLearning,
                 ),
               ),
+              CashoraButton(
+                label: 'Rewards & Challenges',
+                icon: Icons.workspace_premium_outlined,
+                variant: CashoraButtonVariant.secondary,
+                onPressed: () => Navigator.pushNamed(
+                  context,
+                  AppRoutes.rewards,
+                ),
+              ),
             ],
           ),
         ],

@@ -23,8 +23,12 @@ class LocalStorageService {
   static const String _keyStreakDays = 'cashora_streak_days';
   static const String _keyLastActiveDate = 'cashora_last_active_date';
   static const String _keyDailyGoal = 'cashora_daily_goal';
+  static const String _keyWeeklyGoalQuizzes = 'cashora_weekly_goal_quizzes';
   static const String _keyCompletedChallenges = 'cashora_completed_challenges';
   static const String _keyTopicAccuracy = 'cashora_topic_accuracy';
+  static const String _keyRewardedLessons = 'cashora_rewarded_lessons';
+  static const String _keyRewardedQuizzes = 'cashora_rewarded_quizzes';
+  static const String _keyUnlockedRewards = 'cashora_unlocked_rewards';
 
   /// Initializes [LocalStorageService] with a [SharedPreferences] instance.
   static Future<LocalStorageService> init() async {
@@ -166,6 +170,9 @@ class LocalStorageService {
     await _prefs.remove(_keyLastActiveDate);
     await _prefs.remove(_keyCompletedChallenges);
     await _prefs.remove(_keyTopicAccuracy);
+    await _prefs.remove(_keyRewardedLessons);
+    await _prefs.remove(_keyRewardedQuizzes);
+    await _prefs.remove(_keyUnlockedRewards);
   }
 
   // --- Saved Questions, Points, Streaks & Challenges ---
@@ -210,12 +217,61 @@ class LocalStorageService {
   Future<bool> setDailyGoalLessons(int goal) =>
       _prefs.setInt(_keyDailyGoal, goal);
 
+  int get weeklyGoalQuizzes => _prefs.getInt(_keyWeeklyGoalQuizzes) ?? 3;
+
+  Future<bool> setWeeklyGoalQuizzes(int goal) =>
+      _prefs.setInt(_keyWeeklyGoalQuizzes, goal);
+
   List<String> get completedChallenges =>
       _prefs.getStringList(_keyCompletedChallenges) ?? const [];
 
   Future<bool> completeChallenge(String id) {
     final next = Set<String>.from(completedChallenges)..add(id);
     return _prefs.setStringList(_keyCompletedChallenges, next.toList());
+  }
+
+  List<String> get rewardedLessons =>
+      _prefs.getStringList(_keyRewardedLessons) ?? const [];
+
+  /// Awards [points] for completing [lessonId] at most once. Returns true if awarded.
+  Future<bool> awardLessonPoints(String lessonId, {int points = 25}) async {
+    final rewarded = Set<String>.from(rewardedLessons);
+    if (rewarded.contains(lessonId)) return false;
+    rewarded.add(lessonId);
+    await _prefs.setStringList(_keyRewardedLessons, rewarded.toList());
+    await addPoints(points);
+    await recordDailyActivity();
+    return true;
+  }
+
+  List<String> get rewardedQuizzes =>
+      _prefs.getStringList(_keyRewardedQuizzes) ?? const [];
+
+  /// Awards [points] for [quizAttemptKey] at most once. Returns true if awarded.
+  Future<bool> awardQuizPoints(String quizAttemptKey, int points) async {
+    final rewarded = Set<String>.from(rewardedQuizzes);
+    if (rewarded.contains(quizAttemptKey)) return false;
+    rewarded.add(quizAttemptKey);
+    await _prefs.setStringList(_keyRewardedQuizzes, rewarded.toList());
+    if (points > 0) {
+      await addPoints(points);
+    }
+    await recordDailyActivity();
+    return true;
+  }
+
+  List<String> get unlockedRewards =>
+      _prefs.getStringList(_keyUnlockedRewards) ?? const [];
+
+  /// Claims a reward [rewardId] once if [totalPoints] >= [requiredPoints].
+  Future<bool> unlockReward(String rewardId, int requiredPoints) async {
+    final current = Set<String>.from(unlockedRewards);
+    if (current.contains(rewardId) || totalPoints < requiredPoints) {
+      return false;
+    }
+    current.add(rewardId);
+    await _prefs.setStringList(_keyUnlockedRewards, current.toList());
+    return true;
   }
 
   Map<String, ({int correct, int total})> get topicAccuracy {

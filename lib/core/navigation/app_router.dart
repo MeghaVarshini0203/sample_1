@@ -5,6 +5,7 @@ import '../../features/customer_rights/customer_rights_screen.dart';
 import '../../features/daily_tips/daily_tips_screen.dart';
 import '../../features/emergency/emergency_screen.dart';
 import '../../features/fraud_awareness/fraud_awareness_screen.dart';
+import '../../features/gamification/rewards_dashboard_screen.dart';
 import '../../features/help_about/help_about_screen.dart';
 import '../../features/interactive_learning/interactive_learning_screen.dart';
 import '../../features/learning_guide/learning_guide_screen.dart';
@@ -117,6 +118,11 @@ class AppRouter {
       case AppRoutes.interactiveLearning:
         return MaterialPageRoute<void>(
           builder: (_) => const InteractiveLearningScreen(),
+          settings: settings,
+        );
+      case AppRoutes.rewards:
+        return MaterialPageRoute<void>(
+          builder: (_) => const RewardsDashboardScreen(),
           settings: settings,
         );
       case AppRoutes.library:

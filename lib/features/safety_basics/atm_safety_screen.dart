@@ -47,8 +47,9 @@ class _AtmSafetyScreenState extends State<AtmSafetyScreen> {
   }
 
   Future<void> _toggleCompleted(String id) async {
+    final wasCompleted = _completed.contains(id);
     setState(() {
-      if (_completed.contains(id)) {
+      if (wasCompleted) {
         _completed.remove(id);
       } else {
         _completed.add(id);
@@ -56,6 +57,9 @@ class _AtmSafetyScreenState extends State<AtmSafetyScreen> {
     });
     final storage = context.read<LocalStorageService?>();
     await storage?.setCompletedGuides(_completed.toList());
+    if (!wasCompleted && storage != null) {
+      await storage.awardLessonPoints(id);
+    }
   }
 
   @override

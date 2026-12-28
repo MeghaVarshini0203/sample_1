@@ -21,4 +21,5 @@ class AppRoutes {
   static const String notifications = '/notifications';
   static const String helpAbout = '/help-about';
   static const String interactiveLearning = '/interactive-learning';
+  static const String rewards = '/rewards';
 }
