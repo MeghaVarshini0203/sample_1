@@ -320,8 +320,50 @@ flowchart LR
 
 ---
 
-## 10. Verification & GitHub
+## 10. Installation, Testing & Release APK Delivery
 
+### Prerequisites & Setup
+```bash
+git clone https://github.com/MeghaVarshini0203/sample_1.git
+cd sample_1
+flutter pub get
+```
+
+### Static Analysis & Automated Tests
 - **Static Analysis:** `flutter analyze` — `No issues found!`
 - **Widget & Integration Tests:** `flutter test` — `All tests passed!` (26/26 tests across `test/widget_test.dart` and `test/app_navigation_test.dart` covering all 17 routes, bottom navigation tabs, onboarding, dashboard, ATM Safety Basics, 3-Step Learning Guide, Fraud Awareness, Customer Rights + link copying, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress, Local Database, Profile & Settings, Notifications, Reference Library, Share/Help/FAQ/About, and Accessibility)
-- **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
+
+### Android Release Configuration & APK Build
+- **Application ID:** `com.cashora.cashora`
+- **App Name:** `Cashora` (`android/app/src/main/AndroidManifest.xml`)
+- **Version:** `1.0.0+1`
+- **Permissions:** `android.permission.POST_NOTIFICATIONS` (for optional local safety reminders)
+- **Build Command:**
+  ```bash
+  flutter clean
+  flutter pub get
+  flutter analyze
+  flutter test
+  flutter build apk --release
+  ```
+- **Verified Release APK:** `build/app/outputs/flutter-apk/app-release.apk` (`52,045,721` bytes / ~`49.6 MB`)
+- **Install on Android Device:**
+  ```bash
+  adb install -r build/app/outputs/flutter-apk/app-release.apk
+  ```
+  Or transfer `app-release.apk` to an Android device and open it to install.
+
+### Signed Play Store / Production Release Setup
+The repository keeps signing credentials excluded via `.gitignore` (`android/key.properties`, `**/*.jks`, `**/*.keystore`). To sign with your own upload key:
+1. Generate a keystore (kept outside the repo):
+   `keytool -genkey -v -keystore cashora-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias cashora`
+2. Create `android/key.properties` locally with `storePassword`, `keyPassword`, `keyAlias`, and `storeFile` (never commit this file).
+3. Configure `signingConfigs.release` in `android/app/build.gradle.kts` to read `key.properties` and run `flutter build apk --release` or `flutter build appbundle --release`.
+
+---
+
+## 11. GitHub, Future Scope & Developer Details
+
+- **GitHub Repository:** https://github.com/MeghaVarshini0203/sample_1.git (branch `master`)
+- **Future Scope:** Multi-language localization (Hindi, Tamil, Telugu, etc.), scheduled background WorkManager notifications, and interactive bank-specific helpline directory.
+- **Developer:** MeghaVarshini (`MeghaVarshini0203`)
