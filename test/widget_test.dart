@@ -124,12 +124,20 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.scrollUntilVisible(find.text('Progress Summary'), 200);
+    await tester.scrollUntilVisible(
+      find.text('Progress Summary'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Progress Summary'), findsOneWidget);
     expect(find.text('2 / 8 Guides'), findsOneWidget);
     expect(find.text('1 Saved  •  1 Quizzes'), findsOneWidget);
 
-    await tester.scrollUntilVisible(find.text('ATM Safety'), 200);
+    await tester.scrollUntilVisible(
+      find.text('ATM Safety'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Learning Categories'), findsOneWidget);
     expect(find.text('ATM Safety'), findsOneWidget);
 

@@ -8,6 +8,7 @@ import '../../core/theme/theme_provider.dart';
 import '../../shared/widgets/cashora_badge.dart';
 import '../../shared/widgets/cashora_button.dart';
 import '../../shared/widgets/cashora_card.dart';
+import '../../shared/widgets/cashora_hero_header.dart';
 import '../../shared/widgets/cashora_section_header.dart';
 import '../../shared/widgets/responsive_layout.dart';
 import '../bookmarks/bookmark_provider.dart';
@@ -101,16 +102,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppColors.navyPrimary, AppColors.tealSecondary],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(20),
-              ),
+            CashoraHeroHeader(
               child: Row(
                 children: [
                   const CircleAvatar(

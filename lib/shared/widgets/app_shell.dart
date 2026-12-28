@@ -40,7 +40,14 @@ class _AppShellState extends State<AppShell> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(AppStrings.appName),
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(AppIcons.brand, size: 22, color: AppColors.tealAccent),
+            SizedBox(width: 8),
+            Text(AppStrings.appName),
+          ],
+        ),
         actions: [
           IconButton(
             tooltip: 'Search',
@@ -79,7 +86,13 @@ class _AppShellState extends State<AppShell> {
           Navigator.pushNamed(context, route);
         },
       ),
-      body: pages[_selectedIndex],
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 220),
+        child: KeyedSubtree(
+          key: ValueKey<int>(_selectedIndex),
+          child: pages[_selectedIndex],
+        ),
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: _selectTab,

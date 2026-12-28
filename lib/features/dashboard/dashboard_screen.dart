@@ -12,6 +12,7 @@ import '../../shared/widgets/cashora_animated_reveal.dart';
 import '../../shared/widgets/cashora_badge.dart';
 import '../../shared/widgets/cashora_button.dart';
 import '../../shared/widgets/cashora_card.dart';
+import '../../shared/widgets/cashora_hero_header.dart';
 import '../../shared/widgets/cashora_section_header.dart';
 import '../../shared/widgets/responsive_layout.dart';
 
@@ -130,16 +131,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Widget _buildWelcomeSection(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.navyPrimary, AppColors.tealSecondary],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-      ),
+    return CashoraHeroHeader(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

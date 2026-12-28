@@ -28,24 +28,33 @@ class AppTheme {
       colorScheme: colorScheme,
       textTheme: AppTypography.lightTextTheme(),
       scaffoldBackgroundColor: AppColors.lightBackground,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
+        },
+      ),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.navyPrimary,
         foregroundColor: AppColors.pureWhite,
         elevation: 0,
+        scrolledUnderElevation: 2,
         centerTitle: false,
       ),
       cardTheme: CardThemeData(
         color: AppColors.lightSurface,
-        elevation: 1,
+        elevation: 1.5,
+        shadowColor: AppColors.navyPrimary.withValues(alpha: 0.08),
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(18),
           side: const BorderSide(color: AppColors.lightBorder),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
+        height: 70,
         backgroundColor: AppColors.pureWhite,
         indicatorColor: AppColors.tealContainer,
+        elevation: 3,
         labelTextStyle: WidgetStateProperty.all(
           const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         ),
@@ -119,24 +128,32 @@ class AppTheme {
       colorScheme: colorScheme,
       textTheme: AppTypography.darkTextTheme(),
       scaffoldBackgroundColor: AppColors.darkBackground,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
+        },
+      ),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.darkSurface,
         foregroundColor: AppColors.pureWhite,
         elevation: 0,
+        scrolledUnderElevation: 2,
         centerTitle: false,
       ),
       cardTheme: CardThemeData(
         color: AppColors.darkSurface,
-        elevation: 1,
+        elevation: 1.5,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(18),
           side: const BorderSide(color: AppColors.darkSurfaceVariant),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
+        height: 70,
         backgroundColor: AppColors.darkSurface,
         indicatorColor: AppColors.navyContainer,
+        elevation: 3,
         labelTextStyle: WidgetStateProperty.all(
           const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         ),
