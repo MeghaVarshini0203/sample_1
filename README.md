@@ -114,7 +114,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **Search** | `/search` | Implemented (Global Offline Index, Suggestions, Results & Empty State) |
 | **Daily Tips** | `/tips` | Implemented (Featured Daily Tip, Categorized & Previous Tips, Share & Bookmark) |
 | **Progress Tracking** | `/progress` | Implemented (Module Breakdowns, Quiz Stats, Percentage & 6 Achievements) |
-| **Reference Library** | `/library` | Planned |
+| **Reference Library** | `/library` | Implemented (ATM Safety, RBI Rights, Official Banking, Emergency Links & Contacts) |
 
 ---
 
@@ -194,6 +194,10 @@ cashora_trial2/
 │   │   │   ├── quiz_repository.dart
 │   │   │   ├── quiz_results_view.dart
 │   │   │   └── quiz_screen.dart
+│   │   ├── reference_library/
+│   │   │   ├── reference_model.dart
+│   │   │   ├── reference_repository.dart
+│   │   │   └── reference_library_screen.dart
 │   │   ├── safety_basics/
 │   │   │   ├── atm_safety_screen.dart
 │   │   │   ├── safety_guide_model.dart
@@ -279,6 +283,9 @@ cashora_trial2/
 20. **Notification System (`/notifications`):**
    - **Android Compatibility:** Declares `android.permission.POST_NOTIFICATIONS` in `AndroidManifest.xml` and implements a native `NotificationChannel` (`cashora_safety_reminders`), `NotificationCompat` local alerts, and Android 13+ runtime permission handling in `MainActivity.kt` via `MethodChannel('com.cashora.cashora/notifications')`.
    - **Lifecycle & Configuration (`NotificationService` & `NotificationsScreen`):** Allows enabling/disabling learning reminders and daily tips, requesting OS permission, picking a preferred reminder time, cancelling reminders, and triggering a sample safety notification.
+21. **Reference Library Module (`/library` & Library Tab):**
+   - **Data & Categories:** `ReferenceEntry` and `ReferenceRepository` organize 10 offline resources across `ATM Safety`, `Customer Rights`, `Official Banking`, `Emergency Links`, and `Useful Contacts` (`1930`, `14448`, `112`, `https://cms.rbi.org.in`, `https://www.npci.org.in`, `https://cybercrime.gov.in`).
+   - **External-Resource Flow:** `ReferenceLibraryScreen` supports category `FilterChip` filtering, one-tap copy for official URLs/helplines (`Clipboard.setData`), and direct `Open Guide` navigation into linked Cashora modules.
 
 ### Application Flow Diagram
 
@@ -304,5 +311,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (19/19 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress & Achievements, Local Database JSON persistence, Profile & Settings, Local Notifications, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (20/20 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress & Achievements, Local Database JSON persistence, Profile & Settings, Local Notifications, Reference Library, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
