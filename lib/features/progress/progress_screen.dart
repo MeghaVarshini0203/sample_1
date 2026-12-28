@@ -33,9 +33,11 @@ class ProgressScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _buildOverviewBanner(theme, data),
+          _buildOverviewBanner(theme, data, storage),
           const SizedBox(height: 16),
           _buildStatsGrid(theme, data),
+          const SizedBox(height: 16),
+          _buildEngagementCard(context, theme, storage, data),
           const SizedBox(height: 20),
           const CashoraSectionHeader(
             title: 'Module Breakdown',
@@ -151,10 +153,17 @@ class ProgressScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildOverviewBanner(ThemeData theme, ProgressSummaryData data) {
+  Widget _buildOverviewBanner(
+    ThemeData theme,
+    ProgressSummaryData data,
+    LocalStorageService? storage,
+  ) {
     final ratio = data.totalLessons == 0
         ? 0.0
         : (data.completedLessons / data.totalLessons).clamp(0.0, 1.0);
+    final points = storage?.totalPoints ?? 0;
+    final streak = storage?.streakDays ?? 0;
+    final level = (points ~/ 100) + 1;
 
     return CashoraHeroHeader(
       child: Column(
@@ -183,8 +192,8 @@ class ProgressScreen extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            '${data.completedLessons} of ${data.totalLessons} lessons completed',
-            style: const TextStyle(color: Colors.white70, fontSize: 14),
+            '${data.completedLessons} of ${data.totalLessons} lessons  •  Level $level ($points pts)  •  $streak-Day Streak',
+            style: const TextStyle(color: Colors.white70, fontSize: 13),
           ),
           const SizedBox(height: 12),
           ClipRRect(
@@ -197,6 +206,65 @@ class ProgressScreen extends StatelessWidget {
                 AppColors.tealAccent,
               ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEngagementCard(
+    BuildContext context,
+    ThemeData theme,
+    LocalStorageService? storage,
+    ProgressSummaryData data,
+  ) {
+    final goal = storage?.dailyGoalLessons ?? 3;
+    final completedChallenges = storage?.completedChallenges.length ?? 0;
+    final motivation = data.overallPercentage >= 80
+        ? 'Outstanding! You are nearly an ATM Safety Champion.'
+        : data.quizzesCompleted > 0
+            ? 'Great momentum! Keep your streak alive with a daily challenge.'
+            : 'Start with a 5-question Daily Quiz or Interactive Lab scenario!';
+
+    return CashoraCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.bolt_rounded, color: AppColors.tealSecondary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Challenges & Daily Goal',
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
+              CashoraBadge(label: 'Goal: $goal/day'),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(motivation, style: theme.textTheme.bodyMedium),
+          const SizedBox(height: 8),
+          Text(
+            'Interactive Challenges Completed: $completedChallenges / 6',
+            style: theme.textTheme.bodySmall,
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              CashoraButton(
+                label: 'Open Interactive Lab',
+                icon: Icons.extension_outlined,
+                variant: CashoraButtonVariant.outline,
+                onPressed: () => Navigator.pushNamed(
+                  context,
+                  AppRoutes.interactiveLearning,
+                ),
+              ),
+            ],
           ),
         ],
       ),

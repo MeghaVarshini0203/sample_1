@@ -18,6 +18,13 @@ class LocalStorageService {
   static const String _keyQuizHistory = 'cashora_quiz_history';
   static const String _keyUserSettings = 'cashora_user_settings';
   static const String _keyProgressSnapshot = 'cashora_progress_snapshot';
+  static const String _keySavedQuestions = 'cashora_saved_questions';
+  static const String _keyTotalPoints = 'cashora_total_points';
+  static const String _keyStreakDays = 'cashora_streak_days';
+  static const String _keyLastActiveDate = 'cashora_last_active_date';
+  static const String _keyDailyGoal = 'cashora_daily_goal';
+  static const String _keyCompletedChallenges = 'cashora_completed_challenges';
+  static const String _keyTopicAccuracy = 'cashora_topic_accuracy';
 
   /// Initializes [LocalStorageService] with a [SharedPreferences] instance.
   static Future<LocalStorageService> init() async {
@@ -153,6 +160,95 @@ class LocalStorageService {
     await _prefs.remove(_keyQuizHistory);
     await _prefs.remove(_keyBookmarks);
     await _prefs.remove(_keyProgressSnapshot);
+    await _prefs.remove(_keySavedQuestions);
+    await _prefs.remove(_keyTotalPoints);
+    await _prefs.remove(_keyStreakDays);
+    await _prefs.remove(_keyLastActiveDate);
+    await _prefs.remove(_keyCompletedChallenges);
+    await _prefs.remove(_keyTopicAccuracy);
+  }
+
+  // --- Saved Questions, Points, Streaks & Challenges ---
+  List<String> get savedQuestionIds =>
+      _prefs.getStringList(_keySavedQuestions) ?? const [];
+
+  Future<bool> setSavedQuestionIds(List<String> ids) =>
+      _prefs.setStringList(_keySavedQuestions, ids);
+
+  int get totalPoints => _prefs.getInt(_keyTotalPoints) ?? 0;
+
+  Future<bool> addPoints(int delta) =>
+      _prefs.setInt(_keyTotalPoints, totalPoints + delta);
+
+  int get streakDays => _prefs.getInt(_keyStreakDays) ?? 0;
+
+  Future<void> recordDailyActivity() async {
+    final now = DateTime.now();
+    final today =
+        '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    final last = _prefs.getString(_keyLastActiveDate);
+    if (last == today) return;
+    if (last != null) {
+      final lastDate = DateTime.tryParse(last);
+      if (lastDate != null &&
+          DateTime(now.year, now.month, now.day)
+                  .difference(DateTime(lastDate.year, lastDate.month, lastDate.day))
+                  .inDays ==
+              1) {
+        await _prefs.setInt(_keyStreakDays, streakDays + 1);
+      } else {
+        await _prefs.setInt(_keyStreakDays, 1);
+      }
+    } else {
+      await _prefs.setInt(_keyStreakDays, 1);
+    }
+    await _prefs.setString(_keyLastActiveDate, today);
+  }
+
+  int get dailyGoalLessons => _prefs.getInt(_keyDailyGoal) ?? 3;
+
+  Future<bool> setDailyGoalLessons(int goal) =>
+      _prefs.setInt(_keyDailyGoal, goal);
+
+  List<String> get completedChallenges =>
+      _prefs.getStringList(_keyCompletedChallenges) ?? const [];
+
+  Future<bool> completeChallenge(String id) {
+    final next = Set<String>.from(completedChallenges)..add(id);
+    return _prefs.setStringList(_keyCompletedChallenges, next.toList());
+  }
+
+  Map<String, ({int correct, int total})> get topicAccuracy {
+    final raw = _prefs.getString(_keyTopicAccuracy);
+    if (raw == null || raw.isEmpty) return const {};
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      return decoded.map((key, value) {
+        final m = value as Map<String, dynamic>;
+        return MapEntry(
+          key,
+          (
+            correct: (m['correct'] as num?)?.toInt() ?? 0,
+            total: (m['total'] as num?)?.toInt() ?? 0,
+          ),
+        );
+      });
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  Future<void> recordTopicResult(String topicKey, bool isCorrect) async {
+    final current = Map<String, ({int correct, int total})>.from(topicAccuracy);
+    final prev = current[topicKey] ?? (correct: 0, total: 0);
+    current[topicKey] = (
+      correct: prev.correct + (isCorrect ? 1 : 0),
+      total: prev.total + 1,
+    );
+    final encoded = current.map(
+      (k, v) => MapEntry(k, {'correct': v.correct, 'total': v.total}),
+    );
+    await _prefs.setString(_keyTopicAccuracy, jsonEncode(encoded));
   }
 
   /// Clears all persisted Cashora local data.

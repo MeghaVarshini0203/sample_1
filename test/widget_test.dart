@@ -113,6 +113,11 @@ void main() {
 
     expect(find.text('Cashora – ATM Safety Guide'), findsOneWidget);
     expect(find.text('Quick Actions'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Safety Tip of the Day'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Safety Tip of the Day'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Next Tip'));
@@ -623,6 +628,11 @@ void main() {
     expect(find.text('2/28'), findsOneWidget);
     expect(find.text('85%'), findsOneWidget);
     expect(find.text('7% Complete'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Module Breakdown'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Module Breakdown'), findsOneWidget);
 
     await tester.scrollUntilVisible(

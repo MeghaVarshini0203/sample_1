@@ -17,11 +17,13 @@ class QuizResultsView extends StatefulWidget {
     required this.summary,
     required this.onRetry,
     required this.onChangeDifficulty,
+    this.onRetryIncorrect,
   });
 
   final QuizResultSummary summary;
   final VoidCallback onRetry;
   final VoidCallback onChangeDifficulty;
+  final VoidCallback? onRetryIncorrect;
 
   @override
   State<QuizResultsView> createState() => _QuizResultsViewState();
@@ -85,8 +87,9 @@ class _QuizResultsViewState extends State<QuizResultsView> {
               ),
               const SizedBox(height: 10),
               Text(
-                '${summary.difficulty.label} Quiz Complete',
+                summary.modeLabel ?? '${summary.difficulty.label} Quiz Complete',
                 style: theme.textTheme.headlineSmall,
+                textAlign: TextAlign.center,
               ),
               const SizedBox(height: 6),
               Text(
@@ -95,6 +98,13 @@ class _QuizResultsViewState extends State<QuizResultsView> {
                   color: AppColors.tealSecondary,
                 ),
               ),
+              if (summary.elapsedSeconds != null) ...[
+                const SizedBox(height: 4),
+                Text(
+                  'Completed in ${summary.elapsedSeconds}s  •  +${summary.score * 10} pts earned',
+                  style: theme.textTheme.bodySmall,
+                ),
+              ],
               const SizedBox(height: 12),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -134,6 +144,13 @@ class _QuizResultsViewState extends State<QuizResultsView> {
               variant: CashoraButtonVariant.secondary,
               onPressed: widget.onRetry,
             ),
+            if (summary.incorrectCount > 0 && widget.onRetryIncorrect != null)
+              CashoraButton(
+                label: 'Retry Incorrect (${summary.incorrectCount})',
+                icon: Icons.refresh_rounded,
+                variant: CashoraButtonVariant.danger,
+                onPressed: widget.onRetryIncorrect,
+              ),
             CashoraButton(
               label: 'Change Difficulty',
               variant: CashoraButtonVariant.outline,

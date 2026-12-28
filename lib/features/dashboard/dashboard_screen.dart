@@ -173,6 +173,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 variant: CashoraButtonVariant.secondary,
                 onPressed: () => Navigator.pushNamed(context, AppRoutes.safety),
               ),
+              CashoraButton(
+                label: 'Interactive Lab',
+                icon: Icons.extension_outlined,
+                variant: CashoraButtonVariant.primary,
+                onPressed: () => Navigator.pushNamed(
+                  context,
+                  AppRoutes.interactiveLearning,
+                ),
+              ),
             ],
           ),
         ],

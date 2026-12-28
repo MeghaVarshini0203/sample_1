@@ -1,18 +1,96 @@
+import 'dart:math';
 import 'quiz_models.dart';
+import 'quiz_question_bank.dart';
 
-/// Supplies ATM safety quiz questions across Beginner, Intermediate, and Advanced levels.
+/// Supplies 108 ATM safety quiz questions across difficulties, topics,
+/// daily/random/timed/final modes, search, and weak-topic recommendations.
 class QuizRepository {
   const QuizRepository();
 
+  /// Returns the 4 core 4-option questions for a given [difficulty].
   List<QuizQuestion> getQuestions(QuizDifficulty difficulty) {
-    return _allQuestions.where((q) => q.difficulty == difficulty).toList();
+    return _coreQuestions.where((q) => q.difficulty == difficulty).toList();
   }
 
-  static const List<QuizQuestion> _allQuestions = [
+  /// Returns the complete 108-question bank.
+  List<QuizQuestion> getAllQuestions() {
+    return [..._coreQuestions, ...extendedQuizQuestions];
+  }
+
+  /// Returns all questions matching [topic].
+  List<QuizQuestion> getQuestionsByTopic(QuizTopic topic) {
+    return getAllQuestions().where((q) => q.topic == topic).toList();
+  }
+
+  /// Returns a randomized revision quiz of [count] questions.
+  List<QuizQuestion> getRandomQuiz({int count = 10, int? seed}) {
+    final pool = List<QuizQuestion>.from(getAllQuestions());
+    pool.shuffle(Random(seed));
+    return pool.take(count.clamp(1, pool.length)).toList();
+  }
+
+  /// Returns a deterministic daily quiz seeded by today's calendar date.
+  List<QuizQuestion> getDailyQuiz({int count = 5}) {
+    final now = DateTime.now();
+    final seed = now.year * 10000 + now.month * 100 + now.day;
+    return getRandomQuiz(count: count, seed: seed);
+  }
+
+  /// Returns a balanced final ATM safety assessment across all topics.
+  List<QuizQuestion> getFinalAssessment({int count = 15}) {
+    final pool = <QuizQuestion>[];
+    for (final topic in QuizTopic.values) {
+      final topicQuestions = getQuestionsByTopic(topic);
+      if (topicQuestions.isNotEmpty) {
+        pool.addAll(topicQuestions.take(3));
+      }
+    }
+    return pool.take(count.clamp(1, pool.length)).toList();
+  }
+
+  /// Searches the 108-question bank by keyword, topic, or explanation.
+  List<QuizQuestion> searchQuestions(String query) {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return const [];
+    return getAllQuestions().where((item) {
+      return item.question.toLowerCase().contains(q) ||
+          item.explanation.toLowerCase().contains(q) ||
+          item.topic.label.toLowerCase().contains(q);
+    }).toList();
+  }
+
+  /// Identifies the weakest [QuizTopic] from stored per-topic accuracy.
+  QuizTopic getWeakestTopic(
+    Map<String, ({int correct, int total})> accuracy,
+  ) {
+    if (accuracy.isEmpty) return QuizTopic.pinProtection;
+    QuizTopic? weakestAttempted;
+    double lowestRate = 1.0;
+    for (final topic in QuizTopic.values) {
+      final stats = accuracy[topic.name];
+      if (stats != null && stats.total > 0) {
+        final rate = stats.correct / stats.total;
+        if (rate < lowestRate) {
+          lowestRate = rate;
+          weakestAttempted = topic;
+        }
+      }
+    }
+    if (weakestAttempted != null) return weakestAttempted;
+    for (final topic in QuizTopic.values) {
+      final stats = accuracy[topic.name];
+      if (stats == null || stats.total == 0) return topic;
+    }
+    return QuizTopic.values.first;
+  }
+
+  static const List<QuizQuestion> _coreQuestions = [
     // Beginner
     QuizQuestion(
       id: 'q_beg_1',
       difficulty: QuizDifficulty.beginner,
+      topic: QuizTopic.pinProtection,
+      type: QuizQuestionType.multipleChoice,
       question: 'What is the safest way to enter your PIN at an ATM keypad?',
       options: [
         'Say the digits softly to confirm',
@@ -27,6 +105,8 @@ class QuizRepository {
     QuizQuestion(
       id: 'q_beg_2',
       difficulty: QuizDifficulty.beginner,
+      topic: QuizTopic.cardSafety,
+      type: QuizQuestionType.multipleChoice,
       question: 'Which ATM location is generally safest to use at night?',
       options: [
         'An unlit roadside booth with no cameras',
@@ -41,6 +121,8 @@ class QuizRepository {
     QuizQuestion(
       id: 'q_beg_3',
       difficulty: QuizDifficulty.beginner,
+      topic: QuizTopic.cashAndFailures,
+      type: QuizQuestionType.multipleChoice,
       question: 'What should you do with your printed ATM receipt?',
       options: [
         'Drop it in the ATM booth trash bin',
@@ -55,6 +137,8 @@ class QuizRepository {
     QuizQuestion(
       id: 'q_beg_4',
       difficulty: QuizDifficulty.beginner,
+      topic: QuizTopic.cashAndFailures,
+      type: QuizQuestionType.multipleChoice,
       question: 'Before leaving the ATM booth, what should you always verify?',
       options: [
         'Your card is returned, cash is pocketed, and welcome screen is back',
@@ -71,6 +155,8 @@ class QuizRepository {
     QuizQuestion(
       id: 'q_int_1',
       difficulty: QuizDifficulty.intermediate,
+      topic: QuizTopic.skimmingFraud,
+      type: QuizQuestionType.multipleChoice,
       question: 'You notice the ATM card slot wobbles slightly when you touch it. What should you do?',
       options: [
         'Push your card in harder so it reads properly',
@@ -85,6 +171,8 @@ class QuizRepository {
     QuizQuestion(
       id: 'q_int_2',
       difficulty: QuizDifficulty.intermediate,
+      topic: QuizTopic.skimmingFraud,
+      type: QuizQuestionType.multipleChoice,
       question: 'A stranger inside the booth offers to help when your ATM screen freezes. What is the safest action?',
       options: [
         'Share your PIN so they can restart the session',
@@ -99,6 +187,8 @@ class QuizRepository {
     QuizQuestion(
       id: 'q_int_3',
       difficulty: QuizDifficulty.intermediate,
+      topic: QuizTopic.digitalAndEmergency,
+      type: QuizQuestionType.multipleChoice,
       question: 'You receive an SMS claiming your ATM card is blocked and asking you to click a link and enter your PIN. This is:',
       options: [
         'A standard bank KYC update',
@@ -113,6 +203,8 @@ class QuizRepository {
     QuizQuestion(
       id: 'q_int_4',
       difficulty: QuizDifficulty.intermediate,
+      topic: QuizTopic.cashAndFailures,
+      type: QuizQuestionType.multipleChoice,
       question: 'How should you verify whether an ATM transaction debited your account?',
       options: [
         'Check your official banking app or bank SMS alert',
@@ -129,6 +221,8 @@ class QuizRepository {
     QuizQuestion(
       id: 'q_adv_1',
       difficulty: QuizDifficulty.advanced,
+      topic: QuizTopic.customerRights,
+      type: QuizQuestionType.multipleChoice,
       question: 'Under RBI’s TAT guidelines, within how many days must a bank auto-reverse a failed ATM debit where cash was not dispensed?',
       options: [
         'T + 15 working days',
@@ -143,6 +237,8 @@ class QuizRepository {
     QuizQuestion(
       id: 'q_adv_2',
       difficulty: QuizDifficulty.advanced,
+      topic: QuizTopic.customerRights,
+      type: QuizQuestionType.multipleChoice,
       question: 'Within how many working days of bank communication should you report an unauthorized third-party transaction for zero liability?',
       options: [
         'Within 3 working days',
@@ -157,6 +253,8 @@ class QuizRepository {
     QuizQuestion(
       id: 'q_adv_3',
       difficulty: QuizDifficulty.advanced,
+      topic: QuizTopic.digitalAndEmergency,
+      type: QuizQuestionType.multipleChoice,
       question: 'Which national helpline number in India should you call immediately for financial/ATM cyber fraud?',
       options: [
         '1000',
@@ -171,6 +269,8 @@ class QuizRepository {
     QuizQuestion(
       id: 'q_adv_4',
       difficulty: QuizDifficulty.advanced,
+      topic: QuizTopic.customerRights,
+      type: QuizQuestionType.multipleChoice,
       question: 'If your bank fails to resolve an ATM complaint within 30 days, where can you escalate for free redressal?',
       options: [
         'Any local ATM security guard',

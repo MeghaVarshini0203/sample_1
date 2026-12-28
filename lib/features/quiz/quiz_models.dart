@@ -10,7 +10,32 @@ enum QuizDifficulty {
   final String description;
 }
 
-/// Multiple-choice ATM safety question with 4 options and explanation.
+/// Topic categories for topic-wise quizzes and weak-topic analytics.
+enum QuizTopic {
+  cardSafety('ATM Card Safety'),
+  pinProtection('PIN Protection'),
+  skimmingFraud('Skimming & Fraud'),
+  cashAndFailures('Cash & Failed Txns'),
+  customerRights('Customer Rights'),
+  digitalAndEmergency('Digital & Emergency');
+
+  const QuizTopic(this.label);
+
+  final String label;
+}
+
+/// Format of a quiz question.
+enum QuizQuestionType {
+  multipleChoice('Multiple Choice'),
+  trueFalse('True / False'),
+  scenario('Scenario');
+
+  const QuizQuestionType(this.label);
+
+  final String label;
+}
+
+/// Quiz question with options, validation index, explanation, topic, and type.
 class QuizQuestion {
   const QuizQuestion({
     required this.id,
@@ -19,6 +44,8 @@ class QuizQuestion {
     required this.correctIndex,
     required this.explanation,
     required this.difficulty,
+    this.topic = QuizTopic.cardSafety,
+    this.type = QuizQuestionType.multipleChoice,
   });
 
   final String id;
@@ -27,6 +54,8 @@ class QuizQuestion {
   final int correctIndex;
   final String explanation;
   final QuizDifficulty difficulty;
+  final QuizTopic topic;
+  final QuizQuestionType type;
 }
 
 /// Stores a user's selected answer for a single question.
@@ -50,6 +79,8 @@ class QuizResultSummary {
     required this.score,
     required this.total,
     required this.percentage,
+    this.modeLabel,
+    this.elapsedSeconds,
   });
 
   final QuizDifficulty difficulty;
@@ -57,7 +88,11 @@ class QuizResultSummary {
   final int score;
   final int total;
   final int percentage;
+  final String? modeLabel;
+  final int? elapsedSeconds;
 
   int get incorrectCount => total - score;
   bool get passed => percentage >= 60;
+  List<QuizQuestion> get incorrectQuestions =>
+      records.where((r) => !r.isCorrect).map((r) => r.question).toList();
 }
