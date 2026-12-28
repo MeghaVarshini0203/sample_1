@@ -109,7 +109,8 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **Customer Rights** | `/rights` | Implemented (6 RBI-Referenced Topics, Source Dates & Copyable Links) |
 | **ATM Problem Solutions** | `/solutions` | Implemented (6 Scenarios: Immediate Steps, Next Steps, Evidence, Escalation) |
 | **Emergency Guide** | `/emergency` | Implemented (Indian Helplines 1930/112/14448, 5 Scenarios & Privacy Guarantee) |
-| **Safety Quizzes** | `/quiz` | Implemented (3 Difficulty Levels, Results, Answer Review & Downloadable Certificate) |
+| **Safety Quizzes** | `/quiz` | Implemented (108 Questions, Topic/Daily/Timed/Random/Final Modes, Search, Saved Qs & Certificate) |
+| **Interactive Learning Lab** | `/interactive-learning` | Implemented (Simulations, Drag-and-Drop Fraud Match, Safe/Unsafe Sort & Step Order) |
 | **Bookmarks** | `/bookmarks` | Implemented (Lessons, Safety Tips & Customer Rights, Filtering, Removal & Local Persistence) |
 | **Search** | `/search` | Implemented (Global Offline Index, Suggestions, Results & Empty State) |
 | **Daily Tips** | `/tips` | Implemented (Featured Daily Tip, Categorized & Previous Tips, Share & Bookmark) |
@@ -175,6 +176,9 @@ cashora_trial2/
 │   │   │   └── fraud_topic_model.dart
 │   │   ├── help_about/
 │   │   │   └── help_about_screen.dart
+│   │   ├── interactive_learning/
+│   │   │   ├── interactive_learning_data.dart
+│   │   │   └── interactive_learning_screen.dart
 │   │   ├── learning_guide/
 │   │   │   ├── learning_guide_repository.dart
 │   │   │   ├── learning_guide_screen.dart
@@ -193,6 +197,7 @@ cashora_trial2/
 │   │   │   └── settings_provider.dart
 │   │   ├── quiz/
 │   │   │   ├── quiz_models.dart
+│   │   │   ├── quiz_question_bank.dart
 │   │   │   ├── quiz_repository.dart
 │   │   │   ├── quiz_results_view.dart
 │   │   │   └── quiz_screen.dart
@@ -302,6 +307,11 @@ cashora_trial2/
 24. **Professional UI/UX Enhancement:**
    - **Hero Banners (`CashoraHeroHeader`):** Standardized navy-to-teal gradient headers with subtle decorative geometry across Dashboard, Progress, and Profile screens.
    - **Smooth Transitions & Cards:** Added `AnimatedSwitcher` tab transitions and branded `AppBar` shield emblem in `AppShell`, `FadeUpwardsPageTransitionsBuilder` in `AppTheme`, and refined `18px` elevated cards with directional chevron indicators in `CashoraModuleCard`.
+25. **Advanced Interactive Learning & User Engagement (`/quiz` & `/interactive-learning`):**
+   - **108-Question Bank (`quiz_question_bank.dart` & `QuizRepository`):** Expands the quiz system to 108 questions across 6 topics (`ATM Card Safety`, `PIN Protection`, `Skimming & Fraud`, `Cash & Failed Txns`, `Customer Rights`, `Digital & Emergency`) and 3 question types (`Multiple Choice`, `True / False`, `Scenario`).
+   - **Quiz Modes & Analytics (`QuizScreen` & `QuizResultsView`):** Supports Beginner/Intermediate/Advanced levels, topic-wise quizzes, Daily Quiz (date-seeded), Timed Quiz (countdown timer), Randomized Revision, Final Assessment (15 questions), searchable question bank, saved questions, recent quiz history, weak-topic recommendations, and **Retry Incorrect**.
+   - **Interactive Learning Lab (`InteractiveLearningScreen`):** Four interactive tabs—*ATM Decision-Making Scenarios*, *Match Fraud to Warning Sign* (drag-and-drop + tap), *Safe vs. Unsafe Practices*, and *Order the ATM Safety Sequence*—awarding points and streaks in `LocalStorageService`.
+   - **User Engagement (`ProgressScreen` & `LocalStorageService`):** Tracks `totalPoints`, `streakDays`, `dailyGoalLessons`, `completedChallenges`, and per-topic accuracy (`topicAccuracy`) with progress levels and motivational guidance.
 
 ### Application Flow Diagram
 
@@ -335,7 +345,7 @@ flutter pub get
 
 ### Static Analysis & Automated Tests
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget & Integration Tests:** `flutter test` — `All tests passed!` (26/26 tests across `test/widget_test.dart` and `test/app_navigation_test.dart` covering all 17 routes, bottom navigation tabs, onboarding, dashboard, ATM Safety Basics, 3-Step Learning Guide, Fraud Awareness, Customer Rights + link copying, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress, Local Database, Profile & Settings, Notifications, Reference Library, Share/Help/FAQ/About, and Accessibility)
+- **Widget & Integration Tests:** `flutter test` — `All tests passed!` (30/30 tests across `test/widget_test.dart`, `test/app_navigation_test.dart`, and `test/advanced_learning_test.dart` covering all 18 routes, 108-question bank, topic/daily/timed/final quiz modes, interactive scenarios/matching/sorting/sequencing, streaks, points, topic accuracy, and all core modules)
 
 ### Android Release Configuration & APK Build
 - **Application ID:** `com.cashora.cashora`
