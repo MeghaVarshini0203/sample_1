@@ -110,7 +110,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **ATM Problem Solutions** | `/solutions` | Implemented (6 Scenarios: Immediate Steps, Next Steps, Evidence, Escalation) |
 | **Emergency Guide** | `/emergency` | Implemented (Indian Helplines 1930/112/14448, 5 Scenarios & Privacy Guarantee) |
 | **Safety Quizzes** | `/quiz` | Implemented (3 Difficulty Levels, Results, Answer Review & Downloadable Certificate) |
-| **Bookmarks** | `/bookmarks` | Planned |
+| **Bookmarks** | `/bookmarks` | Implemented (Lessons, Safety Tips & Customer Rights, Filtering, Removal & Local Persistence) |
 | **Search** | `/search` | Planned |
 | **Daily Tips** | `/tips` | Planned |
 | **Progress Tracking** | `/progress` | Planned |
@@ -148,6 +148,11 @@ cashora_trial2/
 │   │   │   ├── atm_problem_model.dart
 │   │   │   ├── atm_solutions_repository.dart
 │   │   │   └── atm_solutions_screen.dart
+│   │   ├── bookmarks/
+│   │   │   ├── bookmark_model.dart
+│   │   │   ├── bookmark_provider.dart
+│   │   │   ├── bookmark_repository.dart
+│   │   │   └── bookmarks_screen.dart
 │   │   ├── customer_rights/
 │   │   │   ├── customer_right_model.dart
 │   │   │   ├── customer_rights_repository.dart
@@ -232,6 +237,9 @@ cashora_trial2/
    - **Models & Content:** `QuizDifficulty` (`beginner`, `intermediate`, `advanced`), `QuizQuestion`, `QuizAnswerRecord`, and `QuizResultSummary` in `quiz_models.dart`, with 12 four-option questions in `QuizRepository`.
    - **Question-Processing Flow:** Users select a difficulty level, pick one of four options, submit to validate correctness immediately with an inline explanation, advance through all questions, and persist `quizzesCompleted` + `bestQuizScore` in `LocalStorageService`.
    - **Results & Certificate Generation (`QuizResultsView`):** Computes score, percentage (`((score / total) * 100).round()`), correct/incorrect counts, expandable **Review Answers** with per-question explanations, **Retry Quiz**, and **Download Certificate**, which captures the styled `RepaintBoundary` certificate card via `toImage(pixelRatio: 2.0)` and writes a PNG file locally.
+14. **Bookmarks Module (`/bookmarks`):**
+   - **Architecture & Data Flow:** `BookmarkProvider` (`ChangeNotifier`) reads and writes saved IDs (`cashora_bookmarks`) via `LocalStorageService`. `BookmarkRepository` resolves saved IDs into unified `BookmarkItem` entries across ATM Safety, Fraud Awareness, ATM Solutions (`Lessons`), `Safety Tips` (including Dashboard daily tips), and `Customer Rights`.
+   - **UI (`BookmarksScreen`):** Supports category `FilterChip` filtering (`All`, `Lessons`, `Safety Tips`, `Customer Rights`), tapping any saved card to jump to its source module, and removing bookmarks with instant persistence.
 
 ### Application Flow Diagram
 
@@ -257,5 +265,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (12/12 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz Engine, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (13/13 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks filtering/removal, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
