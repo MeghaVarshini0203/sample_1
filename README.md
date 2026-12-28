@@ -106,7 +106,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **ATM Safety** | `/safety` | Implemented (6 Topics, Examples, Checklists, Bookmarks & Read Tracking) |
 | **Fraud Awareness** | `/fraud` | Implemented (7 Defensive Threats: Warning Signs, Prevention, Safe Response) |
 | **Customer Rights** | `/rights` | Implemented (6 RBI-Referenced Topics, Source Dates & Copyable Links) |
-| **ATM Problem Solutions** | `/solutions` | Planned |
+| **ATM Problem Solutions** | `/solutions` | Implemented (6 Scenarios: Immediate Steps, Next Steps, Evidence, Escalation) |
 | **Emergency Guide** | `/emergency` | Planned |
 | **Safety Quizzes** | `/quiz` | Planned |
 | **Bookmarks** | `/bookmarks` | Planned |
@@ -143,6 +143,10 @@ cashora_trial2/
 │   │   ├── models/safety_module.dart
 │   │   └── repositories/module_repository.dart
 │   ├── features/
+│   │   ├── atm_solutions/
+│   │   │   ├── atm_problem_model.dart
+│   │   │   ├── atm_solutions_repository.dart
+│   │   │   └── atm_solutions_screen.dart
 │   │   ├── customer_rights/
 │   │   │   ├── customer_right_model.dart
 │   │   │   ├── customer_rights_repository.dart
@@ -202,6 +206,9 @@ cashora_trial2/
 9. **Customer Rights Module (`/rights`):**
    - **Data Layer:** `CustomerRightTopic` model and `CustomerRightsRepository` covering 6 verified Indian banking topics (*Failed ATM Transactions T+5 Rule*, *Unauthorized Transactions*, *Complaint Procedures*, *Transaction Receipts & Alerts*, *Customer Responsibilities*, and *RBI Integrated Ombudsman Redressal*), each tagged with an official `sourceTitle`, `sourceDate`, and `sourceUrl`.
    - **External Reference Handling:** To keep Cashora 100% offline-capable without third-party browser dependencies, `CustomerRightsScreen` displays verified RBI circular URLs inline and provides a `Copy Official Reference Link` action (`Clipboard.setData` + `SnackBar` confirmation), alongside bookmark and read-completion persistence.
+10. **ATM Problem Solutions Module (`/solutions`):**
+   - **Data Layer:** `AtmProblem` model and `AtmSolutionsRepository` covering 6 scenarios (*Cash Not Received*, *Incorrect Amount Dispensed*, *Card Retained*, *Failed/Timed-Out Transactions*, *Suspicious ATM Activity*, and *Unauthorized Transactions*).
+   - **Solution Navigation Flow:** Each problem expands into structured **Immediate Steps**, **Next Steps**, and **Evidence to Keep**, with direct escalation buttons to `/emergency` and `/rights`, plus bookmark and read-completion tracking.
 
 ### Application Flow Diagram
 
@@ -227,5 +234,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (8/8 tests covering onboarding, skip persistence, dashboard sections & tip cycling, drawer menu, ATM Safety Basics 6 topics, Fraud Awareness 7 threats, Customer Rights 6 RBI-referenced topics + bookmark/read persistence, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (9/9 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, Fraud Awareness, Customer Rights, ATM Problem Solutions, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
