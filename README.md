@@ -173,6 +173,8 @@ cashora_trial2/
 │   │   │   ├── fraud_awareness_screen.dart
 │   │   │   ├── fraud_repository.dart
 │   │   │   └── fraud_topic_model.dart
+│   │   ├── help_about/
+│   │   │   └── help_about_screen.dart
 │   │   ├── learning_guide/
 │   │   │   ├── learning_guide_repository.dart
 │   │   │   ├── learning_guide_screen.dart
@@ -211,6 +213,8 @@ cashora_trial2/
 │   │   │   └── widgets/cashora_logo.dart
 │   │   └── dashboard/dashboard_screen.dart
 │   └── shared/
+│       ├── utils/
+│       │   └── share_helper.dart
 │       └── widgets/
 │           ├── app_shell.dart
 │           ├── cashora_badge.dart
@@ -286,6 +290,9 @@ cashora_trial2/
 21. **Reference Library Module (`/library` & Library Tab):**
    - **Data & Categories:** `ReferenceEntry` and `ReferenceRepository` organize 10 offline resources across `ATM Safety`, `Customer Rights`, `Official Banking`, `Emergency Links`, and `Useful Contacts` (`1930`, `14448`, `112`, `https://cms.rbi.org.in`, `https://www.npci.org.in`, `https://cybercrime.gov.in`).
    - **External-Resource Flow:** `ReferenceLibraryScreen` supports category `FilterChip` filtering, one-tap copy for official URLs/helplines (`Clipboard.setData`), and direct `Open Guide` navigation into linked Cashora modules.
+22. **Share, Help, FAQ & About Module (`/help-about`):**
+   - **Sharing Flow (`ShareHelper`):** Formats and copies safety tips, learning progress summaries, and quiz achievements (also integrated into `QuizResultsView`) to the device clipboard with `SnackBar` confirmation.
+   - **Help, FAQ & About (`HelpAboutScreen`):** Provides Cashora app overview, step-by-step usage help, expandable FAQ `ExpansionTile` cards, and copyable support/helpline contacts (`1930`, `cybercrime.gov.in`).
 
 ### Application Flow Diagram
 
@@ -311,5 +318,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (20/20 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress & Achievements, Local Database JSON persistence, Profile & Settings, Local Notifications, Reference Library, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (21/21 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress & Achievements, Local Database JSON persistence, Profile & Settings, Local Notifications, Reference Library, Share/Help/FAQ/About, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
