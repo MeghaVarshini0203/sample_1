@@ -103,7 +103,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **Splash & App Shell** | `/` , `/home` | Implemented (Animated Splash + Nav Shell) |
 | **Dashboard** | `/home` | Implemented (Welcome, Search, Quick Actions, Daily Tip, Progress Summary, Categories, Drawer) |
 | **Onboarding** | `/onboarding` | Implemented (3-slide PageView + local persistence) |
-| **ATM Safety** | `/safety` | Planned |
+| **ATM Safety** | `/safety` | Implemented (6 Topics, Examples, Checklists, Bookmarks & Read Tracking) |
 | **Fraud Awareness** | `/fraud` | Planned |
 | **Customer Rights** | `/rights` | Planned |
 | **ATM Problem Solutions** | `/solutions` | Planned |
@@ -146,6 +146,10 @@ cashora_trial2/
 │   │   ├── onboarding/
 │   │   │   ├── onboarding_data.dart
 │   │   │   └── onboarding_screen.dart
+│   │   ├── safety_basics/
+│   │   │   ├── atm_safety_screen.dart
+│   │   │   ├── safety_guide_model.dart
+│   │   │   └── safety_guide_repository.dart
 │   │   ├── splash/
 │   │   │   ├── splash_screen.dart
 │   │   │   └── widgets/cashora_logo.dart
@@ -181,6 +185,9 @@ cashora_trial2/
    - **Safety Tip of the Day:** Cycles through curated ATM tips inline with `Next Tip` and links to `/tips`.
    - **Progress Summary:** Reads `completedGuides`, `bookmarks`, and `quizzesCompleted` from `LocalStorageService` and links to `/progress`.
    - **Learning Categories:** Adaptive 2/3/4-column `GridView` of all 8 `SafetyModule` cards routed via `AppRouter.onGenerateRoute`.
+7. **ATM Safety Basics Module (`/safety` & Guides Tab):**
+   - **Data Layer:** `SafetyTopic` model and `SafetyGuideRepository` providing 6 topics (*Meaning of ATM Safety*, *Before Visiting an ATM*, *Checking Surroundings*, *Protecting PIN Privacy*, *Safe Card Handling*, and *Completing Transactions Safely*), each with a simple explanation, real-world example, and actionable checklist.
+   - **UI & Persistence:** `AtmSafetyScreen` renders expandable topic cards, tracks read completion (`completedGuides`) and bookmarks (`bookmarks`) via `LocalStorageService`, and updates module read progress (`X / 6 Read`).
 
 ### Application Flow Diagram
 
@@ -206,5 +213,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (5/5 tests covering onboarding, skip persistence, dashboard sections & tip cycling, drawer menu, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (6/6 tests covering onboarding, skip persistence, dashboard sections & tip cycling, drawer menu, ATM Safety Basics 6 topics + bookmark/read persistence, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
