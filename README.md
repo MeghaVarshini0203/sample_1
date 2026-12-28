@@ -101,7 +101,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | Module | Route | Status |
 | :--- | :--- | :--- |
 | **Splash & App Shell** | `/` , `/home` | Implemented (Animated Splash + Nav Shell) |
-| **Dashboard** | `/home` | Implemented (Module Grid) |
+| **Dashboard** | `/home` | Implemented (Welcome, Search, Quick Actions, Daily Tip, Progress Summary, Categories, Drawer) |
 | **Onboarding** | `/onboarding` | Implemented (3-slide PageView + local persistence) |
 | **ATM Safety** | `/safety` | Planned |
 | **Fraud Awareness** | `/fraud` | Planned |
@@ -173,8 +173,14 @@ cashora_trial2/
 2. **Android Native Launch & Splash Transition:** Android displays `@drawable/launch_background` (navy `#0A2540` with centered `ic_launcher_foreground`), then `SplashScreen` animates `CashoraLogo`, `AtmSafetyShieldIllustration`, `Cashora`, and `"Your Safety, Our Priority."` (`1100ms` fade/scale/slide) before checking `LocalStorageService.isOnboardingDone` after `1800ms`.
 3. **Onboarding Flow (`/onboarding`):** First-time users are routed to `OnboardingScreen`, which presents 3 scrollable `PageView` slides (*ATM Safety First*, *Stop ATM Fraud*, *Know Your Customer Rights*), animated page indicators, `Skip`, `Next`, and `Get Started` controls. Completing or skipping saves `cashora_onboarding_done = true` in `SharedPreferences` and replaces the route with `AppRoutes.home`.
 4. **Launcher Icon & Branding:** Adaptive icon (`mipmap-anydpi-v26/ic_launcher.xml`) and density PNGs (`mipmap-mdpi` through `mipmap-xxxhdpi`) pair with `android:label="Cashora"`.
-5. **Navigation Shell:** `AppShell` hosts the Material 3 `NavigationBar` (Home, Guides, Quiz, Library, Progress) and top-bar actions for Search, Bookmarks, and Light/Dark theme toggling.
-6. **Module Routing:** Selecting a module card on `DashboardScreen` pushes its named route via `AppRouter.onGenerateRoute`.
+5. **Navigation Shell & Drawer Menu:** `AppShell` hosts the Material 3 `NavigationBar` (Home, Guides, Quiz, Library, Progress), top-bar actions (Search, Bookmarks, Light/Dark theme toggle), and a `Drawer` navigation menu linking directly to every Cashora module and theme switch.
+6. **Home Dashboard (`DashboardScreen`):** Organizes the home experience into six functional sections:
+   - **Welcome Banner:** Offline-ready badge, branding, and direct buttons for `Emergency Guide` (`/emergency`) and `Start Safety Check` (`/safety`).
+   - **Search Bar:** Submits query text to `AppRoutes.search`.
+   - **Quick Actions:** Four one-tap cards for Emergency, Take Quiz, Bookmarks, and Reference Library.
+   - **Safety Tip of the Day:** Cycles through curated ATM tips inline with `Next Tip` and links to `/tips`.
+   - **Progress Summary:** Reads `completedGuides`, `bookmarks`, and `quizzesCompleted` from `LocalStorageService` and links to `/progress`.
+   - **Learning Categories:** Adaptive 2/3/4-column `GridView` of all 8 `SafetyModule` cards routed via `AppRouter.onGenerateRoute`.
 
 ### Application Flow Diagram
 
@@ -184,15 +190,15 @@ flowchart LR
     Native --> Init["Init LocalStorageService & ThemeProvider"]
     Init --> Splash["SplashScreen (1800ms Animation)"]
     Splash -->|"isOnboardingDone == false"| Onboarding["OnboardingScreen (3 Slides: Safety, Fraud, Rights)"]
-    Onboarding -->|"Skip / Get Started -> Save Flag"| Shell["AppShell (Material 3 NavigationBar)"]
+    Onboarding -->|"Skip / Get Started -> Save Flag"| Shell["AppShell (NavigationBar + Drawer)"]
     Splash -->|"isOnboardingDone == true"| Shell
     Shell --> Home["DashboardScreen"]
-    Shell --> Guides["Guides Tab"]
-    Shell --> Quiz["Quiz Tab"]
-    Shell --> Library["Library Tab"]
-    Shell --> Progress["Progress Tab"]
-    Home --> ModuleRoute["AppRouter -> Selected Module Screen"]
-    Shell --> QuickActions["AppBar: Search / Bookmarks / Theme Toggle"]
+    Home --> Search["Search Bar -> /search"]
+    Home --> Quick["Quick Actions -> /emergency, /quiz, /bookmarks, /library"]
+    Home --> Tip["Safety Tip of the Day -> /tips"]
+    Home --> Prog["Progress Summary -> /progress"]
+    Home --> Categories["Learning Categories -> Module Routes"]
+    Shell --> Tabs["Bottom Tabs: Home / Guides / Quiz / Library / Progress"]
 ```
 
 ---
@@ -200,5 +206,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (5/5 tests covering first-launch onboarding, skip persistence, returning-user routing, light/dark theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (5/5 tests covering onboarding, skip persistence, dashboard sections & tip cycling, drawer menu, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
