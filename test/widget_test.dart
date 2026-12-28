@@ -14,6 +14,7 @@ import 'package:cashora/features/daily_tips/daily_tips_screen.dart';
 import 'package:cashora/features/emergency/emergency_screen.dart';
 import 'package:cashora/features/fraud_awareness/fraud_awareness_screen.dart';
 import 'package:cashora/features/learning_guide/learning_guide_screen.dart';
+import 'package:cashora/features/notifications/notifications_screen.dart';
 import 'package:cashora/features/profile/profile_screen.dart';
 import 'package:cashora/features/profile/settings_provider.dart';
 import 'package:cashora/features/progress/progress_screen.dart';
@@ -723,5 +724,39 @@ void main() {
     expect(storage.completedGuides, isEmpty);
     expect(storage.quizzesCompleted, 0);
     expect(storage.bookmarks, isEmpty);
+  });
+
+  testWidgets('NotificationsScreen toggles reminders and triggers test notification',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await LocalStorageService.init();
+    final settingsProvider = SettingsProvider(storage);
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider<SettingsProvider>.value(
+        value: settingsProvider,
+        child: const MaterialApp(home: NotificationsScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Local Safety Reminders'), findsOneWidget);
+    expect(find.text('Scheduled for 09:00 daily'), findsOneWidget);
+
+    await tester.tap(find.text('Enable Learning Reminders'));
+    await tester.pumpAndSettle();
+    expect(settingsProvider.remindersEnabled, isTrue);
+
+    await tester.scrollUntilVisible(
+      find.text('Send Test Safety Reminder'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.text('Send Test Safety Reminder'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Send Test Safety Reminder'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(SnackBar), findsOneWidget);
   });
 }
