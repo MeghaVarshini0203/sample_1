@@ -9,6 +9,7 @@ import '../../shared/widgets/cashora_card.dart';
 import '../../shared/widgets/responsive_layout.dart';
 import 'quiz_models.dart';
 import 'quiz_repository.dart';
+import 'quiz_results_view.dart';
 
 /// Interactive ATM safety quiz supporting Beginner, Intermediate, and Advanced levels.
 class QuizScreen extends StatefulWidget {
@@ -112,7 +113,11 @@ class _QuizScreenState extends State<QuizScreen> {
 
     Widget content;
     if (_summary != null) {
-      content = _buildQuickSummary(theme, _summary!);
+      content = QuizResultsView(
+        summary: _summary!,
+        onRetry: () => _startQuiz(_summary!.difficulty),
+        onChangeDifficulty: _resetToMenu,
+      );
     } else if (_activeDifficulty == null) {
       content = _buildDifficultySelector(theme, storage);
     } else {
@@ -375,51 +380,6 @@ class _QuizScreenState extends State<QuizScreen> {
             isFullWidth: true,
             onPressed: _nextOrFinish,
           ),
-      ],
-    );
-  }
-
-  Widget _buildQuickSummary(ThemeData theme, QuizResultSummary summary) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        CashoraCard(
-          child: Column(
-            children: [
-              const Icon(
-                Icons.emoji_events_rounded,
-                size: 48,
-                color: AppColors.tealSecondary,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                '${summary.difficulty.label} Quiz Complete',
-                style: theme.textTheme.headlineSmall,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                '${summary.score} / ${summary.total} (${summary.percentage}%)',
-                style: theme.textTheme.displaySmall?.copyWith(
-                  color: AppColors.tealSecondary,
-                ),
-              ),
-              const SizedBox(height: 16),
-              CashoraButton(
-                label: 'Retry Quiz',
-                variant: CashoraButtonVariant.secondary,
-                isFullWidth: true,
-                onPressed: () => _startQuiz(summary.difficulty),
-              ),
-              const SizedBox(height: 10),
-              CashoraButton(
-                label: 'Choose Difficulty',
-                variant: CashoraButtonVariant.outline,
-                isFullWidth: true,
-                onPressed: _resetToMenu,
-              ),
-            ],
-          ),
-        ),
       ],
     );
   }

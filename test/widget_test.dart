@@ -461,7 +461,24 @@ void main() {
 
     expect(find.text('Beginner Quiz Complete'), findsOneWidget);
     expect(find.text('4 / 4 (100%)'), findsOneWidget);
+    expect(find.text('4 Correct'), findsOneWidget);
+    expect(find.text('0 Incorrect'), findsOneWidget);
     expect(storage.quizzesCompleted, 1);
     expect(storage.bestQuizScore, 100);
+
+    await tester.tap(find.text('Review Answers'));
+    await tester.pumpAndSettle();
+    expect(find.text('Answer Review'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Download Certificate'), 200);
+    expect(find.text('CASHORA ATM SAFETY CERTIFICATE'), findsOneWidget);
+    expect(find.text('Download Certificate'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Beginner Quiz Complete'), -200);
+    await tester.ensureVisible(find.text('Retry Quiz'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Retry Quiz'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 1 of 4'), findsOneWidget);
   });
 }
