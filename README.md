@@ -1,0 +1,163 @@
+# Cashora – ATM Safety Guide
+
+**Cashora** is an offline-first Android mobile application built with **Flutter**, **Dart**, and **Material Design 3** to educate everyday banking users on ATM security, fraud prevention, customer rights, and rapid incident recovery.
+
+---
+
+## 1. Project Introduction
+
+Automated Teller Machines (ATMs) remain a primary cash-access channel, yet many users encounter physical tampering, card skimming, PIN compromise, failed cash dispensations, and unclear dispute procedures. **Cashora – ATM Safety Guide** delivers structured, easy-to-follow safety checklists, fraud awareness guides, regulatory rights, troubleshooting steps, and interactive quizzes in a clean, distraction-free Android experience.
+
+---
+
+## 2. Problem Statement
+
+- **Rising ATM Fraud:** Users often cannot recognize card skimmers, shimmers, cash-trapping devices, or shoulder-surfing tactics before inserting their cards.
+- **Panic During Failures:** When an ATM retains a card or debits an account without dispensing cash, users frequently lack immediate, step-by-step guidance.
+- **Low Awareness of Rights:** Many customers are unaware of bank liability rules, mandatory refund timelines, and official escalation channels.
+- **Connectivity Gaps:** Security guidance is most needed at the ATM kiosk itself, where mobile data may be unreliable or unavailable.
+
+---
+
+## 3. Solution
+
+Cashora provides a **100% offline-capable** Android companion designed around a calm **navy-blue, teal, and white** Material Design 3 interface with light and dark theme support:
+
+- **Structured Knowledge Base:** Actionable checklists for pre-use inspection, PIN protection, fraud detection, and post-transaction habits.
+- **Rapid Recovery Playbooks:** Step-by-step solutions for stuck cards, failed debits, and emergency card-blocking workflows.
+- **Interactive Reinforcement:** Quizzes, daily tips, bookmarks, instant local search, and progress tracking backed by `SharedPreferences`.
+
+---
+
+## 4. Objectives
+
+1. Deliver a responsive, accessible Material Design 3 Android application (`Cashora`) with light and dark themes.
+2. Provide offline access to ATM safety, fraud awareness, customer rights, problem solutions, emergency guides, and reference material.
+3. Reinforce user readiness through interactive quizzes, daily tips, bookmarks, search, and local progress tracking.
+4. Maintain a clean, modular Flutter architecture verified continuously with `flutter analyze` and automated widget tests.
+
+---
+
+## 5. Technology Stack
+
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Framework** | Flutter `3.50.3` (stable) | Cross-platform UI toolkit targeting Android |
+| **Language** | Dart `3.14.3` | Null-safe application logic |
+| **UI System** | Material Design 3 (`material_ui: ^1.1.0`) | Navy-blue, teal, and white light/dark themes |
+| **State Management** | `provider: ^6.1.2` | Reactive theme & state propagation |
+| **Local Storage** | `shared_preferences: ^2.5.6` | Offline persistence for theme, bookmarks, and progress |
+| **Testing & Linting** | `flutter_test`, `flutter_lints: ^6.0.0` | Static analysis and widget verification |
+
+---
+
+## 6. Initial Architecture
+
+Cashora follows a layered, feature-oriented architecture:
+
+- **Core Layer (`lib/core/`):** Application-wide constants (`AppStrings`), Material 3 themes and color tokens (`AppColors`, `AppTheme`, `ThemeProvider`), centralized named routing (`AppRoutes`, `AppRouter`), and local persistence (`LocalStorageService`).
+- **Data Layer (`lib/data/`):** Typed domain models (`SafetyModule`) and repository classes (`ModuleRepository`) supplying structured content to the UI.
+- **Features Layer (`lib/features/`):** Screen modules (`SplashScreen`, `DashboardScreen`, and upcoming feature modules).
+- **Shared Layer (`lib/shared/`):** Reusable UI shell (`AppShell` with Material 3 `NavigationBar`) and shared components (`ModulePlaceholderScreen`).
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    UI["Presentation Layer (SplashScreen, AppShell, DashboardScreen)"] --> State["State Layer (Provider / ThemeProvider)"]
+    UI --> Router["Navigation Layer (AppRouter & AppRoutes)"]
+    UI --> Repo["Repository Layer (ModuleRepository)"]
+    State --> Storage["Local Storage (LocalStorageService / SharedPreferences)"]
+    Repo --> Models["Data Models (SafetyModule)"]
+```
+
+---
+
+## 7. Planned Modules
+
+| Module | Route | Status |
+| :--- | :--- | :--- |
+| **Splash & App Shell** | `/` , `/home` | Implemented (Foundation) |
+| **Dashboard** | `/home` | Implemented (Module Grid) |
+| **Onboarding** | `/onboarding` | Planned |
+| **ATM Safety** | `/safety` | Planned |
+| **Fraud Awareness** | `/fraud` | Planned |
+| **Customer Rights** | `/rights` | Planned |
+| **ATM Problem Solutions** | `/solutions` | Planned |
+| **Emergency Guide** | `/emergency` | Planned |
+| **Safety Quizzes** | `/quiz` | Planned |
+| **Bookmarks** | `/bookmarks` | Planned |
+| **Search** | `/search` | Planned |
+| **Daily Tips** | `/tips` | Planned |
+| **Progress Tracking** | `/progress` | Planned |
+| **Reference Library** | `/library` | Planned |
+
+---
+
+## 8. Initial Folder Structure
+
+```text
+cashora_trial2/
+├── android/
+│   └── app/src/main/AndroidManifest.xml   # Android app label set to "Cashora"
+├── lib/
+│   ├── main.dart                          # App entry point & Provider setup
+│   ├── app.dart                           # CashoraApp Material 3 root widget
+│   ├── core/
+│   │   ├── constants/app_strings.dart
+│   │   ├── navigation/
+│   │   │   ├── app_router.dart
+│   │   │   └── app_routes.dart
+│   │   ├── storage/local_storage_service.dart
+│   │   └── theme/
+│   │       ├── app_colors.dart
+│   │       ├── app_theme.dart
+│   │       └── theme_provider.dart
+│   ├── data/
+│   │   ├── models/safety_module.dart
+│   │   └── repositories/module_repository.dart
+│   ├── features/
+│   │   ├── splash/splash_screen.dart
+│   │   └── dashboard/dashboard_screen.dart
+│   └── shared/
+│       └── widgets/
+│           ├── app_shell.dart
+│           └── module_placeholder_screen.dart
+├── test/
+│   └── widget_test.dart                   # Foundation boot & dashboard widget test
+├── pubspec.yaml
+└── README.md
+```
+
+---
+
+## 9. Proposed Technical Flow
+
+1. **Startup:** `main.dart` initializes `WidgetsFlutterBinding` and `LocalStorageService` (`SharedPreferences`), then mounts `CashoraApp` with `ThemeProvider`.
+2. **Splash Transition:** `SplashScreen` displays Cashora branding and navigates to `AppRoutes.home` (`AppShell`).
+3. **Navigation Shell:** `AppShell` hosts the Material 3 `NavigationBar` (Home, Guides, Quiz, Library, Progress) and top-bar actions for Search, Bookmarks, and Light/Dark theme toggling.
+4. **Module Routing:** Selecting a module card on `DashboardScreen` pushes its named route via `AppRouter.onGenerateRoute`.
+
+### Application Flow Diagram
+
+```mermaid
+flowchart LR
+    Start(["App Launch"]) --> Init["Init LocalStorageService & ThemeProvider"]
+    Init --> Splash["SplashScreen"]
+    Splash --> Shell["AppShell (Material 3 NavigationBar)"]
+    Shell --> Home["DashboardScreen"]
+    Shell --> Guides["Guides Tab"]
+    Shell --> Quiz["Quiz Tab"]
+    Shell --> Library["Library Tab"]
+    Shell --> Progress["Progress Tab"]
+    Home --> ModuleRoute["AppRouter -> Selected Module Screen"]
+    Shell --> QuickActions["AppBar: Search / Bookmarks / Theme Toggle"]
+```
+
+---
+
+## 10. Verification & GitHub
+
+- **Static Analysis:** `flutter analyze` — `No issues found!`
+- **Widget Tests:** `flutter test` — `All tests passed!`
+- **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
