@@ -221,6 +221,7 @@ cashora_trial2/
 │           ├── cashora_badge.dart
 │           ├── cashora_button.dart
 │           ├── cashora_card.dart
+│           ├── cashora_hero_header.dart
 │           ├── cashora_section_header.dart
 │           ├── module_placeholder_screen.dart
 │           └── responsive_layout.dart
@@ -298,6 +299,9 @@ cashora_trial2/
    - **Color Contrast & Tap Targets:** Strengthened secondary text contrast in `AppTypography` (`#334155` light, `#E2E8F0` dark) and enabled `MaterialTapTargetSize.padded` across both `AppTheme` modes.
    - **Screen Readers & Font Scaling:** Added `Semantics` headers/labels to `CashoraSectionHeader`, `CashoraModuleCard`, and `SplashScreen`; combined OS `textScaler` with `SettingsProvider.textScale` clamped safely between `0.85x` and `1.5x`.
    - **Reduced Motion & Responsive Rendering:** Added `CashoraAnimatedReveal` respecting `MediaQuery.disableAnimationsOf(context)` alongside adaptive `ResponsiveBreakpoints` (2/3/4 columns).
+24. **Professional UI/UX Enhancement:**
+   - **Hero Banners (`CashoraHeroHeader`):** Standardized navy-to-teal gradient headers with subtle decorative geometry across Dashboard, Progress, and Profile screens.
+   - **Smooth Transitions & Cards:** Added `AnimatedSwitcher` tab transitions and branded `AppBar` shield emblem in `AppShell`, `FadeUpwardsPageTransitionsBuilder` in `AppTheme`, and refined `18px` elevated cards with directional chevron indicators in `CashoraModuleCard`.
 
 ### Application Flow Diagram
 
@@ -346,7 +350,7 @@ flutter pub get
   flutter test
   flutter build apk --release
   ```
-- **Verified Release APK:** `build/app/outputs/flutter-apk/app-release.apk` (`52,045,721` bytes / ~`49.6 MB`)
+- **Verified Release APK:** `build/app/outputs/flutter-apk/app-release.apk` (~`49.7 MB`)
 - **Install on Android Device:**
   ```bash
   adb install -r build/app/outputs/flutter-apk/app-release.apk
