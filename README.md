@@ -109,7 +109,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **Customer Rights** | `/rights` | Implemented (6 RBI-Referenced Topics, Source Dates & Copyable Links) |
 | **ATM Problem Solutions** | `/solutions` | Implemented (6 Scenarios: Immediate Steps, Next Steps, Evidence, Escalation) |
 | **Emergency Guide** | `/emergency` | Implemented (Indian Helplines 1930/112/14448, 5 Scenarios & Privacy Guarantee) |
-| **Safety Quizzes** | `/quiz` | Planned |
+| **Safety Quizzes** | `/quiz` | Implemented (Beginner, Intermediate & Advanced, 4-Option MCQs, Validation & Explanations) |
 | **Bookmarks** | `/bookmarks` | Planned |
 | **Search** | `/search` | Planned |
 | **Daily Tips** | `/tips` | Planned |
@@ -167,6 +167,10 @@ cashora_trial2/
 │   │   ├── onboarding/
 │   │   │   ├── onboarding_data.dart
 │   │   │   └── onboarding_screen.dart
+│   │   ├── quiz/
+│   │   │   ├── quiz_models.dart
+│   │   │   ├── quiz_repository.dart
+│   │   │   └── quiz_screen.dart
 │   │   ├── safety_basics/
 │   │   │   ├── atm_safety_screen.dart
 │   │   │   ├── safety_guide_model.dart
@@ -223,6 +227,9 @@ cashora_trial2/
    - **Official Indian Reporting & Privacy:** Displays copyable official contacts (`1930`, `https://cybercrime.gov.in`, `112`, `14448 / https://cms.rbi.org.in`) alongside an explicit privacy guarantee that Cashora never collects ATM PINs, OTPs, CVVs, or card numbers.
 12. **Illustrated 3-Step ATM Learning Guide (`/learning-guide`):**
    - **Workflow:** Guides users sequentially through *Before Using ATM*, *During ATM Use*, and *After Completing Transaction* with custom stage illustrations, numbered action steps, `Previous` / `Next` / `Finish Guide` navigation, step dots, `LinearProgressIndicator`, and completion status persisted to `LocalStorageService.completedGuides`.
+13. **Interactive Quiz Engine (`/quiz` & Quiz Tab):**
+   - **Models & Content:** `QuizDifficulty` (`beginner`, `intermediate`, `advanced`), `QuizQuestion`, `QuizAnswerRecord`, and `QuizResultSummary` in `quiz_models.dart`, with 12 four-option questions in `QuizRepository`.
+   - **Question-Processing Flow:** Users select a difficulty level, pick one of four options, submit to validate correctness immediately with an inline explanation, advance through all questions, and persist `quizzesCompleted` + `bestQuizScore` in `LocalStorageService`.
 
 ### Application Flow Diagram
 
@@ -248,5 +255,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (11/11 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (12/12 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz Engine, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
