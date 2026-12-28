@@ -6,6 +6,7 @@ import '../../core/navigation/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/theme_provider.dart';
 import '../../features/dashboard/dashboard_screen.dart';
+import '../../features/progress/progress_screen.dart';
 import '../../features/quiz/quiz_screen.dart';
 import '../../features/safety_basics/atm_safety_screen.dart';
 import 'module_placeholder_screen.dart';
@@ -39,12 +40,7 @@ class _AppShellState extends State<AppShell> {
         icon: AppIcons.library,
         showAppBar: false,
       ),
-      const ModulePlaceholderScreen(
-        title: 'Your Progress',
-        description: 'Track completed guides, bookmarks, and quiz scores.',
-        icon: AppIcons.progress,
-        showAppBar: false,
-      ),
+      const ProgressScreen(showAppBar: false),
     ];
 
     return Scaffold(

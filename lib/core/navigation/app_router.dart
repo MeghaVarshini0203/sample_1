@@ -7,6 +7,7 @@ import '../../features/emergency/emergency_screen.dart';
 import '../../features/fraud_awareness/fraud_awareness_screen.dart';
 import '../../features/learning_guide/learning_guide_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
+import '../../features/progress/progress_screen.dart';
 import '../../features/quiz/quiz_screen.dart';
 import '../../features/safety_basics/atm_safety_screen.dart';
 import '../../features/search/search_screen.dart';
@@ -89,11 +90,9 @@ class AppRouter {
           settings: settings,
         );
       case AppRoutes.progress:
-        return _placeholder(
-          settings,
-          title: 'Progress Tracking',
-          description: 'Track completed guides and quiz mastery.',
-          icon: Icons.insights_outlined,
+        return MaterialPageRoute<void>(
+          builder: (_) => const ProgressScreen(),
+          settings: settings,
         );
       case AppRoutes.library:
         return _placeholder(

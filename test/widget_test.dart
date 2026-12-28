@@ -13,6 +13,7 @@ import 'package:cashora/features/daily_tips/daily_tips_screen.dart';
 import 'package:cashora/features/emergency/emergency_screen.dart';
 import 'package:cashora/features/fraud_awareness/fraud_awareness_screen.dart';
 import 'package:cashora/features/learning_guide/learning_guide_screen.dart';
+import 'package:cashora/features/progress/progress_screen.dart';
 import 'package:cashora/features/quiz/quiz_screen.dart';
 import 'package:cashora/features/safety_basics/atm_safety_screen.dart';
 import 'package:cashora/features/search/search_screen.dart';
@@ -579,5 +580,42 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(SnackBar), findsOneWidget);
+  });
+
+  testWidgets('ProgressScreen displays statistics, module progress, and achievements',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({
+      'cashora_completed_guides': ['safety_meaning', 'fraud_card_trapping'],
+      'cashora_bookmarks': ['safety_meaning', 'tip_slot_check', 'rights_failed_atm'],
+      'cashora_quizzes_completed': 2,
+      'cashora_best_quiz_score': 85,
+    });
+    final storage = await LocalStorageService.init();
+    final bookmarkProvider = BookmarkProvider(storage);
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          Provider<LocalStorageService>.value(value: storage),
+          ChangeNotifierProvider<BookmarkProvider>.value(
+            value: bookmarkProvider,
+          ),
+        ],
+        child: const MaterialApp(home: ProgressScreen()),
+      ),
+    );
+
+    expect(find.text('2/28'), findsOneWidget);
+    expect(find.text('85%'), findsOneWidget);
+    expect(find.text('7% Complete'), findsOneWidget);
+    expect(find.text('Module Breakdown'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Quiz Master'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('First Step'), findsOneWidget);
+    expect(find.text('Quiz Master'), findsOneWidget);
   });
 }
