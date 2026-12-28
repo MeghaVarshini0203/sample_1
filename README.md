@@ -111,6 +111,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **Emergency Guide** | `/emergency` | Implemented (Indian Helplines 1930/112/14448, 5 Scenarios & Privacy Guarantee) |
 | **Safety Quizzes** | `/quiz` | Implemented (108 Questions, Topic/Daily/Timed/Random/Final Modes, Search, Saved Qs & Certificate) |
 | **Interactive Learning Lab** | `/interactive-learning` | Implemented (Simulations, Drag-and-Drop Fraud Match, Safe/Unsafe Sort & Step Order) |
+| **Rewards & Achievements** | `/rewards` | Implemented (Levels, Points, Streaks, Daily/Weekly Challenges, Rewards & Goals) |
 | **Bookmarks** | `/bookmarks` | Implemented (Lessons, Safety Tips & Customer Rights, Filtering, Removal & Local Persistence) |
 | **Search** | `/search` | Implemented (Global Offline Index, Suggestions, Results & Empty State) |
 | **Daily Tips** | `/tips` | Implemented (Featured Daily Tip, Categorized & Previous Tips, Share & Bookmark) |
@@ -174,6 +175,10 @@ cashora_trial2/
 │   │   │   ├── fraud_awareness_screen.dart
 │   │   │   ├── fraud_repository.dart
 │   │   │   └── fraud_topic_model.dart
+│   │   ├── gamification/
+│   │   │   ├── gamification_engine.dart
+│   │   │   ├── gamification_models.dart
+│   │   │   └── rewards_dashboard_screen.dart
 │   │   ├── help_about/
 │   │   │   └── help_about_screen.dart
 │   │   ├── interactive_learning/
@@ -312,6 +317,9 @@ cashora_trial2/
    - **Quiz Modes & Analytics (`QuizScreen` & `QuizResultsView`):** Supports Beginner/Intermediate/Advanced levels, topic-wise quizzes, Daily Quiz (date-seeded), Timed Quiz (countdown timer), Randomized Revision, Final Assessment (15 questions), searchable question bank, saved questions, recent quiz history, weak-topic recommendations, and **Retry Incorrect**.
    - **Interactive Learning Lab (`InteractiveLearningScreen`):** Four interactive tabs—*ATM Decision-Making Scenarios*, *Match Fraud to Warning Sign* (drag-and-drop + tap), *Safe vs. Unsafe Practices*, and *Order the ATM Safety Sequence*—awarding points and streaks in `LocalStorageService`.
    - **User Engagement (`ProgressScreen` & `LocalStorageService`):** Tracks `totalPoints`, `streakDays`, `dailyGoalLessons`, `completedChallenges`, and per-topic accuracy (`topicAccuracy`) with progress levels and motivational guidance.
+26. **Gamification & Rewards Dashboard (`/rewards`):**
+   - **Duplicate-Safe Rewards (`LocalStorageService`):** Tracks `rewardedLessons`, `rewardedQuizzes`, `completedChallenges`, and `unlockedRewards` so completing lessons (`+25 pts`), quizzes, challenges, and rewards cannot award duplicate points.
+   - **Levels, Challenges & Goals (`GamificationEngine` & `RewardsDashboardScreen`):** Computes 5 user tiers (*Safety Novice* to *ATM Guardian*), daily and weekly challenges with claimable bonus points, configurable daily lesson and weekly quiz goals, unlockable emblems/titles, and achievement badges.
 
 ### Application Flow Diagram
 
@@ -345,7 +353,7 @@ flutter pub get
 
 ### Static Analysis & Automated Tests
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget & Integration Tests:** `flutter test` — `All tests passed!` (30/30 tests across `test/widget_test.dart`, `test/app_navigation_test.dart`, and `test/advanced_learning_test.dart` covering all 18 routes, 108-question bank, topic/daily/timed/final quiz modes, interactive scenarios/matching/sorting/sequencing, streaks, points, topic accuracy, and all core modules)
+- **Widget & Integration Tests:** `flutter test` — `All tests passed!` (33/33 tests across `test/widget_test.dart`, `test/app_navigation_test.dart`, `test/advanced_learning_test.dart`, and `test/gamification_test.dart` covering all routes, 108-question bank, interactive activities, duplicate-safe gamification rewards, streaks, levels, goals, and all core modules)
 
 ### Android Release Configuration & APK Build
 - **Application ID:** `com.cashora.cashora`
