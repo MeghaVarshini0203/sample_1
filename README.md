@@ -107,7 +107,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **Fraud Awareness** | `/fraud` | Implemented (7 Defensive Threats: Warning Signs, Prevention, Safe Response) |
 | **Customer Rights** | `/rights` | Implemented (6 RBI-Referenced Topics, Source Dates & Copyable Links) |
 | **ATM Problem Solutions** | `/solutions` | Implemented (6 Scenarios: Immediate Steps, Next Steps, Evidence, Escalation) |
-| **Emergency Guide** | `/emergency` | Planned |
+| **Emergency Guide** | `/emergency` | Implemented (Indian Helplines 1930/112/14448, 5 Scenarios & Privacy Guarantee) |
 | **Safety Quizzes** | `/quiz` | Planned |
 | **Bookmarks** | `/bookmarks` | Planned |
 | **Search** | `/search` | Planned |
@@ -151,6 +151,10 @@ cashora_trial2/
 │   │   │   ├── customer_right_model.dart
 │   │   │   ├── customer_rights_repository.dart
 │   │   │   └── customer_rights_screen.dart
+│   │   ├── emergency/
+│   │   │   ├── emergency_guide_model.dart
+│   │   │   ├── emergency_repository.dart
+│   │   │   └── emergency_screen.dart
 │   │   ├── fraud_awareness/
 │   │   │   ├── fraud_awareness_screen.dart
 │   │   │   ├── fraud_repository.dart
@@ -209,6 +213,9 @@ cashora_trial2/
 10. **ATM Problem Solutions Module (`/solutions`):**
    - **Data Layer:** `AtmProblem` model and `AtmSolutionsRepository` covering 6 scenarios (*Cash Not Received*, *Incorrect Amount Dispensed*, *Card Retained*, *Failed/Timed-Out Transactions*, *Suspicious ATM Activity*, and *Unauthorized Transactions*).
    - **Solution Navigation Flow:** Each problem expands into structured **Immediate Steps**, **Next Steps**, and **Evidence to Keep**, with direct escalation buttons to `/emergency` and `/rights`, plus bookmark and read-completion tracking.
+11. **Emergency Safety Guide (`/emergency`):**
+   - **Data Layer:** `EmergencyScenario` and `OfficialHelpline` models in `EmergencyRepository` covering suspected fraud, lost/stolen cards, suspicious kiosk activity, unauthorized transactions, and contacting banks.
+   - **Official Indian Reporting & Privacy:** Displays copyable official contacts (`1930`, `https://cybercrime.gov.in`, `112`, `14448 / https://cms.rbi.org.in`) alongside an explicit privacy guarantee that Cashora never collects ATM PINs, OTPs, CVVs, or card numbers.
 
 ### Application Flow Diagram
 
@@ -234,5 +241,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (9/9 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, Fraud Awareness, Customer Rights, ATM Problem Solutions, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (10/10 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
