@@ -2,7 +2,9 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/navigation/app_routes.dart';
+import '../../core/storage/local_storage_service.dart';
 import '../../core/theme/app_colors.dart';
+import 'package:provider/provider.dart';
 import 'widgets/cashora_logo.dart';
 
 /// Animated splash screen introducing Cashora branding and launch flow.
@@ -65,7 +67,11 @@ class _SplashScreenState extends State<SplashScreen>
 
     _navigationTimer = Timer(const Duration(milliseconds: 1800), () {
       if (!mounted) return;
-      Navigator.pushReplacementNamed(context, AppRoutes.home);
+      final isDone = context.read<LocalStorageService>().isOnboardingDone;
+      Navigator.pushReplacementNamed(
+        context,
+        isDone ? AppRoutes.home : AppRoutes.onboarding,
+      );
     });
   }
 

@@ -9,26 +9,81 @@ import 'package:cashora/shared/widgets/cashora_badge.dart';
 import 'package:cashora/shared/widgets/cashora_button.dart';
 import 'package:cashora/shared/widgets/responsive_layout.dart';
 
+Future<void> _pumpCashoraApp(
+  WidgetTester tester, {
+  required LocalStorageService storage,
+  required ThemeProvider themeProvider,
+}) async {
+  await tester.pumpWidget(
+    MultiProvider(
+      providers: [
+        Provider<LocalStorageService>.value(value: storage),
+        ChangeNotifierProvider<ThemeProvider>.value(value: themeProvider),
+      ],
+      child: const CashoraApp(),
+    ),
+  );
+}
+
 void main() {
-  testWidgets('CashoraApp boots to SplashScreen and toggles light/dark theme',
+  testWidgets('First launch shows Onboarding then persists completion',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({});
     final storage = await LocalStorageService.init();
     final themeProvider = ThemeProvider(storage);
 
-    await tester.pumpWidget(
-      MultiProvider(
-        providers: [
-          Provider<LocalStorageService>.value(value: storage),
-          ChangeNotifierProvider<ThemeProvider>.value(value: themeProvider),
-        ],
-        child: const CashoraApp(),
-      ),
-    );
+    await _pumpCashoraApp(tester, storage: storage, themeProvider: themeProvider);
 
     expect(find.text('Cashora'), findsOneWidget);
     expect(find.text('Your Safety, Our Priority.'), findsOneWidget);
 
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+
+    expect(find.text('ATM Safety First'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+    expect(find.text('Next'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Stop ATM Fraud'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Know Your Customer Rights'), findsOneWidget);
+    expect(find.text('Get Started'), findsOneWidget);
+
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+
+    expect(storage.isOnboardingDone, isTrue);
+    expect(find.text('Cashora – ATM Safety Guide'), findsOneWidget);
+  });
+
+  testWidgets('Onboarding Skip navigates to Dashboard and persists state',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await LocalStorageService.init();
+    final themeProvider = ThemeProvider(storage);
+
+    await _pumpCashoraApp(tester, storage: storage, themeProvider: themeProvider);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    expect(storage.isOnboardingDone, isTrue);
+    expect(find.text('Cashora – ATM Safety Guide'), findsOneWidget);
+  });
+
+  testWidgets('Returning user skips Onboarding and toggles light/dark theme',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({'cashora_onboarding_done': true});
+    final storage = await LocalStorageService.init();
+    final themeProvider = ThemeProvider(storage);
+
+    await _pumpCashoraApp(tester, storage: storage, themeProvider: themeProvider);
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
 

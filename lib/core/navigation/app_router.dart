@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/splash/splash_screen.dart';
 import '../../shared/widgets/app_shell.dart';
 import '../../shared/widgets/module_placeholder_screen.dart';
@@ -21,11 +22,9 @@ class AppRouter {
           settings: settings,
         );
       case AppRoutes.onboarding:
-        return _placeholder(
-          settings,
-          title: 'Onboarding',
-          description: 'Interactive Cashora onboarding flow.',
-          icon: Icons.waving_hand_outlined,
+        return MaterialPageRoute<void>(
+          builder: (_) => const OnboardingScreen(),
+          settings: settings,
         );
       case AppRoutes.safety:
         return _placeholder(
