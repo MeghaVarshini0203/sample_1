@@ -27,8 +27,9 @@ void main() {
     );
 
     expect(find.text('Cashora'), findsOneWidget);
+    expect(find.text('Your Safety, Our Priority.'), findsOneWidget);
 
-    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
 
     expect(find.text('Cashora – ATM Safety Guide'), findsOneWidget);

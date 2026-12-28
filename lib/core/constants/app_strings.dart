@@ -5,6 +5,7 @@ class AppStrings {
   static const String appName = 'Cashora';
   static const String appTitle = 'Cashora – ATM Safety Guide';
   static const String appTagline = 'Your Offline ATM Safety & Fraud Companion';
+  static const String splashTagline = 'Your Safety, Our Priority.';
 
   static const String navDashboard = 'Home';
   static const String navGuides = 'Guides';
