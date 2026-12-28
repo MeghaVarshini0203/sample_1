@@ -103,6 +103,9 @@ void main() {
       AppRoutes.profile,
       AppRoutes.notifications,
       AppRoutes.helpAbout,
+      AppRoutes.interactiveLearning,
+      AppRoutes.rewards,
+      AppRoutes.caseStudies,
       '/unknown-route',
     ];
 
@@ -155,5 +158,45 @@ void main() {
         expect(q.explanation.isNotEmpty, isTrue);
       }
     }
+  });
+
+  testWidgets('AppShell renders cleanly in dark mode on tablet width',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({
+      'cashora_onboarding_done': true,
+      'cashora_theme_mode': 'dark',
+    });
+    final storage = await LocalStorageService.init();
+
+    tester.view.physicalSize = const Size(1024, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          Provider<LocalStorageService>.value(value: storage),
+          ChangeNotifierProvider<ThemeProvider>(
+            create: (_) => ThemeProvider(storage),
+          ),
+          ChangeNotifierProvider<BookmarkProvider>(
+            create: (_) => BookmarkProvider(storage),
+          ),
+          ChangeNotifierProvider<SettingsProvider>(
+            create: (_) => SettingsProvider(storage),
+          ),
+        ],
+        child: MaterialApp(
+          themeMode: ThemeMode.dark,
+          onGenerateRoute: AppRouter.onGenerateRoute,
+          home: const AppShell(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Cashora – ATM Safety Guide'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
