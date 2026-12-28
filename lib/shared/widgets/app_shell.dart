@@ -6,6 +6,7 @@ import '../../core/navigation/app_routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/theme_provider.dart';
 import '../../features/dashboard/dashboard_screen.dart';
+import '../../features/quiz/quiz_screen.dart';
 import '../../features/safety_basics/atm_safety_screen.dart';
 import 'module_placeholder_screen.dart';
 
@@ -31,12 +32,7 @@ class _AppShellState extends State<AppShell> {
     final pages = [
       DashboardScreen(onSelectTab: _selectTab),
       const AtmSafetyScreen(showAppBar: false),
-      const ModulePlaceholderScreen(
-        title: 'Safety Quizzes',
-        description: 'Interactive quizzes to test your ATM safety knowledge.',
-        icon: AppIcons.quiz,
-        showAppBar: false,
-      ),
+      const QuizScreen(showAppBar: false),
       const ModulePlaceholderScreen(
         title: 'Reference Library',
         description: 'Offline glossary, checklists, and emergency helplines.',

@@ -5,6 +5,7 @@ import '../../features/emergency/emergency_screen.dart';
 import '../../features/fraud_awareness/fraud_awareness_screen.dart';
 import '../../features/learning_guide/learning_guide_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
+import '../../features/quiz/quiz_screen.dart';
 import '../../features/safety_basics/atm_safety_screen.dart';
 import '../../features/splash/splash_screen.dart';
 import '../../shared/widgets/app_shell.dart';
@@ -63,11 +64,9 @@ class AppRouter {
           settings: settings,
         );
       case AppRoutes.quiz:
-        return _placeholder(
-          settings,
-          title: 'Safety Quizzes',
-          description: 'Interactive ATM safety scenarios and scoring.',
-          icon: Icons.quiz_outlined,
+        return MaterialPageRoute<void>(
+          builder: (_) => const QuizScreen(),
+          settings: settings,
         );
       case AppRoutes.bookmarks:
         return _placeholder(

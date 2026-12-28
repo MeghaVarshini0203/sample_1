@@ -10,6 +10,7 @@ import 'package:cashora/features/customer_rights/customer_rights_screen.dart';
 import 'package:cashora/features/emergency/emergency_screen.dart';
 import 'package:cashora/features/fraud_awareness/fraud_awareness_screen.dart';
 import 'package:cashora/features/learning_guide/learning_guide_screen.dart';
+import 'package:cashora/features/quiz/quiz_screen.dart';
 import 'package:cashora/features/safety_basics/atm_safety_screen.dart';
 import 'package:cashora/shared/widgets/cashora_badge.dart';
 import 'package:cashora/shared/widgets/cashora_button.dart';
@@ -394,5 +395,73 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('3 / 3 Completed'), findsOneWidget);
     expect(storage.completedGuides, contains('learning_guide_after'));
+  });
+
+  testWidgets('QuizScreen runs Beginner quiz with validation, explanations, and score',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await LocalStorageService.init();
+
+    await tester.pumpWidget(
+      Provider<LocalStorageService>.value(
+        value: storage,
+        child: const MaterialApp(home: QuizScreen()),
+      ),
+    );
+
+    expect(find.text('Beginner'), findsOneWidget);
+    expect(find.text('Intermediate'), findsOneWidget);
+    expect(find.text('Advanced'), findsOneWidget);
+
+    await tester.tap(find.text('Beginner'));
+    await tester.pumpAndSettle();
+
+    // Q1
+    await tester.tap(find.text('Shield the keypad completely with your free hand'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Submit Answer'), 150);
+    await tester.tap(find.text('Submit Answer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Correct!'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Next Question'), 150);
+    await tester.tap(find.text('Next Question'));
+    await tester.pumpAndSettle();
+
+    // Q2
+    await tester.tap(find.text('A well-lit bank-branch ATM with security cameras'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Submit Answer'), 150);
+    await tester.tap(find.text('Submit Answer'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Next Question'), 150);
+    await tester.tap(find.text('Next Question'));
+    await tester.pumpAndSettle();
+
+    // Q3
+    await tester.tap(find.text('Keep it until you verify your balance, or shred it'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Submit Answer'), 150);
+    await tester.tap(find.text('Submit Answer'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Next Question'), 150);
+    await tester.tap(find.text('Next Question'));
+    await tester.pumpAndSettle();
+
+    // Q4
+    await tester.tap(
+      find.text('Your card is returned, cash is pocketed, and welcome screen is back'),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Submit Answer'), 150);
+    await tester.tap(find.text('Submit Answer'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Finish Quiz'), 150);
+    await tester.tap(find.text('Finish Quiz'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Beginner Quiz Complete'), findsOneWidget);
+    expect(find.text('4 / 4 (100%)'), findsOneWidget);
+    expect(storage.quizzesCompleted, 1);
+    expect(storage.bestQuizScore, 100);
   });
 }

@@ -11,6 +11,7 @@ class LocalStorageService {
   static const String _keyBookmarks = 'cashora_bookmarks';
   static const String _keyCompletedGuides = 'cashora_completed_guides';
   static const String _keyQuizzesCompleted = 'cashora_quizzes_completed';
+  static const String _keyBestQuizScore = 'cashora_best_quiz_score';
 
   /// Initializes [LocalStorageService] with a [SharedPreferences] instance.
   static Future<LocalStorageService> init() async {
@@ -43,4 +44,9 @@ class LocalStorageService {
 
   Future<bool> setQuizzesCompleted(int count) =>
       _prefs.setInt(_keyQuizzesCompleted, count);
+
+  int get bestQuizScore => _prefs.getInt(_keyBestQuizScore) ?? 0;
+
+  Future<bool> setBestQuizScore(int percent) =>
+      _prefs.setInt(_keyBestQuizScore, percent);
 }
