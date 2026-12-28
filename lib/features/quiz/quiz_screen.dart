@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/app_icons.dart';
 import '../../core/storage/local_storage_service.dart';
+import '../../core/storage/storage_models.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets/cashora_badge.dart';
 import '../../shared/widgets/cashora_button.dart';
@@ -84,10 +85,15 @@ class _QuizScreenState extends State<QuizScreen> {
 
     final storage = context.read<LocalStorageService?>();
     if (storage != null) {
-      await storage.setQuizzesCompleted(storage.quizzesCompleted + 1);
-      if (percentage > storage.bestQuizScore) {
-        await storage.setBestQuizScore(percentage);
-      }
+      await storage.addQuizResult(
+        StoredQuizResult(
+          difficulty: _activeDifficulty!.label,
+          score: score,
+          total: total,
+          percentage: percentage,
+          completedAtIso: DateTime.now().toIso8601String(),
+        ),
+      );
     }
 
     if (!mounted) return;

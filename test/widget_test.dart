@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cashora/app.dart';
 import 'package:cashora/core/storage/local_storage_service.dart';
+import 'package:cashora/core/storage/storage_models.dart';
 import 'package:cashora/core/theme/theme_provider.dart';
 import 'package:cashora/features/atm_solutions/atm_solutions_screen.dart';
 import 'package:cashora/features/bookmarks/bookmark_provider.dart';
@@ -617,5 +618,44 @@ void main() {
     );
     expect(find.text('First Step'), findsOneWidget);
     expect(find.text('Quiz Master'), findsOneWidget);
+  });
+
+  test('LocalStorageService persists onboarding, bookmarks, quizzes, lessons, settings, and progress',
+      () async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await LocalStorageService.init();
+
+    await storage.setOnboardingDone(true);
+    await storage.setBookmarks(['safety_meaning', 'tip_slot_check']);
+    await storage.setCompletedGuides(['safety_meaning']);
+    await storage.setUserSettings(
+      const UserSettings(
+        themeMode: 'dark',
+        showDailyTipBanner: false,
+        compactCards: true,
+      ),
+    );
+    await storage.addQuizResult(
+      const StoredQuizResult(
+        difficulty: 'Intermediate',
+        score: 3,
+        total: 4,
+        percentage: 75,
+        completedAtIso: '2026-12-28T15:00:00',
+      ),
+    );
+
+    expect(storage.isOnboardingDone, isTrue);
+    expect(storage.bookmarks, ['safety_meaning', 'tip_slot_check']);
+    expect(storage.completedGuides, ['safety_meaning']);
+    expect(storage.userSettings.themeMode, 'dark');
+    expect(storage.userSettings.showDailyTipBanner, isFalse);
+    expect(storage.userSettings.compactCards, isTrue);
+    expect(storage.quizHistory.length, 1);
+    expect(storage.quizHistory.first.difficulty, 'Intermediate');
+    expect(storage.bestQuizScore, 75);
+    expect(storage.progressSnapshot.completedLessonsCount, 1);
+    expect(storage.progressSnapshot.bookmarksCount, 2);
+    expect(storage.progressSnapshot.quizzesCompleted, 1);
   });
 }
