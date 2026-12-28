@@ -112,7 +112,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **Safety Quizzes** | `/quiz` | Implemented (3 Difficulty Levels, Results, Answer Review & Downloadable Certificate) |
 | **Bookmarks** | `/bookmarks` | Implemented (Lessons, Safety Tips & Customer Rights, Filtering, Removal & Local Persistence) |
 | **Search** | `/search` | Implemented (Global Offline Index, Suggestions, Results & Empty State) |
-| **Daily Tips** | `/tips` | Planned |
+| **Daily Tips** | `/tips` | Implemented (Featured Daily Tip, Categorized & Previous Tips, Share & Bookmark) |
 | **Progress Tracking** | `/progress` | Planned |
 | **Reference Library** | `/library` | Planned |
 
@@ -157,6 +157,10 @@ cashora_trial2/
 │   │   │   ├── customer_right_model.dart
 │   │   │   ├── customer_rights_repository.dart
 │   │   │   └── customer_rights_screen.dart
+│   │   ├── daily_tips/
+│   │   │   ├── daily_tip_model.dart
+│   │   │   ├── daily_tips_repository.dart
+│   │   │   └── daily_tips_screen.dart
 │   │   ├── emergency/
 │   │   │   ├── emergency_guide_model.dart
 │   │   │   ├── emergency_repository.dart
@@ -247,6 +251,9 @@ cashora_trial2/
 15. **Global Search Engine (`/search`):**
    - **Index & Processing Flow:** `SearchRepository` aggregates all `SafetyTopic`, `FraudTopic`, `CustomerRightTopic`, `AtmProblem`, and `dailySafetyTips` entries into a unified offline `SearchEntry` index.
    - **UI (`SearchScreen`):** Supports pre-filled queries from the Dashboard search bar, quick `ActionChip` suggestions (*PIN*, *Skimming*, *Card Retained*, *T+5*, *1930*, *Phishing*, *Receipt*, *Cash Not Received*), category-badged results with route navigation, and helpful no-results guidance.
+16. **Daily Safety Tips Module (`/tips`):**
+   - **Content & Categories:** `DailyTip` model and `DailyTipsRepository` organize 7 tips across `PIN Privacy`, `Card Security`, `Fraud Prevention`, and `Post-Transaction` with day labels (`Today`, `Yesterday`, etc.).
+   - **Display & Share Flow:** `DailyTipsScreen` highlights Today's Tip in a gradient card, renders previous tips with category `FilterChip` filtering, supports reactive bookmarking via `BookmarkProvider`, and provides `Share Tip` (copies formatted text to clipboard with `SnackBar` confirmation).
 
 ### Application Flow Diagram
 
@@ -272,5 +279,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (14/14 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (15/15 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
