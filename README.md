@@ -134,6 +134,8 @@ cashora_trial2/
 │   │   ├── navigation/
 │   │   │   ├── app_router.dart
 │   │   │   └── app_routes.dart
+│   │   ├── notifications/
+│   │   │   └── notification_service.dart
 │   │   ├── storage/
 │   │   │   ├── local_storage_service.dart
 │   │   │   └── storage_models.dart
@@ -175,6 +177,8 @@ cashora_trial2/
 │   │   │   ├── learning_guide_repository.dart
 │   │   │   ├── learning_guide_screen.dart
 │   │   │   └── learning_stage_model.dart
+│   │   ├── notifications/
+│   │   │   └── notifications_screen.dart
 │   │   ├── onboarding/
 │   │   │   ├── onboarding_data.dart
 │   │   │   └── onboarding_screen.dart
@@ -272,6 +276,9 @@ cashora_trial2/
 19. **Profile & Settings Module (`/profile`):**
    - **Settings State (`SettingsProvider`):** Persists `textScale` (`0.9x` Small, `1.0x` Standard, `1.15x` Large, `1.3x` XL), `remindersEnabled`, `dailyTipsEnabled`, and reminder time in `UserSettings`. `CashoraApp` applies `MediaQuery.textScaler` globally.
    - **UI (`ProfileScreen`):** Displays learner stats, unlocked achievements, `SegmentedButton` theme switcher (System/Light/Dark), text-size selector, notification switches, and `Reset Learning Progress` with confirmation `AlertDialog`.
+20. **Notification System (`/notifications`):**
+   - **Android Compatibility:** Declares `android.permission.POST_NOTIFICATIONS` in `AndroidManifest.xml` and implements a native `NotificationChannel` (`cashora_safety_reminders`), `NotificationCompat` local alerts, and Android 13+ runtime permission handling in `MainActivity.kt` via `MethodChannel('com.cashora.cashora/notifications')`.
+   - **Lifecycle & Configuration (`NotificationService` & `NotificationsScreen`):** Allows enabling/disabling learning reminders and daily tips, requesting OS permission, picking a preferred reminder time, cancelling reminders, and triggering a sample safety notification.
 
 ### Application Flow Diagram
 
@@ -297,5 +304,5 @@ flowchart LR
 ## 10. Verification & GitHub
 
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget Tests:** `flutter test` — `All tests passed!` (18/18 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress & Achievements, Local Database JSON persistence, Profile & Settings, theme toggle, reusable widgets, and responsive breakpoints)
+- **Widget Tests:** `flutter test` — `All tests passed!` (19/19 tests covering onboarding, skip persistence, dashboard, drawer menu, ATM Safety Basics, 3-Step Illustrated Learning Guide, Fraud Awareness, Customer Rights, ATM Problem Solutions, Emergency Safety Guide, Interactive Quiz & Certificate, Bookmarks, Global Search, Daily Safety Tips, Learning Progress & Achievements, Local Database JSON persistence, Profile & Settings, Local Notifications, theme toggle, reusable widgets, and responsive breakpoints)
 - **Repository:** `https://github.com/MeghaVarshini0203/sample_1.git` (branch `master`)
