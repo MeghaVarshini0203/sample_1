@@ -112,6 +112,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **Safety Quizzes** | `/quiz` | Implemented (108 Questions, Topic/Daily/Timed/Random/Final Modes, Search, Saved Qs & Certificate) |
 | **Interactive Learning Lab** | `/interactive-learning` | Implemented (Simulations, Drag-and-Drop Fraud Match, Safe/Unsafe Sort & Step Order) |
 | **Rewards & Achievements** | `/rewards` | Implemented (Levels, Points, Streaks, Daily/Weekly Challenges, Rewards & Goals) |
+| **Case Studies & Deep Guides** | `/case-studies` | Implemented (8 RBI-Verified Case Studies, Inline Revision, Search & Bookmarks) |
 | **Bookmarks** | `/bookmarks` | Implemented (Lessons, Safety Tips & Customer Rights, Filtering, Removal & Local Persistence) |
 | **Search** | `/search` | Implemented (Global Offline Index, Suggestions, Results & Empty State) |
 | **Daily Tips** | `/tips` | Implemented (Featured Daily Tip, Categorized & Previous Tips, Share & Bookmark) |
@@ -167,6 +168,10 @@ cashora_trial2/
 │   │   │   ├── daily_tip_model.dart
 │   │   │   ├── daily_tips_repository.dart
 │   │   │   └── daily_tips_screen.dart
+│   │   ├── education_hub/
+│   │   │   ├── case_studies_screen.dart
+│   │   │   ├── education_models.dart
+│   │   │   └── education_repository.dart
 │   │   ├── emergency/
 │   │   │   ├── emergency_guide_model.dart
 │   │   │   ├── emergency_repository.dart
@@ -320,6 +325,9 @@ cashora_trial2/
 26. **Gamification & Rewards Dashboard (`/rewards`):**
    - **Duplicate-Safe Rewards (`LocalStorageService`):** Tracks `rewardedLessons`, `rewardedQuizzes`, `completedChallenges`, and `unlockedRewards` so completing lessons (`+25 pts`), quizzes, challenges, and rewards cannot award duplicate points.
    - **Levels, Challenges & Goals (`GamificationEngine` & `RewardsDashboardScreen`):** Computes 5 user tiers (*Safety Novice* to *ATM Guardian*), daily and weekly challenges with claimable bonus points, configurable daily lesson and weekly quiz goals, unlockable emblems/titles, and achievement badges.
+27. **Case Studies & Topic-Based Education (`/case-studies`):**
+   - **Verified Content (`EducationRepository`):** 8 beginner-friendly real-world case studies covering Card & PIN Protection, Skimming Awareness, Failed Transactions (T+5 Rule), Retained Cards, Unauthorized Withdrawals (`1930` / Zero Liability), ATM Accessibility (Talking ATMs & tactile key 5), Complaint Procedures (RB-IOS 2021), and Digital Fraud Awareness, each with verified RBI circular dates and copyable reference URLs.
+   - **Interactive Revision & Persistence (`CaseStudiesScreen`):** Includes keyword search, topic `FilterChip` filtering, inline revision questions with instant explanations, and local bookmark + duplicate-safe read-point persistence (also indexed in `SearchRepository` and `BookmarkRepository`).
 
 ### Application Flow Diagram
 
@@ -353,7 +361,7 @@ flutter pub get
 
 ### Static Analysis & Automated Tests
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget & Integration Tests:** `flutter test` — `All tests passed!` (33/33 tests across `test/widget_test.dart`, `test/app_navigation_test.dart`, `test/advanced_learning_test.dart`, and `test/gamification_test.dart` covering all routes, 108-question bank, interactive activities, duplicate-safe gamification rewards, streaks, levels, goals, and all core modules)
+- **Widget & Integration Tests:** `flutter test` — `All tests passed!` (35/35 tests across `test/widget_test.dart`, `test/app_navigation_test.dart`, `test/advanced_learning_test.dart`, `test/gamification_test.dart`, and `test/education_hub_test.dart` covering all routes, 108-question bank, interactive activities, RBI-verified case studies, duplicate-safe gamification rewards, streaks, levels, goals, and all core modules)
 
 ### Android Release Configuration & APK Build
 - **Application ID:** `com.cashora.cashora`
