@@ -45,8 +45,9 @@ Cashora provides a **100% offline-capable** Android companion designed around a 
 | **Framework** | Flutter `3.50.3` (stable) | Cross-platform UI toolkit targeting Android |
 | **Language** | Dart `3.14.3` | Null-safe application logic |
 | **UI System** | Material Design 3 (`material_ui: ^1.1.0`) | Navy-blue, teal, and white light/dark themes |
-| **State Management** | `provider: ^6.1.2` | Reactive theme & state propagation |
-| **Local Storage** | `shared_preferences: ^2.5.6` | Offline persistence for theme, bookmarks, and progress |
+| **State Management** | `provider: ^6.1.2` | Reactive theme, auth & state propagation |
+| **Local Storage** | `shared_preferences: ^2.5.6`, `flutter_secure_storage: ^9.2.4` | Offline persistence & encrypted session token storage |
+| **Security & Hashing** | `crypto: ^3.0.6` | Salted SHA-256 password hashing (never plain-text) |
 | **Testing & Linting** | `flutter_test`, `flutter_lints: ^6.0.0` | Static analysis and widget verification |
 
 ---
@@ -103,6 +104,7 @@ Cashora's Material Design 3 UI system is organized into three layers:
 | **Splash & App Shell** | `/` , `/home` | Implemented (Animated Splash + Nav Shell) |
 | **Dashboard** | `/home` | Implemented (Welcome, Search, Quick Actions, Daily Tip, Progress Summary, Categories, Drawer) |
 | **Onboarding** | `/onboarding` | Implemented (3-slide PageView + local persistence) |
+| **Authentication (Login / Register / Reset)** | `/login`, `/register`, `/forgot-password` | Implemented (Salted SHA-256, Secure Session, Password Strength, Email Verification) |
 | **ATM Safety** | `/safety` | Implemented (6 Topics, Examples, Checklists, Bookmarks & Read Tracking) |
 | **3-Step Learning Guide** | `/learning-guide` | Implemented (Before / During / After Stages, Illustrations, Previous/Next, Progress) |
 | **Fraud Awareness** | `/fraud` | Implemented (7 Defensive Threats: Warning Signs, Prevention, Safe Response) |
@@ -155,6 +157,14 @@ cashora_trial2/
 │   │   │   ├── atm_problem_model.dart
 │   │   │   ├── atm_solutions_repository.dart
 │   │   │   └── atm_solutions_screen.dart
+│   │   ├── auth/
+│   │   │   ├── auth_gateway.dart
+│   │   │   ├── auth_models.dart
+│   │   │   ├── auth_provider.dart
+│   │   │   ├── auth_validators.dart
+│   │   │   ├── forgot_password_screen.dart
+│   │   │   ├── login_screen.dart
+│   │   │   └── register_screen.dart
 │   │   ├── bookmarks/
 │   │   │   ├── bookmark_model.dart
 │   │   │   ├── bookmark_provider.dart
@@ -242,10 +252,11 @@ cashora_trial2/
 │           └── responsive_layout.dart
 ├── test/
 │   ├── widget_test.dart                   # Core screens, onboarding, themes & accessibility tests
-│   ├── app_navigation_test.dart           # All 19 routes, 5 bottom tabs, dark/tablet layout & quiz bank
+│   ├── app_navigation_test.dart           # All 22 routes, 5 bottom tabs, dark/tablet layout & quiz bank
 │   ├── advanced_learning_test.dart        # 108-question bank, interactive lab, streaks & search
 │   ├── gamification_test.dart             # Duplicate-safe lesson/quiz rewards, levels & challenges
-│   └── education_hub_test.dart            # RBI-verified case studies, search, revision & bookmarks
+│   ├── education_hub_test.dart            # RBI-verified case studies, search, revision & bookmarks
+│   └── auth_test.dart                     # Registration, login, reset, verification, logout & session scope
 ├── pubspec.yaml
 └── README.md
 ```
@@ -332,6 +343,11 @@ cashora_trial2/
 27. **Case Studies & Topic-Based Education (`/case-studies`):**
    - **Verified Content (`EducationRepository`):** 8 beginner-friendly real-world case studies covering Card & PIN Protection, Skimming Awareness, Failed Transactions (T+5 Rule), Retained Cards, Unauthorized Withdrawals (`1930` / Zero Liability), ATM Accessibility (Talking ATMs & tactile key 5), Complaint Procedures (RB-IOS 2021), and Digital Fraud Awareness, each with verified RBI circular dates and copyable reference URLs.
    - **Interactive Revision & Persistence (`CaseStudiesScreen`):** Includes keyword search, topic `FilterChip` filtering, inline revision questions with instant explanations, and local bookmark + duplicate-safe read-point persistence (also indexed in `SearchRepository` and `BookmarkRepository`).
+28. **Authentication, Session Management & Scoped Progress (`/login`, `/register`, `/forgot-password`):**
+   - **Architecture (`lib/features/auth/`):** `AuthGateway` abstracts authentication behind `LocalSecureAuthGateway` (salted SHA-256 password hashing via `crypto` and encrypted session tokens via `flutter_secure_storage`), managed reactively by `AuthProvider`. No plain-text passwords, PINs, OTPs, or card numbers are ever stored.
+   - **Registration & Validation (`RegisterScreen` & `AuthValidators`):** Validates full name, email, 8+ character password (blocking 4–6 digit PINs), live 4-tier password strength meter (*Weak* to *Strong*), confirm password, and Terms & Conditions acceptance.
+   - **Login, Password Reset & Session (`LoginScreen` & `ForgotPasswordScreen`):** Supports show/hide password, *Remember me* (`30-day` vs `1-day` session expiry), email/password reset, optional Google Sign-In placeholder (requiring Firebase `google-services.json` if enabled), and automatic session restoration on app startup.
+   - **Account-Scoped Progress & Profile (`ProfileScreen` & `LocalStorageService`):** `LocalStorageService.setActiveUserScope(uid)` associates bookmarks, completed lessons, quiz scores, streaks, points, challenges, and rewards with the signed-in user; `ProfileScreen` adds display name editing, email verification status/action, and logout.
 
 ### Application Flow Diagram
 
@@ -365,7 +381,7 @@ flutter pub get
 
 ### Static Analysis & Automated Tests
 - **Static Analysis:** `flutter analyze` — `No issues found!`
-- **Widget & Integration Tests:** `flutter test` — `All tests passed!` (36/36 tests across `test/widget_test.dart`, `test/app_navigation_test.dart`, `test/advanced_learning_test.dart`, `test/gamification_test.dart`, and `test/education_hub_test.dart` covering all 19 routes, 108-question bank, interactive activities, RBI-verified case studies, duplicate-safe gamification rewards, streaks, levels, goals, dark mode tablet layout, and all core modules)
+- **Widget & Integration Tests:** `flutter test` — `All tests passed!` (41/41 tests across `test/widget_test.dart`, `test/app_navigation_test.dart`, `test/advanced_learning_test.dart`, `test/gamification_test.dart`, `test/education_hub_test.dart`, and `test/auth_test.dart` covering all 22 routes, authentication, session persistence, scoped progress, 108-question bank, interactive activities, RBI-verified case studies, duplicate-safe gamification rewards, dark mode tablet layout, and all core modules)
 
 ### Android Release Configuration & APK Build
 - **Application ID:** `com.cashora.cashora`
