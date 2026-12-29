@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import '../../features/atm_solutions/atm_solutions_screen.dart';
+import '../../features/auth/forgot_password_screen.dart';
+import '../../features/auth/login_screen.dart';
+import '../../features/auth/register_screen.dart';
 import '../../features/bookmarks/bookmarks_screen.dart';
 import '../../features/customer_rights/customer_rights_screen.dart';
 import '../../features/daily_tips/daily_tips_screen.dart';
@@ -129,6 +132,21 @@ class AppRouter {
       case AppRoutes.caseStudies:
         return MaterialPageRoute<void>(
           builder: (_) => const CaseStudiesScreen(),
+          settings: settings,
+        );
+      case AppRoutes.login:
+        return MaterialPageRoute<void>(
+          builder: (_) => const LoginScreen(),
+          settings: settings,
+        );
+      case AppRoutes.register:
+        return MaterialPageRoute<void>(
+          builder: (_) => const RegisterScreen(),
+          settings: settings,
+        );
+      case AppRoutes.forgotPassword:
+        return MaterialPageRoute<void>(
+          builder: (_) => const ForgotPasswordScreen(),
           settings: settings,
         );
       case AppRoutes.library:

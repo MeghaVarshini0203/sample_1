@@ -4,6 +4,7 @@ import '../../core/constants/app_strings.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/storage/local_storage_service.dart';
 import '../../core/theme/app_colors.dart';
+import '../../features/auth/auth_provider.dart';
 import 'package:provider/provider.dart';
 import 'widgets/cashora_logo.dart';
 
@@ -68,10 +69,15 @@ class _SplashScreenState extends State<SplashScreen>
     _navigationTimer = Timer(const Duration(milliseconds: 1800), () {
       if (!mounted) return;
       final isDone = context.read<LocalStorageService>().isOnboardingDone;
-      Navigator.pushReplacementNamed(
-        context,
-        isDone ? AppRoutes.home : AppRoutes.onboarding,
-      );
+      if (!isDone) {
+        Navigator.pushReplacementNamed(context, AppRoutes.onboarding);
+        return;
+      }
+      final auth = context.read<AuthProvider?>();
+      final nextRoute = (auth != null && !auth.isAuthenticated)
+          ? AppRoutes.login
+          : AppRoutes.home;
+      Navigator.pushReplacementNamed(context, nextRoute);
     });
   }
 

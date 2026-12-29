@@ -23,4 +23,7 @@ class AppRoutes {
   static const String interactiveLearning = '/interactive-learning';
   static const String rewards = '/rewards';
   static const String caseStudies = '/case-studies';
+  static const String login = '/login';
+  static const String register = '/register';
+  static const String forgotPassword = '/forgot-password';
 }

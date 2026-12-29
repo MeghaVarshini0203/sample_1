@@ -8,6 +8,19 @@ class LocalStorageService {
   LocalStorageService(this._prefs);
 
   final SharedPreferences _prefs;
+  String? _userScope;
+
+  SharedPreferences get prefs => _prefs;
+
+  String _scoped(String baseKey) =>
+      _userScope == null || _userScope!.isEmpty
+          ? baseKey
+          : '${baseKey}__${_userScope!}';
+
+  /// Associates learning progress, bookmarks, and quiz records with [uid].
+  Future<void> setActiveUserScope(String? uid) async {
+    _userScope = uid;
+  }
 
   static const String _keyThemeMode = 'cashora_theme_mode';
   static const String _keyOnboardingDone = 'cashora_onboarding_done';
@@ -68,37 +81,40 @@ class LocalStorageService {
   }
 
   // --- Bookmarks ---
-  List<String> get bookmarks => _prefs.getStringList(_keyBookmarks) ?? const [];
+  List<String> get bookmarks =>
+      _prefs.getStringList(_scoped(_keyBookmarks)) ?? const [];
 
   Future<bool> setBookmarks(List<String> ids) async {
-    final result = await _prefs.setStringList(_keyBookmarks, ids);
+    final result = await _prefs.setStringList(_scoped(_keyBookmarks), ids);
     await _syncProgressSnapshot();
     return result;
   }
 
   // --- Completed Lessons ---
   List<String> get completedGuides =>
-      _prefs.getStringList(_keyCompletedGuides) ?? const [];
+      _prefs.getStringList(_scoped(_keyCompletedGuides)) ?? const [];
 
   Future<bool> setCompletedGuides(List<String> ids) async {
-    final result = await _prefs.setStringList(_keyCompletedGuides, ids);
+    final result =
+        await _prefs.setStringList(_scoped(_keyCompletedGuides), ids);
     await _syncProgressSnapshot();
     return result;
   }
 
   // --- Quiz Results ---
-  int get quizzesCompleted => _prefs.getInt(_keyQuizzesCompleted) ?? 0;
+  int get quizzesCompleted =>
+      _prefs.getInt(_scoped(_keyQuizzesCompleted)) ?? 0;
 
   Future<bool> setQuizzesCompleted(int count) =>
-      _prefs.setInt(_keyQuizzesCompleted, count);
+      _prefs.setInt(_scoped(_keyQuizzesCompleted), count);
 
-  int get bestQuizScore => _prefs.getInt(_keyBestQuizScore) ?? 0;
+  int get bestQuizScore => _prefs.getInt(_scoped(_keyBestQuizScore)) ?? 0;
 
   Future<bool> setBestQuizScore(int percent) =>
-      _prefs.setInt(_keyBestQuizScore, percent);
+      _prefs.setInt(_scoped(_keyBestQuizScore), percent);
 
   List<StoredQuizResult> get quizHistory {
-    final raw = _prefs.getString(_keyQuizHistory);
+    final raw = _prefs.getString(_scoped(_keyQuizHistory));
     if (raw == null || raw.isEmpty) return const [];
     try {
       final decoded = jsonDecode(raw) as List<dynamic>;
@@ -113,7 +129,7 @@ class LocalStorageService {
   Future<void> addQuizResult(StoredQuizResult record) async {
     final history = List<StoredQuizResult>.from(quizHistory)..insert(0, record);
     await _prefs.setString(
-      _keyQuizHistory,
+      _scoped(_keyQuizHistory),
       jsonEncode(history.map((e) => e.toJson()).toList()),
     );
     await setQuizzesCompleted(quizzesCompleted + 1);
@@ -125,7 +141,7 @@ class LocalStorageService {
 
   // --- Learning Progress Snapshot ---
   LearningProgressSnapshot get progressSnapshot {
-    final raw = _prefs.getString(_keyProgressSnapshot);
+    final raw = _prefs.getString(_scoped(_keyProgressSnapshot));
     if (raw != null && raw.isNotEmpty) {
       try {
         return LearningProgressSnapshot.fromJson(
@@ -151,28 +167,28 @@ class LocalStorageService {
       updatedAtIso: DateTime.now().toIso8601String(),
     );
     return _prefs.setString(
-      _keyProgressSnapshot,
+      _scoped(_keyProgressSnapshot),
       jsonEncode(snapshot.toJson()),
     );
   }
 
   /// Resets learning progress, quiz history, and bookmarks while keeping onboarding/settings.
   Future<void> resetLearningProgress() async {
-    await _prefs.remove(_keyCompletedGuides);
-    await _prefs.remove(_keyQuizzesCompleted);
-    await _prefs.remove(_keyBestQuizScore);
-    await _prefs.remove(_keyQuizHistory);
-    await _prefs.remove(_keyBookmarks);
-    await _prefs.remove(_keyProgressSnapshot);
-    await _prefs.remove(_keySavedQuestions);
-    await _prefs.remove(_keyTotalPoints);
-    await _prefs.remove(_keyStreakDays);
-    await _prefs.remove(_keyLastActiveDate);
-    await _prefs.remove(_keyCompletedChallenges);
-    await _prefs.remove(_keyTopicAccuracy);
-    await _prefs.remove(_keyRewardedLessons);
-    await _prefs.remove(_keyRewardedQuizzes);
-    await _prefs.remove(_keyUnlockedRewards);
+    await _prefs.remove(_scoped(_keyCompletedGuides));
+    await _prefs.remove(_scoped(_keyQuizzesCompleted));
+    await _prefs.remove(_scoped(_keyBestQuizScore));
+    await _prefs.remove(_scoped(_keyQuizHistory));
+    await _prefs.remove(_scoped(_keyBookmarks));
+    await _prefs.remove(_scoped(_keyProgressSnapshot));
+    await _prefs.remove(_scoped(_keySavedQuestions));
+    await _prefs.remove(_scoped(_keyTotalPoints));
+    await _prefs.remove(_scoped(_keyStreakDays));
+    await _prefs.remove(_scoped(_keyLastActiveDate));
+    await _prefs.remove(_scoped(_keyCompletedChallenges));
+    await _prefs.remove(_scoped(_keyTopicAccuracy));
+    await _prefs.remove(_scoped(_keyRewardedLessons));
+    await _prefs.remove(_scoped(_keyRewardedQuizzes));
+    await _prefs.remove(_scoped(_keyUnlockedRewards));
   }
 
   // --- Saved Questions, Points, Streaks & Challenges ---

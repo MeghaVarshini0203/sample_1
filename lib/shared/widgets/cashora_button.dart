@@ -23,13 +23,15 @@ class CashoraButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final content = icon == null
-        ? Text(label)
+        ? Text(label, overflow: TextOverflow.ellipsis)
         : Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(icon, size: 18),
               const SizedBox(width: 8),
-              Text(label),
+              Flexible(
+                child: Text(label, overflow: TextOverflow.ellipsis),
+              ),
             ],
           );
 

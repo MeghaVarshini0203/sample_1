@@ -11,6 +11,7 @@ import '../../shared/widgets/cashora_card.dart';
 import '../../shared/widgets/cashora_hero_header.dart';
 import '../../shared/widgets/cashora_section_header.dart';
 import '../../shared/widgets/responsive_layout.dart';
+import '../auth/auth_provider.dart';
 import '../bookmarks/bookmark_provider.dart';
 import '../progress/progress_calculator.dart';
 import 'settings_provider.dart';
@@ -76,12 +77,52 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  Future<void> _showEditProfileDialog(AuthProvider auth) async {
+    final controller =
+        TextEditingController(text: auth.currentUser?.fullName ?? '');
+    final updatedName = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Edit Profile'),
+        content: TextField(
+          controller: controller,
+          decoration: const InputDecoration(labelText: 'Full Name'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(dialogContext, controller.text),
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (updatedName == null || updatedName.trim().isEmpty || !mounted) return;
+    await auth.updateProfile(updatedName.trim());
+  }
+
+  Future<void> _handleLogout(AuthProvider auth) async {
+    await auth.logout();
+    if (!mounted) return;
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      AppRoutes.login,
+      (_) => false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final storage = context.watch<LocalStorageService?>();
     final themeProvider = context.watch<ThemeProvider?>();
     final settingsProvider = context.watch<SettingsProvider?>();
+    final authProvider = context.watch<AuthProvider?>();
+    final authUser = authProvider?.currentUser;
     context.watch<BookmarkProvider?>();
 
     final progress = const ProgressCalculator().compute(storage);
@@ -119,14 +160,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'Cashora Learner',
-                          style: TextStyle(
+                        Text(
+                          authUser?.fullName ?? 'Cashora Learner',
+                          style: const TextStyle(
                             color: AppColors.pureWhite,
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
+                        if (authUser != null) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            authUser.email,
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
                         const SizedBox(height: 4),
                         Text(
                           '${progress.overallPercentage}% Course Complete  •  Best Quiz: ${progress.bestQuizScore}%',
@@ -141,6 +192,96 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ],
               ),
             ),
+            if (authProvider != null) ...[
+              const SizedBox(height: 16),
+              const CashoraSectionHeader(
+                title: 'Account Management',
+                subtitle: 'Profile details, email verification, and session',
+              ),
+              const SizedBox(height: 10),
+              CashoraCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (authUser != null) ...[
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              authUser.emailVerified
+                                  ? 'Email Verified'
+                                  : 'Email Not Verified',
+                              style: theme.textTheme.titleSmall,
+                            ),
+                          ),
+                          CashoraBadge(
+                            label: authUser.emailVerified
+                                ? 'Verified'
+                                : 'Unverified',
+                            backgroundColor: (authUser.emailVerified
+                                    ? AppColors.success
+                                    : AppColors.warning)
+                                .withValues(alpha: 0.14),
+                            foregroundColor: authUser.emailVerified
+                                ? AppColors.success
+                                : AppColors.warning,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          CashoraButton(
+                            label: 'Edit Profile',
+                            icon: Icons.edit_outlined,
+                            variant: CashoraButtonVariant.outline,
+                            onPressed: () =>
+                                _showEditProfileDialog(authProvider),
+                          ),
+                          if (!authUser.emailVerified)
+                            CashoraButton(
+                              label: 'Verify Email',
+                              icon: Icons.mark_email_read_outlined,
+                              variant: CashoraButtonVariant.secondary,
+                              onPressed: () async {
+                                await authProvider.verifyEmail();
+                                if (!context.mounted) return;
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Email verified!'),
+                                    behavior: SnackBarBehavior.floating,
+                                  ),
+                                );
+                              },
+                            ),
+                          CashoraButton(
+                            label: 'Logout',
+                            icon: Icons.logout_rounded,
+                            variant: CashoraButtonVariant.danger,
+                            onPressed: () => _handleLogout(authProvider),
+                          ),
+                        ],
+                      ),
+                    ] else ...[
+                      Text(
+                        'Sign in to associate your progress with your account.',
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      const SizedBox(height: 10),
+                      CashoraButton(
+                        label: 'Login / Register',
+                        icon: Icons.login_rounded,
+                        variant: CashoraButtonVariant.secondary,
+                        onPressed: () =>
+                            Navigator.pushNamed(context, AppRoutes.login),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
             const SizedBox(height: 18),
             const CashoraSectionHeader(
               title: 'Learning Statistics',

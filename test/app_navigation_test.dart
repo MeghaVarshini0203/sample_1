@@ -106,6 +106,9 @@ void main() {
       AppRoutes.interactiveLearning,
       AppRoutes.rewards,
       AppRoutes.caseStudies,
+      AppRoutes.login,
+      AppRoutes.register,
+      AppRoutes.forgotPassword,
       '/unknown-route',
     ];
 

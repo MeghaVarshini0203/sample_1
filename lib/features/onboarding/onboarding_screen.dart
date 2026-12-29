@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/storage/local_storage_service.dart';
+import '../../features/auth/auth_provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets/cashora_button.dart';
 import '../../shared/widgets/responsive_layout.dart';
@@ -31,7 +32,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final storage = context.read<LocalStorageService>();
     await storage.setOnboardingDone(true);
     if (!mounted) return;
-    Navigator.pushReplacementNamed(context, AppRoutes.home);
+    final auth = context.read<AuthProvider?>();
+    final nextRoute = (auth != null && !auth.isAuthenticated)
+        ? AppRoutes.login
+        : AppRoutes.home;
+    Navigator.pushReplacementNamed(context, nextRoute);
   }
 
   void _nextPage() {
